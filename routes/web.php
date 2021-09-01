@@ -1,0 +1,76 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectTypeController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
+   
+Route::group(['middleware' => ['auth']], function() {
+    Route::resource('roles', RoleController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('products', ProductController::class);
+});
+
+Route::get('/projects', [ProjectController::class, 'index']);
+Route::post('projects', [ProjectController::class, 'store']);
+Route::get('fetch-projects', [ProjectController::class, 'fetchproject']);
+Route::get('edit-project/{id}', [ProjectController::class, 'edit']);
+Route::put('update-project/{id}', [ProjectController::class, 'update']);
+Route::delete('delete-project/{id}', [ProjectController::class, 'destroy']);
+
+Route::get('/project-types', [ProjectTypeController::class, 'index']);
+Route::post('project-types', [ProjectTypeController::class, 'store']);
+Route::get('fetch-project-types', [ProjectTypeController::class, 'fetchProjectType']);
+Route::get('edit-project-type/{id}', [ProjectTypeController::class, 'edit']);
+Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
+Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
+
+Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
+Route::get('/property-types', [App\Http\Controllers\PropertyTypeController::class, 'index']);
+Route::get('/blocks', [App\Http\Controllers\BlockController::class, 'index']);
+Route::get('/plot-size', [App\Http\Controllers\PlotSizeController::class, 'index']);
+Route::get('/plot-no', [App\Http\Controllers\PlotNoController::class, 'index']);
+Route::get('/file-no', [App\Http\Controllers\FileNoController::class, 'index']);
+Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
+Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
+Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
+Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
+Route::get('/transfer', [App\Http\Controllers\TransferController::class, 'index']);
+
+Route::get('/customer', [App\Http\Controllers\CustomerController::class, 'index']);
+
+Route::get('/users', [App\Http\Controllers\UserController::class, 'index']);
+Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
+Route::get('/roles', [App\Http\Controllers\RoleController::class, 'index']);
+Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
+Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
+Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
+Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
+
+Route::get('/root-account', [App\Http\Controllers\RootAccountController::class, 'index']);
+Route::get('/head-account', [App\Http\Controllers\HeadAccountController::class, 'index']);
+Route::get('/sub-head-account', [App\Http\Controllers\SubHeadAccountController::class, 'index']);
+Route::get('/transaction-account', [App\Http\Controllers\TransactionAccountController::class, 'index']);
+
+Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
+Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
+Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
+Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
+Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
+Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
