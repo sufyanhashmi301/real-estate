@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
+use App\Http\Controllers\PlotSizeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,13 @@ Route::get('fetch-project-types', [ProjectTypeController::class, 'fetchProjectTy
 Route::get('edit-project-type/{id}', [ProjectTypeController::class, 'edit']);
 Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
 Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
+
+Route::get('/plot-sizes', [PlotSizeController::class, 'index']);
+Route::post('plot-sizes', [PlotSizeController::class, 'store']);
+Route::get('fetch-plot-sizes', [PlotSizeController::class, 'fetchPlotSize']);
+Route::get('edit-plot-size/{id}', [PlotSizeController::class, 'edit']);
+Route::put('update-plot-size/{id}', [PlotSizeController::class, 'update']);
+Route::delete('delete-plot-size/{id}', [PlotSizeController::class, 'destroy']);
 
 Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
 Route::get('/property-types', [App\Http\Controllers\PropertyTypeController::class, 'index']);
