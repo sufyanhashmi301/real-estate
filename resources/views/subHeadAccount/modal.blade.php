@@ -28,7 +28,7 @@
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">Sub Head Account</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
 								<div class="text-muted fw-bold fs-5">If you need more info, please check 
@@ -39,10 +39,44 @@
 							<!--end::Heading-->
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
+								<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Project Type" name="target_title">
+									<label class="required fs-6 fw-bold mb-2">Select Root Account</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Root Account...</option>
+										<option value="Assets">Assets</option>
+										<option value="Liability">Liability</option>
+										<option value="Equity">Equity</option>
+										<option value="Revenue">Revenue</option>
+										<option value="Expenses">Expenses</option>
+									</select>
 								</div>
+							</div>
+							<!--end::Input group-->
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
+								<div class="col-md-12 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select Head Account</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Head Account...</option>
+										<option value="Current Assets">Current Assets</option>
+										<option value="Fixed Assets">Fixed Assets</option>
+										<option value="Acc Depriciation">Acc Depriciation</option>
+										<option value="Current Liabilities">Current Liabilities</option>
+										<option value="Long Term Liabilities">Long Term Liabilities</option>
+									</select>
+								</div>
+							</div>
+							<!--end::Input group-->
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
+								<div class="col-md-12 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Sub Head Accounts</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Sub Head Accounts">
+								</div>
+							</div>
+							<!--end::Input group-->
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->

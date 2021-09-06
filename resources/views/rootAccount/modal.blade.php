@@ -28,7 +28,7 @@
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">Root Account</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
 								<div class="text-muted fw-bold fs-5">If you need more info, please check 
@@ -40,8 +40,8 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Project Type" name="target_title">
+									<label class="required fs-6 fw-bold mb-2">Root Account Name</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Root Account Name" name="target_title">
 								</div>
 							</div>
 							<!--end::Input group-->
