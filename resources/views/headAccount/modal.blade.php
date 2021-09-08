@@ -28,7 +28,7 @@
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">Head Accounts</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
 								<div class="text-muted fw-bold fs-5">If you need more info, please check 
@@ -40,11 +40,28 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Project Type" name="target_title">
+									<label class="required fs-6 fw-bold mb-2">Select Root Account</label>
+									<select class="form-control form-control-solid">
+										<option value="Assets">Select Root Account...</option>
+										<option value="Assets">Assets</option>
+										<option value="Liability">Liability</option>
+										<option value="Equity">Equity</option>
+										<option value="Revenue">Revenue</option>
+										<option value="Expenses">Expenses</option>
+									</select>
 								</div>
 							</div>
 							<!--end::Input group-->
+
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
+								<div class="col-md-12 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Head Accounts</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Head Accounts" name="target_title">
+								</div>
+							</div>
+							<!--end::Input group-->
+
 							<!--begin::Actions-->
 							<div class="text-center">
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>

@@ -56,9 +56,7 @@
 									<label class="required fs-6 fw-bold mb-2">Project Type</label>
 									<select class="form-select form-select-solid project_type" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">One</option>
-										<option value="2">Two</option>
-										<option value="3">Three</option>
+										{!! App\Models\ProjectType::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->

@@ -16,20 +16,32 @@ use App\Http\Controllers\PropertyTypeController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
 Route::get('/', function () {
-    return view('home');
+    return Redirect::to('login');
+    //return view('welcome');
 });
+Auth::routes();
+// Route::get('/', function () {
+//     return view('home');
+// });
 
+<<<<<<< HEAD
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
 
+=======
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
+   
+>>>>>>> edb8087265f76e6b0b43b9c5e7a25aae444df030
 Route::group(['middleware' => ['auth']], function() {
     Route::resource('roles', RoleController::class);
     Route::resource('users', UserController::class);
     Route::resource('products', ProductController::class);
-});
-
-Route::get('/projects', [ProjectController::class, 'index']);
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/logout', function(){
+        Auth::logout();
+        return Redirect::to('home');
+    });
+    Route::get('/projects', [ProjectController::class, 'index']);
 Route::post('projects', [ProjectController::class, 'store']);
 Route::get('fetch-projects', [ProjectController::class, 'fetchproject']);
 Route::get('edit-project/{id}', [ProjectController::class, 'edit']);
@@ -86,3 +98,8 @@ Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::c
 Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
 Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
 Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
+<<<<<<< HEAD
+=======
+});
+
+>>>>>>> edb8087265f76e6b0b43b9c5e7a25aae444df030
