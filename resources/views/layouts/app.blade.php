@@ -28,7 +28,7 @@
 	</head>
 	<!--end::Head-->
 	<!--begin::Body-->
-	<body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled toolbar-fixed toolbar-tablet-and-mobile-fixed aside-enabled aside-fixed" style="--kt-toolbar-height:55px;--kt-toolbar-height-tablet-and-mobile:55px">		
+	<body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled toolbar-fixed toolbar-tablet-and-mobile-fixed aside-enabled aside-fixed" style="--kt-toolbar-height:55px;--kt-toolbar-height-tablet-and-mobile:55px">
 		<!--begin::Main-->
 		<!--begin::Root-->
 		<div class="d-flex flex-column flex-root">
@@ -44,9 +44,9 @@
 
 					<!--begin::Content-->
 					<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
-							
+
 						@yield('content')
-												
+
 					</div>
 					<!--end::Content-->
 
@@ -58,7 +58,7 @@
 			<!--end::Page-->
 		</div>
 		<!--end::Root-->
-		
+
 		<!--begin::Chat drawer-->
 		<div id="kt_drawer_chat" class="bg-body" data-kt-drawer="true" data-kt-drawer-name="chat" data-kt-drawer-activate="true" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'300px', 'md': '500px'}" data-kt-drawer-direction="end" data-kt-drawer-toggle="#kt_drawer_chat_toggle" data-kt-drawer-close="#kt_drawer_chat_close">
 			<!--begin::Messenger-->
@@ -87,7 +87,7 @@
 							<button class="btn btn-sm btn-icon btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">
 								<i class="bi bi-three-dots fs-3"></i>
 							</button>
-							
+
 							<!--begin::Menu 3-->
 							<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg-light-primary fw-bold w-200px py-3" data-kt-menu="true">
 								<!--begin::Heading-->
@@ -140,7 +140,7 @@
 								<!--end::Menu item-->
 							</div>
 							<!--end::Menu 3-->
-							
+
 						</div>
 						<!--end::Menu-->
 						<!--begin::Close-->
@@ -165,7 +165,7 @@
 				<div class="card-body" id="kt_drawer_chat_messenger_body">
 					<!--begin::Messages-->
 					<div class="scroll-y me-n5 pe-5" data-kt-element="messages" data-kt-scroll="true" data-kt-scroll-activate="true" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_drawer_chat_messenger_header, #kt_drawer_chat_messenger_footer" data-kt-scroll-wrappers="#kt_drawer_chat_messenger_body" data-kt-scroll-offset="0px">
-						
+
 						<!--begin::Message(in)-->
 						<div class="d-flex justify-content-start mb-10">
 							<!--begin::Wrapper-->
@@ -401,7 +401,7 @@
 							<!--end::Wrapper-->
 						</div>
 						<!--end::Message(template for in)-->
-						
+
 					</div>
 					<!--end::Messages-->
 				</div>
@@ -434,7 +434,7 @@
 			<!--end::Messenger-->
 		</div>
 		<!--end::Chat drawer-->
-		
+
 		<!--begin::Scrolltop-->
 		<div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
 			<!--begin::Svg Icon | path: icons/duotone/Navigation/Up-2.svg-->
@@ -460,6 +460,7 @@
 		<script src="{{ URL::asset('assets/plugins/custom/fullcalendar/fullcalendar.bundle.js') }}"></script>
 		<!--end::Page Vendors Javascript-->
 		<!--begin::Page Custom Javascript(used by this page)-->
+		<script src="{{ URL::asset('assets/js/custom/documentation/general/toastr.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/widgets.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/apps/chat/chat.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/modals/create-app.js') }}"></script>
@@ -478,4 +479,3 @@
 	</body>
 	<!--end::Body-->
 </html>
-		

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
 use App\Http\Controllers\PlotSizeController;
+use App\Http\Controllers\PropertyTypeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,7 +22,7 @@ Route::get('/', function () {
 });
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
-   
+
 Route::group(['middleware' => ['auth']], function() {
     Route::resource('roles', RoleController::class);
     Route::resource('users', UserController::class);
@@ -42,6 +43,10 @@ Route::get('edit-project-type/{id}', [ProjectTypeController::class, 'edit']);
 Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
 Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
 
+Route::get('property-types', [PropertyTypeController::class, 'index']);
+Route::post('property-types', [PropertyTypeController::class, 'store']);
+Route::get('fetch-property-types', [PropertyTypeController::class, 'fetchPropertyTypes']);
+
 Route::get('/plot-sizes', [PlotSizeController::class, 'index']);
 Route::post('plot-sizes', [PlotSizeController::class, 'store']);
 Route::get('fetch-plot-sizes', [PlotSizeController::class, 'fetchPlotSize']);
@@ -50,7 +55,6 @@ Route::put('update-plot-size/{id}', [PlotSizeController::class, 'update']);
 Route::delete('delete-plot-size/{id}', [PlotSizeController::class, 'destroy']);
 
 Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
-Route::get('/property-types', [App\Http\Controllers\PropertyTypeController::class, 'index']);
 Route::get('/blocks', [App\Http\Controllers\BlockController::class, 'index']);
 Route::get('/plot-size', [App\Http\Controllers\PlotSizeController::class, 'index']);
 Route::get('/plot-no', [App\Http\Controllers\PlotNoController::class, 'index']);

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PropertyType;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class PropertyTypeController extends Controller
 {
@@ -14,6 +16,13 @@ class PropertyTypeController extends Controller
     public function index()
     {
         return view('propertyTypes.index');
+    }
+
+    public function fetchPropertyTypes(){
+      $propertyTypes = PropertyType::all();
+      return response()->json([
+          'propertyTypes'=>$propertyTypes,
+      ]);
     }
 
     /**
@@ -32,10 +41,30 @@ class PropertyTypeController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
-        //
-    }
+     public function store(Request $request)
+     {
+         $validator = Validator::make($request->all(), [
+             'name'=> 'required|max:191',
+         ]);
+
+         if($validator->fails())
+         {
+             return response()->json([
+                 'status'=>400,
+                 'errors'=>$validator->messages()
+             ]);
+         }
+         else
+         {
+             $propertyType = new PropertyType;
+             $propertyType->name = $request->input('name');
+             $propertyType->save();
+             return response()->json([
+                 'status'=>200,
+                 'message'=>'Property Type Added Successfully.'
+             ]);
+         }
+     }
 
     /**
      * Display the specified resource.
