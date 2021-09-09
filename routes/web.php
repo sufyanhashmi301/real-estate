@@ -1,10 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
 use App\Http\Controllers\PlotSizeController;
 use App\Http\Controllers\PropertyTypeController;
+use App\Http\Controllers\BlockController;
+use App\Http\Controllers\PlotNumberController;
+use App\Http\Controllers\FileNumberController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,10 +64,13 @@ Route::put('update-plot-size/{id}', [PlotSizeController::class, 'update']);
 Route::delete('delete-plot-size/{id}', [PlotSizeController::class, 'destroy']);
 
 Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
-Route::get('/blocks', [App\Http\Controllers\BlockController::class, 'index']);
+Route::resource('blocks', BlockController::class);
+Route::resource('plot-no', PlotNumberController::class);
+Route::resource('file-no', FileNumberController::class);
+
 Route::get('/plot-size', [App\Http\Controllers\PlotSizeController::class, 'index']);
-Route::get('/plot-no', [App\Http\Controllers\PlotNoController::class, 'index']);
-Route::get('/file-no', [App\Http\Controllers\FileNoController::class, 'index']);
+// Route::get('/plot-no', [App\Http\Controllers\PlotNoController::class, 'index']);
+// Route::get('/file-no', [App\Http\Controllers\FileNoController::class, 'index']);
 Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
 Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
 Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
