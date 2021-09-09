@@ -6,7 +6,7 @@
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -33,7 +33,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -51,7 +51,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -128,7 +128,7 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
@@ -217,15 +217,9 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="w-10px pe-2">
-								<div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
-								</div>
-							</th>
-							<th class="min-w-125px">No</th>
 							<th class="min-w-125px">Name</th>
-							<th class="min-w-125px">Email</th>
-							<th class="min-w-125px">Roles</th>
+							<th class="min-w-125px">Role</th>
+							<th class="min-w-125px">Phone</th>
 							<th class="text-end min-w-70px"></th>
 						</tr>
 						<!--end::Table row-->
@@ -235,22 +229,41 @@
 					<tbody class="fw-bold text-gray-600">
 						@foreach ($data as $key => $user)
 						<tr>
-							<td>{{ ++$i }}</td>
-							<td>{{ $user->name }}</td>
-							<td>{{ $user->email }}</td>
-							<td>
-								@if(!empty($user->getRoleNames()))
-								@foreach($user->getRoleNames() as $v)
-								<label class="badge badge-success">{{ $v }}</label>
-								@endforeach
-								@endif
+							<td class="d-flex align-items-center">
+								<!--begin:: Avatar -->
+								<div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
+									<a href="view.html">
+										<div class="symbol-label">
+											<img src="{{ asset('assets/media/avatars/150-26.jpg') }}" alt="Emma Smith" class="w-100" />
+										</div>
+									</a>
+								</div>
+								<!--end::Avatar-->
+								<!--begin::User details-->
+								<div class="d-flex flex-column">
+									<a href="view.html" class="text-gray-800 text-hover-primary mb-1">{{ $user->name }}</a>
+									<span>{{ $user->email }}</span>
+								</div>
+								<!--begin::User details-->
 							</td>
 							<td>
-								<a class="btn btn-info" href="{{ route('users.show',$user->id) }}">Show</a>
-								<a class="btn btn-primary" href="{{ route('users.edit',$user->id) }}">Edit</a>
-								{!! Form::open(['method' => 'DELETE','route' => ['users.destroy', $user->id],'style'=>'display:inline']) !!}
-								{!! Form::submit('Delete', ['class' => 'btn btn-danger']) !!}
-								{!! Form::close() !!}
+								@if(!empty($user->getRoleNames()))
+									@foreach($user->getRoleNames() as $v)
+										{{ $v }}
+									@endforeach
+								@endif
+							</td>
+							<td>0301 4389508</td>
+							<td>
+								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
+									<i class="bi bi-eye"></i>
+								</button>
+								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
+									<i class="bi bi-pencil-square"></i>
+								</button>
+								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
+									<i class="bi bi-trash"></i>
+								</button>
 							</td>
 						</tr>
 						@endforeach
@@ -263,7 +276,7 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 

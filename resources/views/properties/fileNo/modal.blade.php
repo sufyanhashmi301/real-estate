@@ -24,14 +24,15 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
+						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="{{ route('file-no.store') }}" method="POST">
+							@csrf
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Create New Property</h1>
+								<h1 class="mb-3">Create New File Number</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
+								<div class="text-muted fw-bold fs-5">If you need more info, please check
 									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
 								</div>
 								<!--end::Description-->
@@ -41,42 +42,12 @@
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<!--begin::Label-->
 								<label class="d-flex align-items-center fs-6 fw-bold mb-2">
-									<span class="required">Property Name</span>
+									<span class="required">File No</span>
 									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Specify a target name for future usage and reference" aria-label="Specify a target name for future usage and reference"></i>
 								</label>
 								<!--end::Label-->
-								<input type="text" class="form-control form-control-solid" placeholder="Enter Project Name" name="target_title">
+								<input type="text" class="form-control form-control-solid" placeholder="Enter File No" name="file_no">
 								<div class="fv-plugins-message-container invalid-feedback"></div>
-							</div>
-							<!--end::Input group-->
-							<!--begin::Input group-->
-							<div class="row g-9 mb-8">
-								<!--begin::Col-->
-								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<select class="form-select form-select-solid" aria-label="Select example">
-										<option>Select...</option>
-										<option value="1">One</option>
-										<option value="2">Two</option>
-										<option value="3">Three</option>
-									</select>
-								</div>
-								<!--end::Col-->
-								<!--begin::Col-->
-								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Location</label>
-									<!--begin::Input-->
-									<input type="text" class="form-control form-control-solid" placeholder="Enter Project Location" name="target_title">
-									<div class="fv-plugins-message-container invalid-feedback"></div>
-									<!--end::Input-->
-								</div>
-								<!--end::Col-->
-							</div>
-							<!--end::Input group-->
-							<!--begin::Input group-->
-							<div class="d-flex flex-column mb-8">
-								<label class="fs-6 fw-bold mb-2">Property Details</label>
-								<textarea class="form-control form-control-solid" rows="3" name="target_details" placeholder="Type Project Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
@@ -84,7 +55,7 @@
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
 								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
 								<span class="indicator-label">Submit</span>
-								<span class="indicator-progress">Please wait... 
+								<span class="indicator-progress">Please wait...
 								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
 								</button>
 							</div>
