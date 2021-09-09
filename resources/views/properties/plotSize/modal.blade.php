@@ -31,7 +31,7 @@
 								<h1 class="mb-3">Plot Size</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
+								<div class="text-muted fw-bold fs-5">If you need more info, please check
 									<a href="#" class="fw-bolder link-primary">Plot Guidelines</a>.
 								</div>
 								<!--end::Description-->
@@ -97,7 +97,7 @@
 								<h1 class="mb-3">Edit Plot Size</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
+								<div class="text-muted fw-bold fs-5">If you need more info, please check
 									<a href="#" class="fw-bolder link-primary">Plots Guidelines</a>.
 								</div>
 								<!--end::Description-->

@@ -32,7 +32,7 @@
 								<h1 class="mb-3">Create New User</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
+								<div class="text-muted fw-bold fs-5">If you need more info, please check
 									<a href="#" class="fw-bolder link-primary">User Guidelines</a>.
 								</div>
 								<!--end::Description-->
@@ -53,7 +53,6 @@
 								<label class="required fs-6 fw-bold mb-2">{{ __('Roles') }}</label>
 								<!--end::Label-->
 								<!--begin::Input-->
-								{!! Form::select('roles[]', $roles,$user->userRole->name, array('class' => 'form-control','multiple')) !!}
 								<select class="form-select form-select-solid" name="roles[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
 									<option></option>
 									<option value="1">Option 1</option>
@@ -142,7 +141,7 @@
 								<h1 class="mb-3">Edit Project</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
+								<div class="text-muted fw-bold fs-5">If you need more info, please check
 									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
 								</div>
 								<!--end::Description-->

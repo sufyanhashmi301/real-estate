@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Block;
 use Illuminate\Http\Request;
 
 class BlockController extends Controller
@@ -13,7 +14,8 @@ class BlockController extends Controller
      */
     public function index()
     {
-        return view('properties.blocks.index');
+      $blocks = Block::all();
+      return view('properties.blocks.index',compact('blocks'));
     }
 
     /**
@@ -34,7 +36,13 @@ class BlockController extends Controller
      */
     public function store(Request $request)
     {
-        //
+      $request->validate([
+          'block_title' =>  'required|max:191',
+
+      ]);
+      $data = $request->all();
+      $block = Block::create($data);
+      return redirect()->back()->with('success','successfully added');
     }
 
     /**
