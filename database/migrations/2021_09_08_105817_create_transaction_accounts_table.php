@@ -14,7 +14,17 @@ class CreateTransactionAccountsTable extends Migration
     public function up()
     {
         Schema::create('transaction_accounts', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->string('Trans_Acc_Name');
+            $table->unsignedBigInteger('PID');
+            $table->unsignedBigInteger('Parent_Type')->nullable();
+            $table->string('OB')->nullable();
+            $table->smallInteger('OB_Type')->nullable();
+            $table->unsignedBigInteger('BID')->default(1);
+            $table->unsignedBigInteger('Created_BY')->nullable();
+            $table->unsignedBigInteger('Updated_By')->nullable();
+            $table->time('Last_Activity')->nullable();
+            $table->foreign('PID')->references('id')->on('sub_head_accounts')->onDelete('restrict');
             $table->timestamps();
         });
     }
