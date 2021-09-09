@@ -20,7 +20,7 @@ class ProjectTypeController extends Controller
     
     public function fetchProjectType()
     {
-        $projectTypes = ProjectType::all();
+        $projectTypes = ProjectType::paginate(15);
         return response()->json([
             'projectTypes'=>$projectTypes,
         ]);
