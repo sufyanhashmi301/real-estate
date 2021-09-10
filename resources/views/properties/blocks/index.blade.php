@@ -255,11 +255,3 @@
 @include('properties.blocks.modal')
 
 @endsection
-
-@section('scripts')
-
-	<script type="text/javascript">
-		toastr.success("New order has been placed!");
-	</script>
-
-	@endsection
