@@ -302,6 +302,7 @@
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
+				<div class="pagination-panel"></div>
 			</div>
 			<!--end::Card body-->
 		</div>
@@ -323,15 +324,15 @@
 		
         fetchProjectType();
 
-        function fetchProjectType() {
+        function fetchProjectType(page) {
             $.ajax({
                 type: "GET",
-                url: "fetch-project-types",
+                url: "fetch-project-types?page="+page,
                 dataType: "json",
                 success: function (response) {
                     // console.log(response);
                     $('tbody').html("");
-                    $.each(response.projectTypes, function (key, item) {
+                    $.each(response.projectTypes.data, function (key, item) {
                         $('tbody').append('<tr>\
 							<td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="+item.id+" /></div></td>\
                             <td>' + item.name + '</td>\
@@ -339,6 +340,7 @@
                             <td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
                         \</tr>');
                     });
+                    pagination(response.projectTypes.total, response.projectTypes.per_page, response.projectTypes.current_page, response.projectTypes.to ,fetchProjectType);
                 }
             });
         }
