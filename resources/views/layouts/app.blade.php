@@ -467,6 +467,7 @@
 		<script src="{{ URL::asset('assets/js/custom/modals/upgrade-plan.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/intro.js') }}"></script>
 		<script src="{{ URL::asset('js/inc.func.js') }}"></script>
+		<script src="{{ URL::asset('assets/js/custom.js') }}"></script>
 		<!--end::Page Custom Javascript-->
 		<!--end::Javascript-->
 		<!--Begin::Google Tag Manager (noscript) -->

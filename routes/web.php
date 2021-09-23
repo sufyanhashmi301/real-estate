@@ -98,5 +98,8 @@ Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::c
 Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
 Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
 Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
+Route::get('/receipt-vouchers', [App\Http\Controllers\ReceiptVouchersController::class, 'index']);
+Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
+Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
 
 });
