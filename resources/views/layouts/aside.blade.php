@@ -2,6 +2,7 @@
  $projects=['projects', 'project-types'];
  $property=['properties', 'property-types', 'blocks', 'plot-size', 'plot-no'
  ,'file-no', 'payment-plan'];
+$accounts=['root-account', 'head-account', 'sub-head-account', 'transaction-account'];
 @endphp
 <!--begin::Aside-->
 <div id="kt_aside" class="aside aside-dark aside-hoverable" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_aside_mobile_toggle">
@@ -272,7 +273,7 @@
 					</div>
 				</div>
 
-				<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+				<div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $accounts)) hower show @endif">
 									<span class="menu-link">
 										<span class="menu-icon">
 											<i class="bi bi-archive fs-3"></i>
@@ -281,7 +282,7 @@
 										<span class="menu-arrow"></span>
 									</span>
 					<div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
-						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+						<div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $accounts)) hower show @endif">
 											<span class="menu-link">
 												<span class="menu-bullet">
 													<span class="bullet bullet-dot"></span>
@@ -324,6 +325,41 @@
 								</div>
 							</div>
 						</div>
+						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<span class="menu-link">
+										<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+										<span class="menu-title">Vouchers</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<div class="menu-sub menu-sub-accordion menu-active-bg">
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Receipt Vouchers</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Payment Vouchers</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Journal Vouchers</span>
+											</a>
+										</div>
+									</div>
+								</div>
 						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
 											<span class="menu-link">
 												<span class="menu-bullet">

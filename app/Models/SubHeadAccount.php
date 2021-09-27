@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class SubHeadAccount extends Model
 {
     use HasFactory;
+    protected $fillable=['name', 'HID'];
+
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re) {
+            $list.='<option value="'.$re->id.'">'.$re->name.'</option>';
+        }
+        return $list;
+    }
 }
