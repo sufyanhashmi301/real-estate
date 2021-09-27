@@ -80,7 +80,6 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
     Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
     Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
-
     Route::resource('/root-account', RootAccountController::class);
     Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
     Route::resource('/head-account', HeadAccountController::class);
@@ -99,5 +98,4 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
     Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
     Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
-
 });

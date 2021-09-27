@@ -297,114 +297,7 @@
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-
-					</tbody>
+					<tbody id="get_data" class="fw-bold text-gray-600"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -451,7 +344,7 @@
     get_data();
     function get_data(page){
         $.ajax({
-            url:"{{ url('get_head_account') }}?page="+page,
+            url:"{{ url('get_receipt_vouchers') }}?page="+page,
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             type:"POST",
             dataType:"JSON",
@@ -460,9 +353,8 @@
                 for(i in data.data){
                     htmlData+='<tr id="'+data.data[i].id+'">';
                     htmlData+='<td>'+(Number(i)+1)+'</td>';
-                    htmlData+='<td>'+data.data[i].name+'</td>';
-                    htmlData+='<td>'+data.data[i].root.name+'</td>';
-                    htmlData+='<td>'+(data.data[i].created_at.split('T'))[0]+'</td>';
+                    htmlData+='<td>'+data.data[i].trans_date+'</td>';
+                    htmlData+='<td>'+data.data[i].narration+'</td>';
                     htmlData+='<td>';
                     htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new"><i class="fa fa-edit"></i></a>';
                     htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';

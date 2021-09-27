@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
 use DB;
+use Auth;
 
 class ReceiptVouchersController extends Controller
 {
@@ -82,6 +83,10 @@ class ReceiptVouchersController extends Controller
                 'errors'  => $e->getMessage(),
             ], 400);
         }
+    }
+
+    public function get_data(Request $request){
+        return Transaction::orderBy('id', 'DESC')->paginate(15);
     }
 
     /**
