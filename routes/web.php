@@ -104,6 +104,7 @@ Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::
 Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
 Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
 Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
+Route::post('get_receipt_vouchers', [App\Http\Controllers\ReceiptVouchersController::class, 'get_data']);
 Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
 Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
 
