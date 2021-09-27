@@ -46,5 +46,5 @@ Thumbs.db
 *.mov
 *.wmv
 *.htaccess
-vendor/
+vendor/*
 

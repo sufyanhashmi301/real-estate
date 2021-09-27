@@ -25,6 +25,7 @@
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
 						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
+							<input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
@@ -54,7 +55,7 @@
 								</div>
 								<div class="col-md-3 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Payment Type</label>
-									<select class="form-control form-control-solid" name="vt">
+									<select class="form-control form-control-solid" name="payment_type">
 										<option value="">Select Payment Type...</option>
 										{!! App\Helpers\Account::payment_type() !!}
 									</select>

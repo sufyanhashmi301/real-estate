@@ -356,7 +356,7 @@
                     htmlData+='<td>'+data.data[i].trans_date+'</td>';
                     htmlData+='<td>'+data.data[i].narration+'</td>';
                     htmlData+='<td>';
-                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new"><i class="fa fa-edit"></i></a>';
+//                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
                     htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
                     htmlData+='</td>';
                     htmlData+='</tr>';
@@ -367,14 +367,14 @@
         })
     }
     function edit(id) {
-        $("#new").modal();
         $.ajax({
-            url: "{{ url('head-account') }}/" + id + "/edit",
+            url: "{{ url('receipt-vouchers') }}/" + id + "/edit",
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             success: function (data) {
                 $("#form input[name~='id']").val(data.id);
-                $("#form input[name~='name']").val(data.name);
-                $("#form select[name~='RID']").val(data.RID);
+                $("#form input[name~='trans_date']").val(data.trans_date);
+                $("#form input[name~='posting_date']").val(data.posting_date);
+                $("#form select[name~='payment_in']").val(data.payment_in);
             }
         })
     }

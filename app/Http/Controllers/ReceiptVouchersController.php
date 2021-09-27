@@ -108,7 +108,7 @@ class ReceiptVouchersController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Transaction::find($id);
     }
 
     /**
