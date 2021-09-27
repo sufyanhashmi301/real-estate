@@ -9,6 +9,7 @@ use App\Http\Controllers\PropertyTypeController;
 use App\Http\Controllers\BlockController;
 use App\Http\Controllers\PlotNumberController;
 use App\Http\Controllers\FileNumberController;
+use App\Http\Controllers\RoleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -87,10 +88,14 @@ Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'i
 Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
 Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
 
-Route::get('/root-account', [App\Http\Controllers\RootAccountController::class, 'index']);
-Route::get('/head-account', [App\Http\Controllers\HeadAccountController::class, 'index']);
-Route::get('/sub-head-account', [App\Http\Controllers\SubHeadAccountController::class, 'index']);
-Route::get('/transaction-account', [App\Http\Controllers\TransactionAccountController::class, 'index']);
+Route::resource('/root-account', RootAccountController::class);
+Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
+Route::resource('/head-account', HeadAccountController::class);
+Route::post('/get_head_account', [App\Http\Controllers\HeadAccountController::class, 'get_data']);
+Route::resource('/sub-head-account', SubHeadAccountController::class);
+Route::post('/get_sub_head_account', [App\Http\Controllers\SubHeadAccountController::class, 'get_data']);
+Route::resource('/transaction-account', TransactionAccountController::class);
+Route::post('/get_trans_acc', [App\Http\Controllers\TransactionAccountController::class, 'get_data']);
 
 Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
 Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
@@ -98,5 +103,8 @@ Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::c
 Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
 Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
 Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
+Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
+Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
+Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
 
 });

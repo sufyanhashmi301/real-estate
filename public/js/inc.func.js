@@ -1,18 +1,5 @@
 // JavaScript Document
-$(document).ready(function(){
-  $("input, select").focusin(function(){
-    $(this).css("background-color", "black");
-	$(this).css("color", "white");
-  });
-  $("input, select").focusout(function(){
-    $(this).css("background-color", "#FFFFFF");
-	 $(this).css("color", "black");
-  });
-});
-$(document).on('focus', '.select2-selection.select2-selection--single', function (e) {
-  $(this).closest(".select2-container").siblings('select:enabled').select2('open');
-	//$(this).css("background-color", "red");
-});
+
 
 function pagination(total_rec, per_page, cur_page, to, func, paginateClass, id) {
     var arr;

@@ -298,7 +298,7 @@
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
+					<tbody id="get_data" class="fw-bold text-gray-600">
 						<tr>
 							<!--begin::Checkbox-->
 							<td>
@@ -367,6 +367,79 @@
 <!--end::Post-->
 
 @include('subHeadAccount.modal')
-
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('sub-head-account.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                var er=ajaxcontent.responseJSON.success;
+                if(er=="false"){
+                    toastr.error('Something Wrong With your Query..');
+                }
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    $("#form select[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get_sub_head_account') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].name+'</td>';
+                    htmlData+='<td>'+data.data[i].headName+'</td>';
+                    htmlData+='<td>'+data.data[i].rootName+'</td>';
+                    htmlData+='<td>'+(data.data[i].created_at.split(' '))[0]+'</td>';
+                    htmlData+='<td>';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $("#new").modal();
+        $.ajax({
+            url: "{{ url('sub-head-account') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='name']").val(data.name);
+                $("#form select[name~='HID']").val(data.HID);
+            }
+        })
+    }
+</script>
 @endsection
 

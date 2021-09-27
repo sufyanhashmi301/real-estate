@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\RootAccount;
 
 class RootAccountController extends Controller
 {
@@ -34,7 +35,26 @@ class RootAccountController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rules = [
+            'name' => 'required',
+        ];
+        $message=[
+            'name.required'=>'Root Name Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=RootAccount::create($data);
+        }else{
+            $ret=RootAccount::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
+    }
+    public function get_data(){
+        return RootAccount::paginate(15);
     }
 
     /**
@@ -56,7 +76,7 @@ class RootAccountController extends Controller
      */
     public function edit($id)
     {
-        //
+        return RootAccount::find($id);
     }
 
     /**
