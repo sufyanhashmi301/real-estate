@@ -12,4 +12,5 @@ class Transaction extends Model
         'trans_date', 'posting_date', 'rec_date', 'narration', 'status',
         'Created_By', 'Updated_By', 'BID', 'created_at', 'updated_at', 'payment_type'];
     protected $attributes=['Created_By'=>0, 'Updated_By'=>0, 'BID'=>0];
+
 }
