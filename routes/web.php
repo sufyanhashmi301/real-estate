@@ -4,11 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
-use App\Http\Controllers\PlotSizeController;
 use App\Http\Controllers\PropertyTypeController;
-use App\Http\Controllers\BlockController;
-use App\Http\Controllers\PlotNumberController;
-use App\Http\Controllers\FileNumberController;
 use App\Http\Controllers\RoleController;
 
 /*
@@ -40,71 +36,68 @@ Route::group(['middleware' => ['auth']], function() {
         return Redirect::to('home');
     });
     Route::get('/projects', [ProjectController::class, 'index']);
-Route::post('projects', [ProjectController::class, 'store']);
-Route::get('fetch-projects', [ProjectController::class, 'fetchproject']);
-Route::get('edit-project/{id}', [ProjectController::class, 'edit']);
-Route::put('update-project/{id}', [ProjectController::class, 'update']);
-Route::delete('delete-project/{id}', [ProjectController::class, 'destroy']);
+    Route::post('projects', [ProjectController::class, 'store']);
+    Route::get('fetch-projects', [ProjectController::class, 'fetchproject']);
+    Route::get('edit-project/{id}', [ProjectController::class, 'edit']);
+    Route::put('update-project/{id}', [ProjectController::class, 'update']);
+    Route::delete('delete-project/{id}', [ProjectController::class, 'destroy']);
 
-Route::get('/project-types', [ProjectTypeController::class, 'index']);
-Route::post('project-types', [ProjectTypeController::class, 'store']);
-Route::get('fetch-project-types', [ProjectTypeController::class, 'fetchProjectType']);
-Route::get('edit-project-type/{id}', [ProjectTypeController::class, 'edit']);
-Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
-Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
+    Route::get('/project-types', [ProjectTypeController::class, 'index']);
+    Route::post('project-types', [ProjectTypeController::class, 'store']);
+    Route::get('fetch-project-types', [ProjectTypeController::class, 'fetchProjectType']);
+    Route::get('edit-project-type/{id}', [ProjectTypeController::class, 'edit']);
+    Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
+    Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
 
-Route::get('property-types', [PropertyTypeController::class, 'index']);
-Route::post('property-types', [PropertyTypeController::class, 'store']);
-Route::get('fetch-property-types', [PropertyTypeController::class, 'fetchPropertyTypes']);
+    Route::get('property-types', [PropertyTypeController::class, 'index']);
+    Route::post('property-types', [PropertyTypeController::class, 'store']);
+    Route::get('fetch-property-types', [PropertyTypeController::class, 'fetchPropertyTypes']);
 
-Route::get('/plot-sizes', [PlotSizeController::class, 'index']);
-Route::post('plot-sizes', [PlotSizeController::class, 'store']);
-Route::get('fetch-plot-sizes', [PlotSizeController::class, 'fetchPlotSize']);
-Route::get('edit-plot-size/{id}', [PlotSizeController::class, 'edit']);
-Route::put('update-plot-size/{id}', [PlotSizeController::class, 'update']);
-Route::delete('delete-plot-size/{id}', [PlotSizeController::class, 'destroy']);
 
-Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
-Route::resource('blocks', BlockController::class);
-Route::resource('plot-no', PlotNumberController::class);
-Route::resource('file-no', FileNumberController::class);
+    Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
+    Route::resource('blocks', BlockController::class);
+    Route::post('get_block', [App\Http\Controllers\BlockController::class, 'get_data']);
+    Route::resource('plot-no', PlotNumberController::class);
+    Route::post('get-plot-no', [App\Http\Controllers\PlotNumberController::class, 'get_data']);
+    Route::resource('file-no', FileNumberController::class);
+    Route::post('get-file-no', [App\Http\Controllers\FileNumberController::class, 'get_data']);
+    Route::resource('plot-sizes', PlotSizeController::class);
+    Route::post('get-plot-size', [App\Http\Controllers\PlotSizeController::class, 'get_data']);
 
-Route::get('/plot-size', [App\Http\Controllers\PlotSizeController::class, 'index']);
-// Route::get('/plot-no', [App\Http\Controllers\PlotNoController::class, 'index']);
-// Route::get('/file-no', [App\Http\Controllers\FileNoController::class, 'index']);
-Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
-Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
-Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
-Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
-Route::get('/transfer', [App\Http\Controllers\TransferController::class, 'index']);
 
-Route::get('/customer', [App\Http\Controllers\CustomerController::class, 'index']);
+    Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
+    Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
+    Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
+    Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
+    Route::get('/transfer', [App\Http\Controllers\TransferController::class, 'index']);
 
-Route::get('/users', [App\Http\Controllers\UserController::class, 'index']);
-Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
-Route::get('/roles', [App\Http\Controllers\RoleController::class, 'index']);
-Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
-Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
-Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
-Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
+    Route::get('/customer', [App\Http\Controllers\CustomerController::class, 'index']);
 
-Route::resource('/root-account', RootAccountController::class);
-Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
-Route::resource('/head-account', HeadAccountController::class);
-Route::post('/get_head_account', [App\Http\Controllers\HeadAccountController::class, 'get_data']);
-Route::resource('/sub-head-account', SubHeadAccountController::class);
-Route::post('/get_sub_head_account', [App\Http\Controllers\SubHeadAccountController::class, 'get_data']);
-Route::resource('/transaction-account', TransactionAccountController::class);
-Route::post('/get_trans_acc', [App\Http\Controllers\TransactionAccountController::class, 'get_data']);
+    Route::get('/users', [App\Http\Controllers\UserController::class, 'index']);
+    Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
+    Route::get('/roles', [App\Http\Controllers\RoleController::class, 'index']);
+    Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
+    Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
+    Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
+    Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
 
-Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
-Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
-Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
-Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
-Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
-Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
-Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
-Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
-Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
+    Route::resource('/root-account', RootAccountController::class);
+    Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
+    Route::resource('/head-account', HeadAccountController::class);
+    Route::post('/get_head_account', [App\Http\Controllers\HeadAccountController::class, 'get_data']);
+    Route::resource('/sub-head-account', SubHeadAccountController::class);
+    Route::post('/get_sub_head_account', [App\Http\Controllers\SubHeadAccountController::class, 'get_data']);
+    Route::resource('/transaction-account', TransactionAccountController::class);
+    Route::post('/get_trans_acc', [App\Http\Controllers\TransactionAccountController::class, 'get_data']);
+
+    Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
+    Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
+    Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
+    Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
+    Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
+    Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
+    Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
+    Route::get('/payment-vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'index']);
+    Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
 
 });

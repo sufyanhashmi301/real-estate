@@ -12,10 +12,9 @@ class FileNumberController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-      $fileNumbers = FileNumber::all();
-      return view('properties.fileNo.index',compact('fileNumbers'));
+    public function index(){
+
+      return view('properties.fileNo.index');
     }
 
     /**
@@ -36,13 +35,28 @@ class FileNumberController extends Controller
      */
     public function store(Request $request)
     {
-      $request->validate([
-          'file_no' =>  'required|max:191',
+        $rules = [
+            'file_no' => 'required',
+        ];
+        $message=[
+            'file_no.required'=>'File Number Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=FileNumber::create($data);
+        }else{
+            $ret=FileNumber::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
 
-      ]);
-      $data = $request->all();
-      $fileNumber = FileNumber::create($data);
-      return redirect()->back()->with('success','successfully added');
+    }
+
+    public function get_data(){
+        return FileNumber::paginate(15);
     }
 
     /**
@@ -62,9 +76,9 @@ class FileNumberController extends Controller
      * @param  \App\Models\FileNumber  $fileNumber
      * @return \Illuminate\Http\Response
      */
-    public function edit(FileNumber $fileNumber)
+    public function edit($id)
     {
-        //
+        return FileNumber::find($id);
     }
 
     /**

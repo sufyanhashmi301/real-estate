@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Block;
 use Illuminate\Http\Request;
+use App\Models\Block;
 
 class BlockController extends Controller
 {
@@ -14,8 +14,7 @@ class BlockController extends Controller
      */
     public function index()
     {
-      $blocks = Block::all();
-      return view('properties.blocks.index',compact('blocks'));
+      return view('properties.blocks.index');
     }
 
     /**
@@ -36,13 +35,28 @@ class BlockController extends Controller
      */
     public function store(Request $request)
     {
-      $request->validate([
-          'block_title' =>  'required|max:191',
+        $rules = [
+            'block_title' => 'required',
+        ];
+        $message=[
+            'block_title.required'=>'Block Title Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=Block::create($data);
+        }else{
+            $ret=Block::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
 
-      ]);
-      $data = $request->all();
-      $block = Block::create($data);
-      return redirect()->back()->with('success','successfully added');
+    }
+
+    public function get_data(){
+        return Block::paginate(15);
     }
 
     /**
@@ -64,7 +78,7 @@ class BlockController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Block::find($id);
     }
 
     /**

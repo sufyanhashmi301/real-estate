@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a
+class ComposerStaticInit8e30135f337a875f4138ab221c4c677c
 {
     public static $files = array (
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
@@ -1406,6 +1406,7 @@ class ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a
         'Faker\\Provider\\nl_BE\\Payment' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_BE/Payment.php',
         'Faker\\Provider\\nl_BE\\Person' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_BE/Person.php',
         'Faker\\Provider\\nl_BE\\PhoneNumber' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_BE/PhoneNumber.php',
+        'Faker\\Provider\\nl_BE\\Text' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_BE/Text.php',
         'Faker\\Provider\\nl_NL\\Address' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_NL/Address.php',
         'Faker\\Provider\\nl_NL\\Color' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_NL/Color.php',
         'Faker\\Provider\\nl_NL\\Company' => __DIR__ . '/..' . '/fakerphp/faker/src/Faker/Provider/nl_NL/Company.php',
@@ -5587,10 +5588,10 @@ class ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit0b205688ffb3e7fff7dc2796d3b1af1a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit8e30135f337a875f4138ab221c4c677c::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit8e30135f337a875f4138ab221c4c677c::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit8e30135f337a875f4138ab221c4c677c::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInit8e30135f337a875f4138ab221c4c677c::$classMap;
 
         }, null, ClassLoader::class);
     }
