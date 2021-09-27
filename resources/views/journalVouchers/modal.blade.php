@@ -1,7 +1,7 @@
 		<!--begin::Modal - Invite Friends-->
 		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
-			<div class="modal-dialog modal-lg">
+			<div class="modal-dialog modal-xl">
 				<div class="modal-content rounded">
 					<!--begin::Modal header-->
 					<div class="modal-header pb-0 border-0 justify-content-end">
@@ -50,6 +50,17 @@
 								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
 								</div>
 								<div class="col-md-4 fv-row">
+								<div class="col-md-3 fv-row">
+								    <label class="required fs-6 fw-bold mb-2">Transaction Date</label>
+								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
+								</div>
+								<div class="col-md-3 fv-row">
+								    <label class="required fs-6 fw-bold mb-2">Posting Date</label>
+								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
+								</div>
+							</div>
+							<div class="row g-9 mb-8">
+								<!-- <div class="col-md-4 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Branch</label>
 									<select class="form-control form-control-solid">
 										<option value="">Select Branch...</option>
@@ -58,6 +69,8 @@
 									</select>
 								</div>
 								<div class="col-md-4 fv-row">
+								</div> -->
+								<div class="col-md-3 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Back/Cash</label>
 									<select class="form-control form-control-solid">
 										<option value="">Select A/C...</option>
@@ -83,11 +96,20 @@
 									<label class="required fs-6 fw-bold mb-2">Transaction A/C</label>
 									<select class="form-control form-control-solid">
 										<option value="">Select Transaction A/C...</option>
+=======
+								<div class="col-md-3 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Payment To</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Payment To...</option>
 										<option value="landbuilding">Land and Building</option>
 										<option value="furniture">Furniture and Fixtures</option>
 									</select>
 								</div>
 								<div class="col-md-4 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Amount</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Amount" name="receive-amount">
+								</div>
+								<!-- <div class="col-md-4 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Invoices List</label>
 									<select class="form-control form-control-solid">
 										<option value="">Select Invoice...</option>
@@ -118,6 +140,22 @@
 									<input type="text" class="form-control form-control-solid" placeholder="Cheque No." name="chequeNo">
 								</div>
 								<div class="col-md-4 fv-row">
+								</div> -->
+								<div class="fv-row">
+									<label class="required fs-6 fw-bold mb-2">Particulars</label>
+									<textarea type="text" rows="3" class="form-control form-control-solid" placeholder="Particulars" name="particulars"></textarea>
+								</div>
+								<!-- <div class="col-md-4 fv-row">
+									<label class="fs-6 fw-bold mb-2">Balance</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Balance" name="balance">
+								</div> -->
+								
+								<!-- <div class="col-md-4 fv-row">
+									<label class="fs-6 fw-bold mb-2">Cheque No.</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Cheque No." name="chequeNo">
+								</div> -->
+								<!-- <div class="col-md-4 fv-row">
+>>>>>>> 8d5fe30246ccd1677b127c1e9100fd2d502505d9
 									<label class="fs-6 fw-bold mb-2">Currency Type</label>
 									<select class="form-control form-control-solid">
 										<option value="">Select Currency Type...</option>
@@ -126,15 +164,25 @@
 										<option value="saudi">Saudi Riyal</option>
 										<option value="uae">UAE Dirham</option>
 									</select>
+<<<<<<< HEAD
 								</div>
 								<div class="col-md-4 fv-row">
+=======
+								</div> -->
+								<!-- <div class="col-md-4 fv-row">
+>>>>>>> 8d5fe30246ccd1677b127c1e9100fd2d502505d9
 									<label class="fs-6 fw-bold mb-2">Conversion Rate</label>
 									<input type="text" class="form-control form-control-solid" placeholder="Conversion Rate" name="ConversionRate">
 								</div>
 								<div class="col-md-4 fv-row">
+<<<<<<< HEAD
 									<label class="fs-6 fw-bold mb-2">Manaul Jv No</label>
 									<input type="text" class="form-control form-control-solid" placeholder="Manaul Jv No" name="manualJvNo">
 								</div>
+=======
+									<label class="fs-6 fw-bold mb-2">Manual Receipt</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Manual Receipt No" name="manualReceiptNo">
+								</div> -->
 							</div>
 								
 							</div>

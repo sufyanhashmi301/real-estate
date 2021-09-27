@@ -1,7 +1,7 @@
 		<!--begin::Modal - Invite Friends-->
 		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
-			<div class="modal-dialog modal-lg">
+			<div class="modal-dialog modal-xl">
 				<div class="modal-content rounded">
 					<!--begin::Modal header-->
 					<div class="modal-header pb-0 border-0 justify-content-end">
@@ -24,56 +24,78 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
-							<input type="hidden" name="id" value="0">
+						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Receipt Vouchers</h1>
+								<h1 class="mb-3">Receipt Vouchers</h1>						
+								<!--end::Title-->
 							</div>
 							<!--end::Heading-->
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="row g-9 mb-8">
-								<div class="col-md-4 fv-row">
+								<div class="col-md-3 fv-row">
 								    <label class="required fs-6 fw-bold mb-2">Transaction Date</label>
-								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Transaction date" name="trans_date">
+								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
 								</div>
-								<div class="col-md-4 fv-row">
+								<div class="col-md-3 fv-row">
 								    <label class="required fs-6 fw-bold mb-2">Posting Date</label>
-								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Posting date" name="posting_date">
+								    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
 								</div>
-								<div class="col-md-4 fv-row">
+							</div>
+							<div class="row g-9 mb-8">
+								<!-- <div class="col-md-4 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Branch</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Branch...</option>
+										<option value="head-branch">Head Office Branch</option>
+										<option value="Lahore-branch">Lahore Branch</option>
+									</select>
+								</div> -->
+								<div class="col-md-3 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Back/Cash</label>
-									<select class="form-control form-control-solid" name="payment_in">
+									<select class="form-control form-control-solid">
 										<option value="">Select A/C...</option>
-										{!! App\Models\TransactionAccount::dropdown() !!}
+										<option value="CashInHand">Cash in Hand</option>
+										<option value="ABL">Allied Bank</option>
+										<option value="MB">Meezan Bank</option>
+										<option value="MCB">MCB</option>
+										<option value="HBL">HBL</option>
+										<option value="UBL">UBL</option>
 									</select>
 								</div>
-								<div class="col-md-4 fv-row">
+								<div class="col-md-3 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Payment Type</label>
-									<select class="form-control form-control-solid" name="payment_type">
+									<select class="form-control form-control-solid">
 										<option value="">Select Payment Type...</option>
-										<option value="1">Cash</option>
-										<option value="2">Cheque</option>
-										<option value="3">Online</option>
-										<option value="4">Other</option>
+										<option value="cash">Cash</option>
+										<option value="cheque">Cheque</option>
+										<option value="online">Online</option>
+										<option value="other">Other</option>
 									</select>
 								</div>
-								<div class="col-md-4 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Client A/C</label>
-									<select class="form-control form-control-solid" name="payment_from">
-										<option value="">Select Client...</option>
-										{!! App\Models\TransactionAccount::dropdown() !!}
+								<div class="col-md-3 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Payment To</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Payment To...</option>
+										<option value="landbuilding">Land and Building</option>
+										<option value="furniture">Furniture and Fixtures</option>
 									</select>
 								</div>
-								<div class="col-md-4 fv-row">
+								<div class="col-md-3 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Amount</label>
-									<input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Amount" name="amount">
+									<input type="text" class="form-control form-control-solid" placeholder="Amount" name="receive-amount">
 								</div>
-								<div class="col-md-12 fv-row">
+								<!-- <div class="col-md-4 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Invoices List</label>
+									<select class="form-control form-control-solid">
+										<option value="">Select Invoice...</option>
+									</select>
+								</div> -->
+								<div class="fv-row">
 									<label class="required fs-6 fw-bold mb-2">Particulars</label>
-									<textarea class="form-control form-control-solid" placeholder="Particulars" name="narration"></textarea>
+									<textarea type="text" rows="3" class="form-control form-control-solid" placeholder="Particulars" name="particulars"></textarea>
 								</div>
 							</div>
 								
@@ -82,9 +104,10 @@
 
 							<!--begin::Actions-->
 							<div class="text-center">
-								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="button" id="kt_modal_new_target_submit" onclick="save_rec()" class="btn btn-primary">
+								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>			<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
 								<span class="indicator-label">Submit</span>
+								<span class="indicator-progress">Please wait... 
+								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
 								</button>
 							</div>
 							<!--end::Actions-->
