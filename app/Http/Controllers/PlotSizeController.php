@@ -15,17 +15,9 @@ class PlotSizeController extends Controller
      */
     public function index(Request $request)
     {
-        $plotSizes = PlotSize::all();
        return view('properties.plotSize.index');
     }
-    
-    public function fetchPlotSize()
-    {
-        $plotSizes = PlotSize::all();
-        return response()->json([
-            'plotSizes'=>$plotSizes,
-        ]);
-    }
+
 
 
     /**
@@ -46,27 +38,28 @@ class PlotSizeController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'name'=> 'required|max:191',
-        ]);
+        $rules = [
+            'name' => 'required',
+        ];
+        $message=[
+            'name.required'=>'Plot Size Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=PlotSize::create($data);
+        }else{
+            $ret=PlotSize::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
 
-        if($validator->fails())
-        {
-            return response()->json([
-                'status'=>400,
-                'errors'=>$validator->messages()
-            ]);
-        }
-        else
-        {
-            $plotSize = new PlotSize;
-            $plotSize->name = $request->input('name');
-            $plotSize->save();
-            return response()->json([
-                'status'=>200,
-                'message'=>'Plot Size Added Successfully.'
-            ]);
-        }
+    }
+
+    public function get_data(){
+        return PlotSize::paginate(15);
     }
 
     /**
@@ -88,21 +81,7 @@ class PlotSizeController extends Controller
      */
     public function edit($id)
     {
-        $plotSize = PlotSize::find($id);
-        if($plotSize)
-        {
-            return response()->json([
-                'status'=>200,
-                'plotSize'=> $plotSize,
-            ]);
-        }
-        else
-        {
-            return response()->json([
-                'status'=>404,
-                'message'=>'No Plot Size Found.'
-            ]);
-        }
+        return PlotSize::find($id);
     }
 
     /**

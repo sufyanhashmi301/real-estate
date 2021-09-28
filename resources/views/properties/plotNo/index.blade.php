@@ -133,7 +133,7 @@
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_properties" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_plot_no" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -213,6 +213,7 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
+                            <th>&#35;</th>
 							<th class="min-w-125px">Plot Number</th>
 							<th class="min-w-125px">Created Date</th>
 							<th class="text-end min-w-70px"></th>
@@ -221,25 +222,7 @@
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-						@foreach ($plotNumbers as $plotNumber)
-						<tr>
-							<td>{{ $plotNumber->plot_no }}</td>
-							<td>{{ $plotNumber->created_at }}</td>
-							<td>
-								<button type="button" value="{{ $plotNumber->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="{{ $plotNumber->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="{{ $plotNumber->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-						</tr>
-						@endforeach
-					</tbody>
+					<tbody class="fw-bold text-gray-600" id="get_data"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -255,4 +238,70 @@
 
 @include('properties.plotNo.modal')
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('plot-no.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new_plot_no").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get-plot-no') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].plot_no+'</td>';
+                    htmlData+='<td>'+data.data[i].created_at+'</td>';
+                    htmlData+='<td class="text-end">';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_plot_no"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $("#new_plot_no").modal();
+        $.ajax({
+            url: "{{ url('plot-no') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='plot_no']").val(data.plot_no);
+            }
+        })
+    }
+</script>
 @endsection

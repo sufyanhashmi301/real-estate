@@ -6,7 +6,7 @@
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -33,7 +33,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -51,7 +51,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -128,12 +128,12 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal_plot_size" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_plot_size" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -283,22 +283,16 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="w-10px pe-2">
-								<div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
-								</div>
-							</th>
+							<th>&#35;</th>
 							<th class="min-w-125px">Plot Size</th>
 							<th class="min-w-125px">Created Date</th>
-							<th class="text-end min-w-70px">Actions</th>
+							<th class="text-end min-w-70px"></th>
 						</tr>
 						<!--end::Table row-->
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-						
-					</tbody>
+					<tbody class="fw-bold text-gray-600" id="get_data"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -307,196 +301,78 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 
 
 @include('properties.plotSize.modal')
 
-@endsection
-
-@section('scripts')
-
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script>
-    $(document).ready(function () {
-		
-        fetchPlotSize();
-
-        function fetchPlotSize() {
-            $.ajax({
-                type: "GET",
-                url: "{{ url('fetch-plot-sizes') }}",
-                dataType: "json",
-                success: function (response) {
-                    //console.log(response.plotSizes);
-                    $('tbody').html("");
-                    $.each(response.plotSizes, function (key, item) {
-                        $('tbody').append('<tr>\
-							<td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="+item.id+" /></div></td>\
-                            <td>' + item.name + '</td>\
-                            <td>' + item.created_at + '</td>\
-                            <td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
-                        \</tr>');
-                    });
-                }
-            });
-        }
-
-		$(document).on('click', '.add_plot_size', function (e) {
-            e.preventDefault();
-
-            $(this).text('Sending..');
-
-            var data = {
-                'name': $('.name').val(),
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('plot-sizes.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new_plot_size").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
             }
-
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get-plot-size') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].name+'</td>';
+                    htmlData+='<td>'+data.data[i].created_at+'</td>';
+                    htmlData+='<td class="text-end">';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_plot_size"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
                 }
-            });
-
-            $.ajax({
-                type: "POST",
-                url: "plot-sizes",
-                data: data,
-                dataType: "json",
-                success: function (response) {
-                    // console.log(response);
-                    if (response.status == 400) {
-                        $('#save_msgList').html("");
-                        $('#save_msgList').addClass('alert alert-danger');
-                        $.each(response.errors, function (key, err_value) {
-                            $('#save_msgList').append('<li>' + err_value + '</li>');
-                        });
-                        $('.add_plot_size').text('Save');
-                    } else {
-                        $('#save_msgList').html("");
-                        $('#success_message').addClass('alert alert-success');
-                        $('#success_message').text(response.message);
-                        $('#modal_plot_size').find('input').val('');
-                        $('.add_project').text('Save');
-                        $('#modal_plot_size').modal('hide');
-                        fetchPlotSize();
-                    }
-                }
-            });
-
-        });
-		
-        $(document).on('click', '.editbtn', function (e) {
-            e.preventDefault();
-            var plot_size_id = $(this).val();
-            $('#edit_plot_size').modal('show');
-            $.ajax({
-                type: "GET",
-                url: "edit-plot-size/" + plot_size_id,
-                success: function (response) {
-                    if (response.status == 404) {
-                        $('#success_message').addClass('alert alert-success');
-                        $('#success_message').text(response.message);
-                        $('#edit_plot_size').modal('hide');
-                    } else {
-                        $('#name').val(response.plotSize.name);
-                        $('#plot_size_id').val(plot_size_id);
-                    }
-                }
-            });
-            $('.btn-close').find('input').val('');
-
-        });
-
-        $(document).on('click', '.update_plot_size', function (e) {
-            e.preventDefault();
-
-            $(this).text('Updating..');
-            var id = $('#plot_size_id').val();
-            // alert(id);
-
-            var data = {
-                'name': $('#name').val(),
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
             }
-
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-
-            $.ajax({
-                type: "PUT",
-                url: "update-plot-size/" + id,
-                data: data,
-                dataType: "json",
-                success: function (response) {
-                    // console.log(response);
-                    if (response.status == 400) {
-                        $('#update_msgList').html("");
-                        $('#update_msgList').addClass('alert alert-danger');
-                        $.each(response.errors, function (key, err_value) {
-                            $('#update_msgList').append('<li>' + err_value +
-                                '</li>');
-                        });
-                        $('.update_plot_size').text('Update');
-                    } else {
-                        $('#update_msgList').html("");
-
-                        $('#success_message').addClass('alert alert-success');
-                        $('#success_message').text(response.message);
-                        $('#edit_plot_size').find('input').val('');
-                        $('.update_plot_size').text('Update');
-                        $('#edit_plot_size').modal('hide');
-                        fetchPlotSize();
-                    }
-                }
-            });
-
-        });
-
-		
-        $(document).on('click', '.deletebtn', function () {
-            var plot_size_id = $(this).val();
-            $('#DeleteModal').modal('show');
-            $('#deleteing_id').val(plot_size_id);
-        });
-
-        $(document).on('click', '.delete_plot_size', function (e) {
-            e.preventDefault();
-
-            $(this).text('Deleting..');
-            var id = $('#deleteing_id').val();
-
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-
-            $.ajax({
-                type: "DELETE",
-                url: "delete-plot-size/" + id,
-                dataType: "json",
-                success: function (response) {
-                    // console.log(response);
-                    if (response.status == 404) {
-                        $('#success_message').addClass('alert alert-success');
-                        $('#success_message').text(response.message);
-                        $('.delete_plot_size').text('Yes Delete');
-                    } else {
-                        $('#success_message').html("");
-                        $('#success_message').addClass('alert alert-success');
-                        $('#success_message').text(response.message);
-                        $('.delete_plot_size').text('Yes Delete');
-                        $('#DeleteModal').modal('hide');
-                        fetchPlotSize();
-                    }
-                }
-            });
-        });
-
-	});
+        })
+    }
+    function edit(id) {
+        $("#new_plot_size").modal();
+        $.ajax({
+            url: "{{ url('plot-sizes') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='name']").val(data.name);
+            }
+        })
+    }
 </script>
-
 @endsection
+

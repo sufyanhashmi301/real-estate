@@ -1,5 +1,5 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="kt_modal_properties" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="new_plot_no" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
@@ -24,8 +24,8 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="{{ route('plot-no.store') }}" method="POST">
-							@csrf
+						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                            <input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
@@ -53,11 +53,7 @@
 							<!--begin::Actions-->
 							<div class="text-center">
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
-								<span class="indicator-label">Submit</span>
-								<span class="indicator-progress">Please wait...
-								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-								</button>
+                                <button type="button" class="btn btn-primary" onclick="save_rec()">Submit</button>
 							</div>
 							<!--end::Actions-->
 							<div></div>

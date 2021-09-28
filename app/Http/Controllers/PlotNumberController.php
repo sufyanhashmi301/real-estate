@@ -14,8 +14,7 @@ class PlotNumberController extends Controller
      */
     public function index()
     {
-      $plotNumbers = PlotNumber::all();
-      return view('properties.plotNo.index',compact('plotNumbers'));
+      return view('properties.plotNo.index');
     }
 
     /**
@@ -36,13 +35,28 @@ class PlotNumberController extends Controller
      */
     public function store(Request $request)
     {
-      $request->validate([
-          'plot_no' =>  'required|max:191',
+        $rules = [
+            'plot_no' => 'required',
+        ];
+        $message=[
+            'plot_no.required'=>'Plot Number Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=PlotNumber::create($data);
+        }else{
+            $ret=PlotNumber::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
 
-      ]);
-      $data = $request->all();
-      $plotNumber = PlotNumber::create($data);
-      return redirect()->back()->with('success','successfully added');
+    }
+
+    public function get_data(){
+        return PlotNumber::paginate(15);
     }
 
     /**
@@ -62,9 +76,9 @@ class PlotNumberController extends Controller
      * @param  \App\Models\PlotNumber  $plotNumber
      * @return \Illuminate\Http\Response
      */
-    public function edit(PlotNumber $plotNumber)
+    public function edit($id)
     {
-        //
+        return PlotNumber::find($id);
     }
 
     /**

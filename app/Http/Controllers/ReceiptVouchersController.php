@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
 use DB;
+use Auth;
 
 class ReceiptVouchersController extends Controller
 {
@@ -84,6 +85,10 @@ class ReceiptVouchersController extends Controller
         }
     }
 
+    public function get_data(Request $request){
+        return Transaction::orderBy('id', 'DESC')->paginate(15);
+    }
+
     /**
      * Display the specified resource.
      *
@@ -103,7 +108,7 @@ class ReceiptVouchersController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Transaction::find($id);
     }
 
     /**
