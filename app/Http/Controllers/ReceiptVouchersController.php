@@ -57,7 +57,7 @@ class ReceiptVouchersController extends Controller
         $data['posting_date']=$request->posting_date;
         $data['amount']=$request->amount;
         $data['vt']=1;
-        $data['trans_code']=123;
+        $data['trans_code']=124;
         $data['narration']=$request->narration;
         $data['status']=0;
         $data['payment_type']=$request->payment_type;
@@ -86,7 +86,10 @@ class ReceiptVouchersController extends Controller
     }
 
     public function get_data(Request $request){
-        return Transaction::orderBy('id', 'DESC')->paginate(15);
+        $res=Transaction::groupBy('trans_code')->orderBy('id', 'DESC')->paginate(15);
+        return $res;
+//        return DB::table('transactions')->select(DB::raw())->paginate(15);
+
     }
 
     /**

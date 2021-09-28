@@ -5,7 +5,7 @@
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '183f036f84c353689aa83cd960a701fab2477c38',
+        'reference' => 'f87aec1a7e2a6a4c9e24f7ee2a1026a30a8fdb68',
         'name' => 'laravel/laravel',
         'dev' => true,
     ),
@@ -409,7 +409,7 @@
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '183f036f84c353689aa83cd960a701fab2477c38',
+            'reference' => 'f87aec1a7e2a6a4c9e24f7ee2a1026a30a8fdb68',
             'dev_requirement' => false,
         ),
         'laravel/sail' => array(
@@ -778,8 +778,8 @@
         'psr/log-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '1.0|2.0',
-                1 => '1.0.0 || 2.0.0 || 3.0.0',
+                0 => '1.0.0 || 2.0.0 || 3.0.0',
+                1 => '1.0|2.0',
             ),
         ),
         'psr/simple-cache' => array(

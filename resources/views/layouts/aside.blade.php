@@ -195,89 +195,53 @@
                         </div>
                     </div>
                 </div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('payment-plan')) ? 'active': '' }}" href="{{ url('payment-plan') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Payment Plan</span>
+									</a>
+								</div>
 
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                    <span class="menu-link">
-                        <span class="menu-icon">
-                            <i class="bi bi-clipboard-check fs-3"></i>
-                        </span>
-                        <span class="menu-title">Customers</span>
-                        <span class="menu-arrow"></span>
-                    </span>
-                    <div class="menu-sub menu-sub-accordion menu-active-bg">
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('customer')) ? 'active': '' }}" href="{{ url('customer') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Customer List</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                    <a class="menu-link" href="">
-                        <span class="menu-icon">
-                            <i class="bi bi-person-square fs-3"></i>
-                        </span>
-                        <span class="menu-title">Administrator</span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                            <a class="menu-link" href="">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">User Management</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-                            <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ url('users') }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Users</span>
-                                    </a>
-                                </div>
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('roles')) ? 'active': '' }}" href="{{ url('roles') }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Roles</span>
-                                    </a>
-                                </div>
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Permissions</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('staff-list')) ? 'active': '' }}" href="{{ url('staff-list') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Staff List</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('agents')) ? 'active': '' }}" href="{{ url('agents') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Agents</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+							</div>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('on-cash')) ? 'active': '' }}" href="{{ url('on-cash') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">On Cash</span>
+							</a>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('on-installment')) ? 'active': '' }}" href="{{ url('on-installment') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">On Installment</span>
+							</a>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('merge')) ? 'active': '' }}" href="{{ url('merge') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">Merge</span>
+							</a>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('transfer')) ? 'active': '' }}" href="{{ url('transfer') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">Transfer</span>
+							</a>
+						</div>
+					</div>
+				</div>
 
+<<<<<<< HEAD
                 <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
@@ -431,5 +395,243 @@
         </div>
     </div>
     <!--end::Aside menu-->
+=======
+				<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<span class="menu-link">
+										<span class="menu-icon">
+											<i class="bi bi-clipboard-check fs-3"></i>
+										</span>
+										<span class="menu-title">Customers</span>
+										<span class="menu-arrow"></span>
+									</span>
+					<div class="menu-sub menu-sub-accordion menu-active-bg">
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('customer')) ? 'active': '' }}" href="{{ url('customer') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">Customer List</span>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+					<a class="menu-link" href="">
+										<span class="menu-icon">
+											<i class="bi bi-person-square fs-3"></i>
+										</span>
+						<span class="menu-title">Administrator</span>
+						<span class="menu-arrow"></span>
+					</a>
+					<div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
+						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+							<a class="menu-link" href="">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">User Management</span>
+								<span class="menu-arrow"></span>
+							</a>
+							<div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ url('users') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Users</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('roles')) ? 'active': '' }}" href="{{ url('roles') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Roles</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Permissions</span>
+									</a>
+								</div>
+							</div>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('staff-list')) ? 'active': '' }}" href="{{ url('staff-list') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">Staff List</span>
+							</a>
+						</div>
+						<div class="menu-item">
+							<a class="menu-link {{ (request()->is('agents')) ? 'active': '' }}" href="{{ url('agents') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+								<span class="menu-title">Agents</span>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<span class="menu-link">
+										<span class="menu-icon">
+											<i class="bi bi-archive fs-3"></i>
+										</span>
+										<span class="menu-title">Accounts & Finance</span>
+										<span class="menu-arrow"></span>
+									</span>
+					<div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
+						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+											<span class="menu-link">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Setup</span>
+												<span class="menu-arrow"></span>
+											</span>
+							<div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('root-account')) ? 'active': '' }}" href="{{ url('root-account') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Root Account</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('head-account')) ? 'active': '' }}" href="{{ url('head-account') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Head Account</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('sub-head-account')) ? 'active': '' }}" href="{{ url('sub-head-account') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Sub Head Account</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('transaction-account')) ? 'active': '' }}" href="{{ url('transaction-account') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Transaction Account</span>
+									</a>
+								</div>
+							</div>
+						</div>
+						<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+											<span class="menu-link">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Accounts Report</span>
+												<span class="menu-arrow"></span>
+											</span>
+							<div class="menu-sub menu-sub-accordion menu-active-bg">
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('general-ledger')) ? 'active': '' }}" href="{{ url('general-ledger') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">General ledger</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('trial-balance')) ? 'active': '' }}" href="{{ url('trial-balance') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Trial Balance</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('expense-summary')) ? 'active': '' }}" href="{{ url('expense-summary') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Expense Summary</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('chart-of-account')) ? 'active': '' }}" href="{{ url('chart-of-account') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Chart of Account</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('profit-loss')) ? 'active': '' }}" href="{{ url('profit-loss') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Profit & Loss</span>
+									</a>
+								</div>
+								<div class="menu-item">
+									<a class="menu-link {{ (request()->is('balance-sheet')) ? 'active': '' }}" href="{{ url('balance-sheet') }}">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+										<span class="menu-title">Balance Sheet</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<span class="menu-link">
+										<span class="menu-icon">
+											<i class="bi bi-clipboard-check fs-3"></i>
+										</span>
+										<span class="menu-title">Vouchers</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<div class="menu-sub menu-sub-accordion menu-active-bg">
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Receipt Vouchers</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Payment Vouchers</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Journal Vouchers</span>
+											</a>
+										</div>
+									</div>
+								</div>
+			</div>
+			<!--end::Menu-->
+		</div>
+
+	</div>
+	<!--end::Aside menu-->
+>>>>>>> devAdeel
 </div>
 <!--end::Aside-->
