@@ -288,6 +288,7 @@
 									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
 								</div>
 							</th>
+							<th>VN</th>
 							<th class="min-w-125px">Transaction Date</th>
 							<th class="min-w-125px">Description</th>
 							<th class="min-w-125px">Amount</th>
@@ -328,7 +329,7 @@
                 $("#form input[name~='id']").val(0);
                 toastr.success('Operation Successfully..');
                 document.getElementById("form").reset();
-                $("#new").modal('hide');
+                $("#kt_modal_property_types").modal('hide');
                 get_data();
             },error:function(ajaxcontent) {
                 vali=ajaxcontent.responseJSON.errors;
@@ -354,6 +355,7 @@
                     htmlData+='<tr id="'+data.data[i].id+'">';
                     htmlData+='<td>'+(Number(i)+1)+'</td>';
                     htmlData+='<td>'+data.data[i].trans_date+'</td>';
+                    htmlData+='<td>'+data.data[i].trans_code+'</td>';
                     htmlData+='<td>'+data.data[i].narration+'</td>';
                     htmlData+='<td>';
 //                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
