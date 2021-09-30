@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Transaction;
 use DB;
 use Auth;
+use App\Helpers\Account;
 
 class ReceiptVouchersController extends Controller
 {
@@ -57,7 +58,7 @@ class ReceiptVouchersController extends Controller
         $data['posting_date']=$request->posting_date;
         $data['amount']=$request->amount;
         $data['vt']=1;
-        $data['trans_code']=124;
+        $data['trans_code']=Account::trans_code();
         $data['narration']=$request->narration;
         $data['status']=0;
         $data['payment_type']=$request->payment_type;
@@ -86,7 +87,7 @@ class ReceiptVouchersController extends Controller
     }
 
     public function get_data(Request $request){
-        $res=Transaction::groupBy('trans_code')->orderBy('id', 'DESC')->paginate(15);
+        $res=Transaction::where('vt',1)->groupBy('trans_code')->orderBy('id', 'DESC')->paginate(15);
         return $res;
 //        return DB::table('transactions')->select(DB::raw())->paginate(15);
 
