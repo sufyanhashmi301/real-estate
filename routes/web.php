@@ -100,5 +100,5 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/get_receipt_vouchers', [App\Http\Controllers\ReceiptVouchersController::class, 'get_data']);
     Route::resource('/payment-vouchers', PaymentVouchersController::class);
     Route::post('get_payment_vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'get_data']);
-    Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
+    Route::resource('/journal-vouchers', JournalVouchersController::class);
 });
