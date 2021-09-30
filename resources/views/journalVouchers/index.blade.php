@@ -289,126 +289,16 @@
 								</div>
 							</th>
 							<th class="min-w-125px">Transaction Date</th>
+							<th class="min-w-125px">VN</th>
 							<th class="min-w-125px">Description</th>
-							<th class="min-w-125px">Dr Amount</th>
-							<th class="min-w-125px">Cr Amount</th>
+							<th class="min-w-125px">Amount</th>
 							<th class="text-end min-w-70px">Actions</th>
 						</tr>
 						<!--end::Table row-->
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<td>1,200,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<td>1,200,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">30-12-2020</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Payment Received from........</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Date=-->
-							<td>1,100,000</td>
-							<td>1,200,000</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-
-					</tbody>
+					<tbody id="get_data" class="fw-bold text-gray-600"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -422,6 +312,75 @@
 <!--end::Post-->
 
 @include('journalVouchers.modal')
-
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('journal-vouchers.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#kt_modal_property_types").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    $("#form select[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get_journal_vouchers') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].trans_date+'</td>';
+                    htmlData+='<td>'+data.data[i].trans_code+'</td>';
+                    htmlData+='<td>'+data.data[i].narration+'</td>';
+                    htmlData+='<td>'+data.data[i].amount+'</td>';
+                    htmlData+='<td>';
+//                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $.ajax({
+            url: "{{ url('payment-vouchers') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='trans_date']").val(data.trans_date);
+                $("#form input[name~='posting_date']").val(data.posting_date);
+                $("#form select[name~='payment_in']").val(data.payment_in);
+            }
+        })
+    }
+</script>
 @endsection
 
