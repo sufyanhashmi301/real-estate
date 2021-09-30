@@ -58,7 +58,7 @@
 						    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
 						</div>
 						<!--begin::Col-->
-						<div class="col-md-4 fv-row">
+						<div class="col-md-3 fv-row">
 							<select class="form-select form-select-solid" aria-label="Select example">
 								<option>Select...</option>
 								<option value="1">One</option>
@@ -66,8 +66,10 @@
 								<option value="3">Three</option>
 							</select>
 						</div>
-						<div class="col-md-2 fv-row text-end">
-							<a href="#" class="btn btn-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</a>
+						<div class="col-md-3 fv-row text-end">
+							<a href="#" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</a>
+							<a href="#" class="btn btn-light-primary px-3 float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-printer fs-3"></i></a>
+							<a href="#" class="btn btn-light-primary px-3 float-start" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-file-earmark-excel fs-3"></i></a>
 						</div>
 						<!--end::Col-->
 					</div>
@@ -82,11 +84,6 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="w-10px pe-2">
-								<div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
-								</div>
-							</th>
 							<th class="min-w-125px">Date</th>
 							<th class="min-w-125px">Voucher</th>
 							<th class="min-w-125px">Description</th>
@@ -100,13 +97,6 @@
 					<!--begin::Table body-->
 					<tbody class="fw-bold text-gray-600">
 						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
 							<!--begin::Name=-->
 							<td>
 								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">14 Dec 2020</a>
@@ -129,13 +119,6 @@
 							<td class="text-end">25000</td>
 						</tr>
 						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
 							<!--begin::Name=-->
 							<td>
 								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">14 Dec 2020</a>
@@ -158,13 +141,6 @@
 							<td class="text-end">25000</td>
 						</tr>
 						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
 							<!--begin::Name=-->
 							<td>
 								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">14 Dec 2020</a>

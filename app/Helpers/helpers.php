@@ -1,5 +1,6 @@
 <?php
 namespace App\Helpers;
+use App\Models\Transaction;
 class Account{
     //voucher types
     public static function payment_type(){
@@ -9,5 +10,13 @@ class Account{
             $list.='<option value="'.$key.'">'.$val.'</option>';
         }
         return $list;
+    }
+    public static function trans_code(){
+        $tc=Transaction::max('trans_code');
+        if($tc>0){
+            return $tc+1;
+        }else {
+            return 1;
+        }
     }
 }
