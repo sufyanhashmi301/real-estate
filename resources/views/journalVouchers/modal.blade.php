@@ -1,14 +1,15 @@
+
 <!--begin::Modal - Invite Friends-->
 <div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
-	<!--begin::Modal dialog-->
-	<div class="modal-dialog modal-xl">
-		<div class="modal-content rounded">
-			<!--begin::Modal header-->
-			<div class="modal-header pb-0 border-0 justify-content-end">
-				<!--begin::Close-->
-				<div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
-					<!--begin::Svg Icon | path: icons/duotone/Navigation/Close.svg-->
-					<span class="svg-icon svg-icon-1">
+    <!--begin::Modal dialog-->
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content rounded">
+            <!--begin::Modal header-->
+            <div class="modal-header pb-0 border-0 justify-content-end">
+                <!--begin::Close-->
+                <div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotone/Navigation/Close.svg-->
+                    <span class="svg-icon svg-icon-1">
 								<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
 									<g transform="translate(12.000000, 12.000000) rotate(-45.000000) translate(-12.000000, -12.000000) translate(4.000000, 4.000000)" fill="#000000">
 										<rect fill="#000000" x="0" y="7" width="16" height="2" rx="1"></rect>
@@ -16,6 +17,7 @@
 									</g>
 								</svg>
 							</span>
+<<<<<<< HEAD
 					<!--end::Svg Icon-->
 				</div>
 				<!--end::Close-->
@@ -75,11 +77,10 @@
 									<textarea type="text" rows="3" class="form-control form-control-sm form-control-solid" placeholder="Particulars" name="narration"></textarea>
 								</div>
 								<!--row-->
-							</div>
+							</div> </div>
+                        <!--end::Input group-->
 
-						</div>
-						<!--end::Input group-->
-
+<<<<<<< HEAD
 						<!--begin::Actions-->
 						<div class="text-center">
 							<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>

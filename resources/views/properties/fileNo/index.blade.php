@@ -213,6 +213,7 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
+                            <th>&#35;</th>
 							<th class="min-w-125px">File Number</th>
 							<th class="min-w-125px">Created Date</th>
 							<th class="text-end min-w-70px"></th>
@@ -281,7 +282,7 @@
                     htmlData+='<td>'+data.data[i].file_no+'</td>';
                     htmlData+='<td>'+data.data[i].created_at+'</td>';
                     htmlData+='<td class="text-end">';
-                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_block"><i class="fa fa-edit"></i></a>';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_file_no"><i class="fa fa-edit"></i></a>';
                     htmlData+=' <button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
                     htmlData+='</td>';
                     htmlData+='</tr>';
