@@ -206,7 +206,7 @@
                     </span>
                     <div class="menu-sub menu-sub-accordion menu-active-bg">
                         <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('customer')) ? 'active': '' }}" href="{{ url('customer') }}">
+                            <a class="menu-link {{ (request()->is('customers')) ? 'active': '' }}" href="{{ url('customers') }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -389,40 +389,40 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
-                    <span class="menu-link">
-                        <span class="menu-icon">
-                            <i class="bi bi-clipboard-check fs-3"></i>
-                        </span>
-                        <span class="menu-title">Vouchers</span>
-                        <span class="menu-arrow"></span>
-                    </span>
-                    <div class="menu-sub menu-sub-accordion menu-active-bg">
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                            <span class="menu-link">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Receipt Vouchers</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
+                                <span class="menu-title">Vouchers</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                            <div class="menu-sub menu-sub-accordion menu-active-bg">
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Payment Vouchers</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
+                                        <span class="menu-title">Receipt Vouchers</span>
+                                    </a>
+                                </div>
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Journal Vouchers</span>
-                            </a>
+                                        <span class="menu-title">Payment Vouchers</span>
+                                    </a>
+                                </div>
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                        <span class="menu-title">Journal Vouchers</span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -64,6 +64,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('plot-sizes', PlotSizeController::class);
     Route::post('get-plot-size', [App\Http\Controllers\PlotSizeController::class, 'get_data']);
 
+    Route::resource('/customers', CustomerController::class);
+    Route::post('get_customer', [App\Http\Controllers\CustomerController::class, 'get_data']);
+
 
     Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
     Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
