@@ -56,7 +56,7 @@ class PaymentVouchersController extends Controller
         $data['trans_date']=$request->trans_date;
         $data['posting_date']=$request->posting_date;
         $data['amount']=$request->amount;
-        $data['vt']=1;
+        $data['vt']=2;
         $data['trans_code']=Account::trans_code();
         $data['narration']=$request->narration;
         $data['status']=0;
