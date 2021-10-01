@@ -3,6 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Agent;
+use App\Models\User;
+use Spatie\Permission\Models\Role;
+use Auth;
+use Hash;
+use App\helpers;
 
 class AgentsController extends Controller
 {
@@ -34,7 +40,44 @@ class AgentsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rules = [
+            'full_name' => 'required',
+            'father_name' => 'required',
+            'nic' => 'required',
+            'phone_no' => 'required',
+            'email' => 'required',
+            'password' => 'required',
+            'address' => 'required',
+        ];
+        $message=[
+            'full_name.required'=>'Full Name Required',
+            'father_name.required'=>'Father Name Required',
+            'nic.required'=>'NIC Required',
+            'phone_no.required'=>'Phone No Required',
+            'email.required'=>'Email Required',
+            'password.required'=>'Password Required',
+            'address.required'=>'Address Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token', 'password']);
+        $input['name'] = $request->full_name;
+        $input['email'] = $request->email;
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret = Agent::create($data);
+            $input['password'] = Hash::make($request->password);
+            $user = User::create($input);
+            $user->assignRole('Agent');
+        }else{
+            $ret=Agent::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
+    }
+
+    public function get_data(){
+        return Agent::paginate(15);
     }
 
     /**

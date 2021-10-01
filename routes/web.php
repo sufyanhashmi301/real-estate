@@ -67,6 +67,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('/customers', CustomerController::class);
     Route::post('get_customer', [App\Http\Controllers\CustomerController::class, 'get_data']);
 
+    Route::resource('/agents', AgentsController::class);
+    Route::get('get_agent', [App\Http\Controllers\AgentsController::class, 'get_data']);
+
 
     Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
     Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
@@ -82,7 +85,6 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
     Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
     Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
-    Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
     Route::resource('/root-account', RootAccountController::class);
     Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
     Route::resource('/head-account', HeadAccountController::class);

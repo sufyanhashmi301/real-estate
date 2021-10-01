@@ -36,39 +36,39 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column fv-row fv-plugins-icon-container">
 								<div class="row g-9 mb-5">
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">Customer Name</label>
-								    <input type="text" class="form-control form-control-sm form-control-solid" name="customer_name" placeholder="Customer Name">
-								</div>
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">Customer Father Name</label>
-								    <input type="text" class="form-control form-control-sm form-control-solid" name="father_name" placeholder="Customer Father Name">
-								</div>
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">NIC#</label>
-								    <input type="text"class="form-control form-control-sm form-control-solid" name="customer_nic" placeholder="NIC#">
-								</div>
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">Home Phone</label>
-								    <input type="text"class="form-control form-control-sm form-control-solid" name="home_phone_no" placeholder="Home Phone">
-								</div>
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">Office Phone</label>
-								    <input type="text"class="form-control form-control-sm form-control-solid" name="office_phone_no" placeholder="Office Phone">
-								</div>
-								<div class="col-md-4 fv-row">
-								    <label class="required fs-7 fw-bold mb-2">Cell No</label>
-								    <input type="text"class="form-control form-control-sm form-control-solid" name="cell_no" placeholder="Cell No">
-								</div>
-								<div class="col-md-6 fv-row">
-								<label class="required fs-7 fw-bold mb-2">Residential Address</label>
-								<input type="text" class="form-control form-control-sm form-control-solid" name="residential_address" placeholder="Residential Address">
-								</div>
-								<div class="col-md-6 fv-row mb-8">
-								<label class="required fs-7 fw-bold mb-2">Postal Address</label>
-								<input type="text" class="form-control form-control-sm form-control-solid" name="postal_address" placeholder="Postal Address">
-								</div>
-							</div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Customer Name</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="customer_name" placeholder="Customer Name">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Customer Father Name</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="father_name" placeholder="Customer Father Name">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">NIC#</label>
+                                        <input type="text"class="form-control form-control-sm form-control-solid" name="customer_nic" placeholder="NIC#">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Home Phone</label>
+                                        <input type="text"class="form-control form-control-sm form-control-solid" name="home_phone_no" placeholder="Home Phone">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Office Phone</label>
+                                        <input type="text"class="form-control form-control-sm form-control-solid" name="office_phone_no" placeholder="Office Phone">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Cell No</label>
+                                        <input type="text"class="form-control form-control-sm form-control-solid" name="cell_no" placeholder="Cell No">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Residential Address</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="residential_address" placeholder="Residential Address">
+                                    </div>
+                                    <div class="col-md-6 fv-row mb-8">
+                                        <label class="required fs-7 fw-bold mb-2">Postal Address</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="postal_address" placeholder="Postal Address">
+                                    </div>
+                                </div>
 
 							</div>
 							<!--end::Input group-->
