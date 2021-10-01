@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use DB;
+use App\Models\TransactionAccount;
 
 class CustomerController extends Controller
 {
@@ -72,13 +74,27 @@ class CustomerController extends Controller
         $this->validate($request, $rules, $message);
         $data=request()->except(['_token']);
         $id=$request->id;
-        if($id=='' || $id==0){
-            $ret=Customer::create($data);
-        }else{
-            $ret=Customer::where('id', $id)->update($data);
-        }
-        if($ret){
-            return response()->json(['success'=>'Added new record successfully.']);
+        $tData['Trans_Acc_Name']=$request->customer_name;
+        $tData['PID']=21;
+        DB::beginTransaction();
+        try {
+            if ($id == '' || $id == 0) {
+                $ret = Customer::create($data);
+                $tData['Parent_Type']=$ret->id;
+                TransactionAccount::create($tData);
+            } else {
+                $ret = Customer::where('id', $id)->update($data);
+            }
+            DB::commit();
+            if ($ret) {
+                return response()->json(['success' => 'Added new record successfully.']);
+            }
+        }catch (\Illuminate\Database\QueryException $e){
+            $code = $e->errorInfo[1];
+            return response()->json([
+                'success' => 'false',
+                'errors'  => $e->getMessage(),
+            ], 400);
         }
 
     }
