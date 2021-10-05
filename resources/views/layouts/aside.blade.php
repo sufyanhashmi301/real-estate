@@ -340,7 +340,7 @@
                             </span>
                             <div class="menu-sub menu-sub-accordion menu-active-bg">
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('general-ledger')) ? 'active': '' }}" href="{{ url('general-ledger') }}">
+                                    <a class="menu-link {{ (request()->is('general-ledger')) ? 'active': '' }}" href="{{ url('Reports/general-ledger') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -348,7 +348,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('trial-balance')) ? 'active': '' }}" href="{{ url('trial-balance') }}">
+                                    <a class="menu-link {{ (request()->is('trial-balance')) ? 'active': '' }}" href="{{ url('Reports/trial-balance') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -356,7 +356,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('expense-summary')) ? 'active': '' }}" href="{{ url('expense-summary') }}">
+                                    <a class="menu-link {{ (request()->is('expense-summary')) ? 'active': '' }}" href="{{ url('Reports/expense-summary') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -364,7 +364,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('chart-of-account')) ? 'active': '' }}" href="{{ url('chart-of-account') }}">
+                                    <a class="menu-link {{ (request()->is('chart-of-account')) ? 'active': '' }}" href="{{ url('Reports/chart-of-account') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -372,7 +372,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('profit-loss')) ? 'active': '' }}" href="{{ url('profit-loss') }}">
+                                    <a class="menu-link {{ (request()->is('profit-loss')) ? 'active': '' }}" href="{{ url('Reports/profit-loss') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -380,7 +380,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('balance-sheet')) ? 'active': '' }}" href="{{ url('balance-sheet') }}">
+                                    <a class="menu-link {{ (request()->is('balance-sheet')) ? 'active': '' }}" href="{{ url('Reports/balance-sheet') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>

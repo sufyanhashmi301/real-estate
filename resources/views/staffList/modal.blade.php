@@ -1,5 +1,5 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="kt_modal_staff_list" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
