@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html style="height: 100%;box-sizing: border-box;">
+<html>
 
 <head>
 
@@ -52,7 +52,6 @@
 
 			position: relative;
 
-			bottom: 40px;
 
 		}
 
@@ -134,9 +133,9 @@
 
 </head>
 
-<body style="width: 100%;">
+<body>
 
-<div class="pcontainer col-sm-12">
+<div class="pcontainer col-sm-12" style="width: 1270px;margin: auto;">
 
 	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
 
@@ -178,7 +177,27 @@
 
 				<div class="headerDiv" style="text-align: left;">
 
-					<p style="margin: 5px 0;font-size: 12px;">Statement of : <strong> {{ $account }}</strong></p>
+					<p style="margin: 10px 0;font-size: 12px;">Statement of : <strong> {{ $account }}</strong></p>
+
+					<div id="btns" style="margin-bottom: 10px;">
+
+		<form method="post">
+
+			<input type="hidden" name="df" value="20-09-2019">
+
+			<input type="hidden" name="dt" value="15-09-2021">
+
+			<input type="hidden" name="acc_id" value="56">
+
+			<input type="hidden" name="cur_type" value="">
+
+			<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-print"></i> Print</button>
+
+			<button class="btn btn-sm btn-info" formaction="excel/ex_ledger" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
+
+		</form>
+
+	</div>
 
 				</div>
 
@@ -272,42 +291,17 @@
 
 	</table><br>
 
-
-	<div id="btns" style="margin-bottom: 10px;">
-
-		<form method="post">
-
-			<input type="hidden" name="df" value="20-09-2019">
-
-			<input type="hidden" name="dt" value="15-09-2021">
-
-			<input type="hidden" name="acc_id" value="56">
-
-			<input type="hidden" name="cur_type" value="">
-
-			<button class="btn btn-sm btn-info" formaction="excel/ex_ledger" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
-
-			<button class="btn btn-sm btn-primary" type="submit" formaction="ms-word/w_ledger"><i class="fa fa-file-word-o"></i> Word</button>
-
-			<button class="btn btn-sm btn-outline-primary" type="button" onClick="show_modal('sinv')"><i class="fa fa-envelope"></i> Email</button>
-
-			<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-print"></i> Print</button>
-
-		</form>
-
-	</div>
-
 	<div class="page-footer">
 
 		<table class="footer" style="width: 100%; font-family: sans-serif;border-top: 1px solid #000;">
 
 			<tr>
 
-				<td style="padding: 5px;text-align: left;font-size: 12px;">Powered By: Techno-4 Solutions</td>
+				<td style="padding: 8px 0px;text-align: left;font-size: 12px;">Powered By: Technofour Solutions</td>
 
-				<td style="padding: 5px;text-align: center;font-size: 12px;">Website: www.techno-4.com</td>
+				<td style="padding: 8px 0px;text-align: center;font-size: 12px;">Website: www.technofoursolutions.com</td>
 
-				<td style="padding: 5px;text-align: right;font-size: 12px;">Contact No: 0324-1234567</td>
+				<td style="padding: 8px 0px;text-align: right;font-size: 12px;">Contact No: 0324-1234567</td>
 
 			</tr>
 

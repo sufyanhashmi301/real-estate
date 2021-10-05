@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html style="height: 100%;box-sizing: border-box;">
+<html>
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" type="text/css" href="../../assets/plugins/bootstrap/css/bootstrap.min.css">
@@ -42,34 +42,88 @@
 </head>
 
 <body>
-<div class="pcontainer col-sm-12">
-  <table width="100%" style="font-family: sans-serif;">
-    <tr>
-      <td width="33.33%"><img src="../../comp_logo/barcode_pakistan_2020.png" width="150" /></td>
-      <td width="33.33%" style="text-align: center;"><h4 style="margin-bottom: 10px;margin-top: 5px;font-size: 14px;">Head Office</h4>
-        <p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">16 Ferozpur Road, Mozang Chungi, Lahore</p>
-        <p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;"> Phone: 4298765432</p>
-        <p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Email: azeem@shahtajtravel.com</p>
-        <p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Govt. Lic No:321, IATA No: 133, NTN: 85212</p></td>
-      <td width="33.33%" style="text-align: right;"><img src="../../iyata_logo/iata.png" width="100" /></td>
-    </tr>
-    <tr style="text-align: center;"><td></td><td></td><td></td></tr>
-  </table>
-  <table style="width: 100%; font-family: sans-serif;text-align: center; border-collapse: collapse;">
-    <thead>
-      <tr>
-      	<td colspan="3">
-      		<div class="headerDiv" style="text-align: left;"></div>
-      		<div class="headerDiv">
-      			<h4 style="margin-bottom: 0px;margin-top: 5px;font-size: 14px;">Expenses Summary</h4>
-      			<h5 style="margin-bottom: 10px; margin-top: 2px; font-size: 12px;">From:  | To: </h5>
-      		</div>
-      		<div class="headerDiv">
-      			<h5 style="margin-bottom: 0px; margin-top: 2px; font-size: 11px;text-align: right;font-weight:100;">Printing Date: 2021-09-24 15:21:33</h5>
-        		<!--<h5 style="margin-bottom: 10px; margin-top: 2px; font-size: 11px;text-align: right;font-weight:100;" id="pnumber"></h5>-->
-      		</div>
-      	</td>
-      </tr>
+<div class="pcontainer col-sm-12" style="width: 1270px;margin: auto;">
+
+	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
+
+		<tr>
+
+			<td width="33.33%"><img src="{{ URL::asset('assets/media/logos/logo-default.png') }}" width="150"/>
+
+			</td>
+
+			<td width="33.33%" style="text-align: center;">
+
+				<h4 style="margin-bottom: 10px;margin-top: 5px;font-size: 14px;">Real Estate<span style="font-size:12px"></span></h4>
+
+				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;"> Phone: 4298765432</p>
+
+				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Email:azeem@realestate.com</p>
+
+				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Govt. Lic No:321, IATA No:133, NTN: 85212</p>
+
+			</td>
+
+			<td width="33.33%" style="text-align: right;">
+				{{--<img src="../../iyata_logo/iata.png" width="100"/>--}}
+
+			</td>
+
+		</tr>
+
+	</table>
+
+
+	<table class="new-table" style="width: 100%; font-family: sans-serif;text-align: center; border-collapse: collapse;" cellpadding="5">
+
+		<thead>
+
+		<tr>
+
+			<td colspan="7">
+
+				<div class="headerDiv" style="text-align: left;">
+					<div id="btns" style="margin-bottom: 10px;">
+
+		<form method="post">
+
+			<input type="hidden" name="df" value="20-09-2019">
+
+			<input type="hidden" name="dt" value="15-09-2021">
+
+			<input type="hidden" name="acc_id" value="56">
+
+			<input type="hidden" name="cur_type" value="">
+
+			<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-print"></i> Print</button>
+
+			<button class="btn btn-sm btn-info" formaction="excel/ex_ledger" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
+
+		</form>
+
+	</div>
+
+				</div>
+
+				<div class="headerDiv">
+
+					<h4 style="margin-bottom: 0px;margin-top: 5px;font-size: 14px;">Expenses Summary</h4>
+
+					<h5 style="margin-bottom: 10px; margin-top: 2px; font-size: 12px;">From: 20-09-2019 | To: 15-09-2021</h5>
+
+				</div>
+
+				<div class="headerDiv">
+
+					<h5 style="margin-bottom: 0px; margin-top: 2px; font-size: 11px;text-align: right;font-weight:100;">Printing Date: 2021-09-20 13:23:29</h5>
+
+					<!--<h5 style="margin-bottom: 10px; margin-top: 2px; font-size: 11px;text-align: right;font-weight:100;" id="pnumber"></h5>-->
+
+				</div>
+
+			</td>
+
+		</tr>
       <tr style="border: 1px solid #000;font-size: 12px;">
         <th style="border: 1px solid #000; padding: 3px;">Account Name</th>
         <th style="border: 1px solid #000; padding: 3px;">Total Transactions</th>
@@ -142,26 +196,23 @@
     	</tr>
     </tfoot>
   </table>
-  <div id="btns">
-	<form method="post">
-		<input type="hidden" name="df" value="">
-		<input type="hidden" name="dt" value="">
-		<input type="hidden" name="branch_id" value="0">
-		<button class="btn btn-sm btn-info" formaction="excel/ex_expenses_summary" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
-		<button class="btn btn-sm btn-primary" type="submit" formaction="ms-word/w_expenses_summary"><i class="fa fa-file-word-o"></i> Word</button>
-		<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-file-pdf-o"></i> Print</button>
-		<!--<button class="btn btn-sm btn-outline-primary" type="button" onClick="show_modal('sinv')"><i class="fa fa-envelope"></i> Email</button>-->
-	</form>
-  </div>
   <div class="page-footer">
-	  <table class="footer" style="width: 100%; font-family: sans-serif;bottom: 0px;border-top: 1px solid #000; margin-top:5px;">
-		<tr>
-		  <td style="padding-top: 10px;padding-bottom: 10px;text-align: left;font-size: 12px;">Powered By: 7Skysoft</td>
-		  <td style="padding-top: 10px;padding-bottom: 10px;text-align: center;font-size: 12px;">Website: www.7skysoft.com</td>
-		  <td style="padding-top: 10px;padding-bottom: 10px;text-align: right;font-size: 12px;">Contact No: 042 37500125 - 03008117582</td>
-		</tr>
-	  </table>
-  </div>
+
+		<table class="footer" style="width: 100%; font-family: sans-serif;border-top: 1px solid #000;">
+
+			<tr>
+
+				<td style="padding: 8px 0px;text-align: left;font-size: 12px;">Powered By: Technofour Solutions</td>
+
+				<td style="padding: 8px 0px;text-align: center;font-size: 12px;">Website: www.technofoursolutions.com</td>
+
+				<td style="padding: 8px 0px;text-align: right;font-size: 12px;">Contact No: 0324-1234567</td>
+
+			</tr>
+
+		</table>
+
+	</div>
 </div>
 <script src="../dist/jspdf.min.js"></script> 
 <script src="../dist/jspdf.debug.js"></script> 

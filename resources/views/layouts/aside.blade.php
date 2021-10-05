@@ -265,14 +265,6 @@
                             </div>
                         </div>
                         <div class="menu-item">
-                            <a class="menu-link {{ (request()->is('staff-list')) ? 'active': '' }}" href="{{ url('staff-list') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Staff List</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
                             <a class="menu-link {{ (request()->is('agents')) ? 'active': '' }}" href="{{ url('agents') }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
