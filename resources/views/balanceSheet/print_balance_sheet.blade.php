@@ -45,7 +45,7 @@
 </head>
 
 <body>
-<div class="pcontainer col-sm-12" style="width: 1270px;margin: auto;">
+<div class="pcontainer col-sm-12" style="width: 95%;margin: auto;">
 
 	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
 
