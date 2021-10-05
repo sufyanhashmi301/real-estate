@@ -1,10 +1,10 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="new_agent" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
 					<!--begin::Modal header-->
-					<div class="modal-header pb-0 border-0 justify-content-end">
+					<div class="modal-header pt-2 pb-0 border-0 justify-content-end">
 						<!--begin::Close-->
 						<div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
 							<!--begin::Svg Icon | path: icons/duotone/Navigation/Close.svg-->
@@ -24,35 +24,59 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
+						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                            <input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">Agent</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
 							<!--end::Heading-->
 							<!--begin::Input group-->
-							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
-								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Project Type" name="target_title">
-								</div>
-							</div>
+                            <div class="d-flex flex-column fv-row fv-plugins-icon-container">
+                                <div class="row g-9 mb-5">
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Full Name</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="full_name" placeholder="First Name">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Father Name</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="father_name" placeholder="Father Name">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">NIC#</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="nic" placeholder="NIC#">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Phone No.</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="phone_no" placeholder="Phone No">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Email</label>
+                                        <input type="email" class="form-control form-control-sm form-control-solid" name="email" placeholder="Email">
+                                    </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Password</label>
+                                        <input type="password" class="form-control form-control-sm form-control-solid" name="password" placeholder="Password">
+                                    </div>
+                                    <div class="col-md-12 fv-row mb-8">
+                                        <label class="required fs-7 fw-bold mb-2">Address</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="address" placeholder="Address">
+                                    </div>
+                                </div>
+
+                            </div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
 							<div class="text-center">
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
-								<span class="indicator-label">Submit</span>
-								<span class="indicator-progress">Please wait... 
-								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-								</button>
+                                <button type="button" class="btn btn-primary" onclick="save_rec()">Submit</button>
 							</div>
 							<!--end::Actions-->
 							<div></div>

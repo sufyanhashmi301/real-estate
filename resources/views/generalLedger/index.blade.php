@@ -49,26 +49,25 @@
 		<div class="card">
 			<!--begin::Card header-->
 			<div class="border-0 pt-6">
-				<form>
+				<form id="form" action="{{ url('Reports/general_ledger') }}" method="post" target="_blank">
+					@CSRF
 					<div class="row px-2 mx-4 mb-8">
 
 						<div class="col-md-3 fv-row">
-						<input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
+						<input class="form-control form-control-solid kt_daterangepicker_3" name="df" placeholder="Pick date rage">
 						</div>
 						<div class="col-md-3 fv-row">
-						    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
+						    <input class="form-control form-control-solid kt_daterangepicker_3" name="dt" placeholder="Pick date rage">
 						</div>
 						<!--begin::Col-->
 						<div class="col-md-3 fv-row">
-							<select class="form-select form-select-solid" aria-label="Select example">
-								<option>Select...</option>
-								<option value="1">One</option>
-								<option value="2">Two</option>
-								<option value="3">Three</option>
+							<select class="form-select form-select-solid" aria-label="Select example" name="LID">
+								<option>Select A/C</option>
+								{!! App\Models\TransactionAccount::dropdown() !!}
 							</select>
 						</div>
 						<div class="col-md-3 fv-row text-end">
-							<a href="#" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</a>
+							<button type="submit" onclick="get_data()" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
 							<a href="#" class="btn btn-light-primary px-3 float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-printer fs-3"></i></a>
 							<a href="#" class="btn btn-light-primary px-3 float-start" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-file-earmark-excel fs-3"></i></a>
 						</div>
@@ -175,8 +174,19 @@
 	
 </div>
 <!--end::Post-->
-
 @include('projects.modal')
-
+<script type="text/javascript">
+	function get_data() {
+		$.ajax({
+			url:"{{ url('Reports/get_general_ledger') }}",
+			type:"POST",
+			data:$("#form").serialize(),
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+			success:function (data) {
+				
+            }
+		});
+    }
+</script>
 @endsection
 

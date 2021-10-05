@@ -11,4 +11,12 @@ class FileNumber extends Model
     protected $fillable = [
         'file_no',
     ];
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re){
+            $list.='<option value="'.$re->id.'">'.$re->file_no.'</option>';
+        }
+        return $list;
+    }
 }

@@ -15,4 +15,13 @@ class Project extends Model
         'project_location',
         'project_desc',
     ];
+
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re) {
+            $list.='<option value="'.$re->id.'">'.$re->project_name.'</option>';
+        }
+        return $list;
+    }
 }

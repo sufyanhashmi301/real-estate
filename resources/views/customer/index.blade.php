@@ -1,12 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Customers'))
+
 @section('content')
 
 <!--begin::Toolbar-->
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -33,7 +35,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -51,7 +53,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -128,12 +130,12 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_toolbar_customer" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_customer" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -166,7 +168,7 @@
 							</svg>
 						</span>
 						<!--end::Svg Icon-->
-						<input type="text" data-kt-customer-table-filter="search" class="form-control form-control-solid w-250px ps-15" placeholder="Search Customers" />
+						<input type="text" data-kt-customer-table-filter="search" class="form-control form-control-sm form-control-solid w-250px ps-15" placeholder="Search Customers" />
 					</div>
 					<!--end::Search-->
 				</div>
@@ -176,7 +178,7 @@
 					<!--begin::Toolbar-->
 					<div class="d-flex justify-content-end" data-kt-customer-table-toolbar="base">
 						<!--begin::Filter-->
-						<button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">
+						<button type="button" class="btn btn-sm btn-light-primary me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">
 						<!--begin::Svg Icon | path: icons/duotone/Text/Filter.svg-->
 						<span class="svg-icon svg-icon-2">
 							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -283,135 +285,19 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="w-10px pe-2">
-								<div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
-								</div>
-							</th>
+                            <th>&#35;</th>
 							<th class="min-w-125px">Name</th>
 							<th class="min-w-125px">CNIC</th>
 							<th class="min-w-125px">Phone Number</th>
 							<th class="min-w-125px">Address</th>
 							<th class="min-w-125px">Created Date</th>
-							<th class="text-end min-w-70px">Actions</th>
+                            <th class="text-end min-w-70px"></th>
 						</tr>
 						<!--end::Table row-->
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Emma Smith</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Email=-->
-							<td>
-								<a href="#" class="text-gray-600 text-hover-primary mb-1">12345-6789098-7</a>
-							</td>
-							<!--end::Email=-->
-							<td>9876543212</td>
-							<td>Bldg# 17, T-Block, DHA Phase 2, Lahore</td>
-							<!--begin::Date=-->
-							<td>14 Dec 2020, 8:43 pm</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Emma Smith</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Email=-->
-							<td>
-								<a href="#" class="text-gray-600 text-hover-primary mb-1">12345-6789098-7</a>
-							</td>
-							<!--end::Email=-->
-							<td>9876543212</td>
-							<td>Bldg# 17, T-Block, DHA Phase 2, Lahore</td>
-							<!--begin::Date=-->
-							<td>14 Dec 2020, 8:43 pm</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-						<tr>
-							<!--begin::Checkbox-->
-							<td>
-								<div class="form-check form-check-sm form-check-custom form-check-solid">
-									<input class="form-check-input" type="checkbox" value="1" />
-								</div>
-							</td>
-							<!--end::Checkbox-->
-							<!--begin::Name=-->
-							<td>
-								<a href="view.html" class="text-gray-800 text-hover-primary mb-1">Emma Smith</a>
-							</td>
-							<!--end::Name=-->
-							<!--begin::Email=-->
-							<td>
-								<a href="#" class="text-gray-600 text-hover-primary mb-1">12345-6789098-7</a>
-							</td>
-							<!--end::Email=-->
-							<td>9876543212</td>
-							<td>Bldg# 17, T-Block, DHA Phase 2, Lahore</td>
-							<!--begin::Date=-->
-							<td>14 Dec 2020, 8:43 pm</td>
-							<!--end::Date=-->
-							<!--begin::Action=-->
-							<td class="text-end">
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
-									<i class="bi bi-pencil-square"></i>
-								</button>
-								<button type="button" value="" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
-									<i class="bi bi-trash"></i>
-								</button>
-							</td>
-							<!--end::Action=-->
-						</tr>
-					</tbody>
+                    <tbody class="fw-bold text-gray-600" id="get_data"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -420,11 +306,94 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 
 @include('customer.modal')
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('customers.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new_customer").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get_customer') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td><a href="view.html" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].customer_name+'</a></td>';
+                    htmlData+='<td>'+data.data[i].customer_nic+'</td>';
+                    htmlData+='<td>'+data.data[i].home_phone_no+'</td>';
+                    htmlData+='<td>'+data.data[i].residential_address+'</td>';
+                    htmlData+='<td>'+data.data[i].created_at+'</td>';
+                    htmlData+='<td class="text-end">';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_customer"><i class="fa fa-edit"></i></a>';
+                    htmlData+='<button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $("#new_customer").modal();
+        $.ajax({
+            url: "{{ url('customers') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='customer_name']").val(data.customer_name);
+                $("#form input[name~='father_name']").val(data.father_name);
+                $("#form input[name~='customer_nic']").val(data.customer_nic);
+                $("#form input[name~='home_phone_no']").val(data.home_phone_no);
+                $("#form input[name~='office_phone_no']").val(data.office_phone_no);
+                $("#form input[name~='cell_no']").val(data.cell_no);
+                $("#form input[name~='residential_address']").val(data.residential_address);
+                $("#form input[name~='postal_address']").val(data.postal_address);
+                $("#form input[name~='nextOfKin_name']").val(data.nextOfKin_name);
+                $("#form input[name~='nextOfKin_relation']").val(data.nextOfKin_relation);
+                $("#form input[name~='nextOfKin_nic']").val(data.nextOfKin_nic);
+                $("#form input[name~='nextOfKin_home_phone_no']").val(data.nextOfKin_home_phone_no);
+                $("#form input[name~='nextOfKin_office_phone_no']").val(data.nextOfKin_office_phone_no);
+                $("#form input[name~='nextOfKin_cell_no']").val(data.nextOfKin_cell_no);
+                $("#form input[name~='nextOfKin_permanent_address']").val(data.nextOfKin_permanent_address);
+            }
+        })
+    }
+</script>
 @endsection
 

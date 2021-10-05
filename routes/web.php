@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
 use App\Http\Controllers\PropertyTypeController;
@@ -64,6 +63,12 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('plot-sizes', PlotSizeController::class);
     Route::post('get-plot-size', [App\Http\Controllers\PlotSizeController::class, 'get_data']);
 
+    Route::resource('/customers', CustomerController::class);
+    Route::post('get_customer', [App\Http\Controllers\CustomerController::class, 'get_data']);
+
+    Route::resource('/agents', AgentsController::class);
+    Route::post('get_agent', [App\Http\Controllers\AgentsController::class, 'get_data']);
+
 
     Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
     Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
@@ -73,13 +78,12 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/customer', [App\Http\Controllers\CustomerController::class, 'index']);
 
-    Route::get('/users', [App\Http\Controllers\UserController::class, 'index']);
-    Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
+    Route::resource('/users', UserController::class);
+    //Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
     Route::get('/roles', [App\Http\Controllers\RoleController::class, 'index']);
     Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
     Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
     Route::get('/staff-list', [App\Http\Controllers\StaffListController::class, 'index']);
-    Route::get('/agents', [App\Http\Controllers\AgentsController::class, 'index']);
     Route::resource('/root-account', RootAccountController::class);
     Route::post('get_root_account', [App\Http\Controllers\RootAccountController::class, 'get_data']);
     Route::resource('/head-account', HeadAccountController::class);
@@ -90,6 +94,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/get_trans_acc', [App\Http\Controllers\TransactionAccountController::class, 'get_data']);
     Route::prefix('Reports')->group(function (){
         Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
+        Route::post('general_ledger', 'GeneralLedgerController@general_ledger');
         Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
         Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
         Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
@@ -100,5 +105,6 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/get_receipt_vouchers', [App\Http\Controllers\ReceiptVouchersController::class, 'get_data']);
     Route::resource('/payment-vouchers', PaymentVouchersController::class);
     Route::post('get_payment_vouchers', [App\Http\Controllers\PaymentVouchersController::class, 'get_data']);
-    Route::get('/journal-vouchers', [App\Http\Controllers\JournalVouchersController::class, 'index']);
+    Route::resource('/journal-vouchers', JournalVouchersController::class);
+    Route::post('get_journal_vouchers', [App\Http\Controllers\JournalVouchersController::class, 'get_data']);
 });

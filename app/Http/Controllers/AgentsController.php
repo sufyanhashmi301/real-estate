@@ -3,6 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Agent;
+use App\Models\User;
+use Spatie\Permission\Models\Role;
+use Auth;
+use Hash;
+use App\helpers;
+use DB;
 
 class AgentsController extends Controller
 {
@@ -34,7 +41,53 @@ class AgentsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rules = [
+            'full_name' => 'required',
+            'father_name' => 'required',
+            'nic' => 'required',
+            'phone_no' => 'required',
+            'email' => 'required',
+            'password' => 'required',
+            'address' => 'required',
+        ];
+        $message=[
+            'full_name.required'=>'Full Name Required',
+            'father_name.required'=>'Father Name Required',
+            'nic.required'=>'NIC Required',
+            'phone_no.required'=>'Phone No Required',
+            'email.required'=>'Email Required',
+            'password.required'=>'Password Required',
+            'address.required'=>'Address Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token', 'password']);
+        $input['name'] = $request->full_name;
+        $input['email'] = $request->email;
+        $id=$request->id;
+        DB::beginTransaction();
+        try {
+            if ($id == '' || $id == 0) {
+                $input['password'] = Hash::make($request->password);
+                $user = User::create($input);
+                $data['UID'] = $user->id;
+                $ret = Agent::create($data);
+                $user->assignRole('Admin');
+            } else {
+                $ret = Agent::where('id', $id)->update($data);
+            }
+            DB::commit();
+            return response()->json(['success' => 'Added new record Successfully.']);
+        }catch (\Illuminate\Database\QueryException $e){
+            $code = $e->errorInfo[1];
+            return response()->json([
+                'success' => 'false',
+                'errors'  => $e->getMessage(),
+            ], 400);
+        }
+    }
+
+    public function get_data(){
+        return Agent::orderBy('id','DESC')->paginate(15);
     }
 
     /**
@@ -56,7 +109,7 @@ class AgentsController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Agent::find($id);
     }
 
     /**
@@ -79,6 +132,6 @@ class AgentsController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Agent::destroy($id);
     }
 }
