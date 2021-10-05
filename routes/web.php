@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
 use App\Http\Controllers\PropertyTypeController;
@@ -68,7 +67,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('get_customer', [App\Http\Controllers\CustomerController::class, 'get_data']);
 
     Route::resource('/agents', AgentsController::class);
-    Route::get('get_agent', [App\Http\Controllers\AgentsController::class, 'get_data']);
+    Route::post('get_agent', [App\Http\Controllers\AgentsController::class, 'get_data']);
 
 
     Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
@@ -79,8 +78,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/customer', [App\Http\Controllers\CustomerController::class, 'index']);
 
-    Route::get('/users', [App\Http\Controllers\UserController::class, 'index']);
-    Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
+    Route::resource('/users', UserController::class);
+    //Route::get('/users/view', [App\Http\Controllers\ViewUserController::class, 'index']);
     Route::get('/roles', [App\Http\Controllers\RoleController::class, 'index']);
     Route::get('/roles/view', [App\Http\Controllers\ViewRoleController::class, 'index']);
     Route::get('/permissions', [App\Http\Controllers\PermissionController::class, 'index']);
@@ -95,6 +94,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/get_trans_acc', [App\Http\Controllers\TransactionAccountController::class, 'get_data']);
     Route::prefix('Reports')->group(function (){
         Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
+        Route::post('general_ledger', 'GeneralLedgerController@general_ledger');
         Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
         Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
         Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);

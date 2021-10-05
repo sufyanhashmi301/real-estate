@@ -21,7 +21,9 @@ class CreateAgentsTable extends Migration
             $table->string('phone_no');
             $table->string('email');
             $table->string('address');
+            $table->foreignId('UID');
             $table->timestamps();
+            $table->foreign('UID')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

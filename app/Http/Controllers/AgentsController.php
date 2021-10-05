@@ -9,6 +9,7 @@ use Spatie\Permission\Models\Role;
 use Auth;
 use Hash;
 use App\helpers;
+use DB;
 
 class AgentsController extends Controller
 {
@@ -63,21 +64,30 @@ class AgentsController extends Controller
         $input['name'] = $request->full_name;
         $input['email'] = $request->email;
         $id=$request->id;
-        if($id=='' || $id==0){
-            $ret = Agent::create($data);
-            $input['password'] = Hash::make($request->password);
-            $user = User::create($input);
-            $user->assignRole('Agent');
-        }else{
-            $ret=Agent::where('id', $id)->update($data);
-        }
-        if($ret){
-            return response()->json(['success'=>'Added new record Successfully.']);
+        DB::beginTransaction();
+        try {
+            if ($id == '' || $id == 0) {
+                $input['password'] = Hash::make($request->password);
+                $user = User::create($input);
+                $data['UID'] = $user->id;
+                $ret = Agent::create($data);
+                $user->assignRole('Admin');
+            } else {
+                $ret = Agent::where('id', $id)->update($data);
+            }
+            DB::commit();
+            return response()->json(['success' => 'Added new record Successfully.']);
+        }catch (\Illuminate\Database\QueryException $e){
+            $code = $e->errorInfo[1];
+            return response()->json([
+                'success' => 'false',
+                'errors'  => $e->getMessage(),
+            ], 400);
         }
     }
 
     public function get_data(){
-        return Agent::paginate(15);
+        return Agent::orderBy('id','DESC')->paginate(15);
     }
 
     /**
@@ -99,7 +109,7 @@ class AgentsController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Agent::find($id);
     }
 
     /**
@@ -122,6 +132,6 @@ class AgentsController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Agent::destroy($id);
     }
 }

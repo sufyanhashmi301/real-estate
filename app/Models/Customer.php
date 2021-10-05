@@ -26,4 +26,13 @@ class Customer extends Model
         'nextOfKin_cell_no',
         'nextOfKin_permanent_address',
     ];
+
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re){
+            $list.='<option value="'.$re->id.'">'.$re->customer_name.'</option>';
+        }
+        return $list;
+    }
 }

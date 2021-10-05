@@ -44,9 +44,7 @@
 									<label class="required fs-6 fw-bold mb-2">Project Name</label>
 									<select class="form-select form-select-solid" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">One</option>
-										<option value="2">Two</option>
-										<option value="3">Three</option>
+										{!! App\Models\ProjectType::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
@@ -70,9 +68,7 @@
 									<label class="required fs-6 fw-bold mb-2">Property Type</label>
 									<select class="form-select form-select-solid" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">One</option>
-										<option value="2">Two</option>
-										<option value="3">Three</option>
+										{!! App\Models\PropertyType::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
@@ -81,9 +77,7 @@
 									<label class="required fs-6 fw-bold mb-2">Property Block</label>
 									<select class="form-select form-select-solid" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">A</option>
-										<option value="2">B</option>
-										<option value="3">C</option>
+										{!! App\Models\Block::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
@@ -96,9 +90,7 @@
 									<label class="required fs-6 fw-bold mb-2">Plot Size</label>
 									<select class="form-select form-select-solid" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">5 Marla</option>
-										<option value="2">10 Marla</option>
-										<option value="3">1 Kanal</option>
+										{!! App\Models\PlotSize::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->

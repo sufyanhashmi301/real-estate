@@ -135,7 +135,7 @@
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_agent" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_agent" onclick="add_new()" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -291,7 +291,7 @@
 							<th class="min-w-125px">Phone No</th>
 							<th class="min-w-125px">Address</th>
 							<th class="min-w-125px">Created Date</th>
-							<th class="text-end min-w-70px"></th>
+							<th class="text-end min-w-70px">Action</th>
 						</tr>
 						<!--end::Table row-->
 					</thead>
@@ -357,10 +357,10 @@
                     htmlData+='<td>'+data.data[i].email+'</td>';
                     htmlData+='<td>'+data.data[i].phone_no+'</td>';
                     htmlData+='<td>'+data.data[i].address+'</td>';
-                    htmlData+='<td>'+data.data[i].created_at+'</td>';
+                    htmlData+='<td>'+data.data[i].created_at.split('T')+'</td>';
                     htmlData+='<td class="text-end">';
                     htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_agent"><i class="fa fa-edit"></i></a>';
-                    htmlData+='<button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='<button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/agents/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
                     htmlData+='</td>';
                     htmlData+='</tr>';
                 }

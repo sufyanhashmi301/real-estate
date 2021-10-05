@@ -12,4 +12,12 @@ class Block extends Model
     protected $fillable = [
         'block_title',
     ];
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re){
+            $list.='<option value="'.$re->id.'">'.$re->block_title.'</option>';
+        }
+        return $list;
+    }
 }

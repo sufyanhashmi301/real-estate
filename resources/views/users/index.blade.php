@@ -228,7 +228,7 @@
 					<!--begin::Table body-->
 					<tbody class="fw-bold text-gray-600">
 						@foreach ($data as $key => $user)
-						<tr>
+						<tr id="{{ $user->id }}">
 							<td class="d-flex align-items-center">
 								<!--begin:: Avatar -->
 								<div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
@@ -261,7 +261,7 @@
 								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
 									<i class="bi bi-pencil-square"></i>
 								</button>
-								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
+								<button type="button" onclick="del_rec('{{ $user->id }}', '{{ url('/users/') }}/{{ $user->id }}')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
 									<i class="bi bi-trash"></i>
 								</button>
 							</td>

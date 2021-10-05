@@ -1,4 +1,9 @@
-@php $projects=['projects', 'project-types']; $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plan']; @endphp
+@php
+    $projects=['projects', 'project-types'];
+    $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plan'];
+    $account=['root-account', 'head-account','sub-head-account','transaction-account'
+    ,'general-ledger'];
+@endphp
 <!--begin::Aside-->
 <div
     id="kt_aside" class="aside aside-dark aside-hoverable" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_aside_mobile_toggle">
@@ -234,7 +239,7 @@
                             </a>
                             <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ url('users') }}">
+                                    <a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ route('users.index') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -278,7 +283,8 @@
                     </div>
                 </div>
 
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif
+                @if(in_array(Request::segment(2), $account)) hover show @endif">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="bi bi-archive fs-3"></i>
@@ -286,8 +292,9 @@
                         <span class="menu-title">Accounts & Finance</span>
                         <span class="menu-arrow"></span>
                     </span>
-                    <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                    <div class="menu-sub menu-sub-accordion menu-active-bg " kt-hidden-height="350">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif
+                        @if(in_array(Request::segment(2), $account)) hover show @endif">
                             <span class="menu-link">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
@@ -330,7 +337,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(2), $account)) hover show @endif">
                             <span class="menu-link">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
@@ -340,7 +347,7 @@
                             </span>
                             <div class="menu-sub menu-sub-accordion menu-active-bg">
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('general-ledger')) ? 'active': '' }}" href="{{ url('general-ledger') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/general-ledger')) ? 'active': '' }}" href="{{ url('Reports/general-ledger') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>

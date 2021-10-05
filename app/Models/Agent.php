@@ -16,5 +16,14 @@ class Agent extends Model
         'phone_no',
         'email',
         'address',
+        'UID',
     ];
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re){
+            $list.='<option value="'.$re->id.'">'.$re->full_name.'</option>';
+        }
+        return $list;
+    }
 }
