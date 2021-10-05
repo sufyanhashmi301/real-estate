@@ -1,6 +1,6 @@
 @php
     $projects=['projects', 'project-types'];
-    $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plan'];
+    $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plans'];
     $account=['root-account', 'head-account','sub-head-account','transaction-account'
     ,'general-ledger'];
 @endphp
@@ -157,7 +157,7 @@
                                 </div>
 
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('payment-plan')) ? 'active': '' }}" href="{{ url('payment-plan') }}">
+                                    <a class="menu-link {{ (request()->is('payment-plans')) ? 'active': '' }}" href="{{ url('payment-plans') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>

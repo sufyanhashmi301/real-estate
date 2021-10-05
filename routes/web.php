@@ -69,8 +69,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('/agents', AgentsController::class);
     Route::post('get_agent', [App\Http\Controllers\AgentsController::class, 'get_data']);
 
+    Route::resource('/payment-plans', PaymentPlanController::class);
 
-    Route::get('/payment-plan', [App\Http\Controllers\PaymentPlanController::class, 'index']);
     Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
     Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
     Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
