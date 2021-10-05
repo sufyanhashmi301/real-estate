@@ -135,7 +135,7 @@
 
 <body>
 
-<div class="pcontainer col-sm-12" style="width: 1270px;margin: auto;">
+<div class="pcontainer col-sm-12 table2excel" style="width: 1270px;margin: auto;">
 
 	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
 
@@ -193,7 +193,7 @@
 
 			<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-print"></i> Print</button>
 
-			<button class="btn btn-sm btn-info" formaction="excel/ex_ledger" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
+			<button class="btn btn-sm btn-info exportToExcel"  type="button"><i class="fa fa-file-excel-o"></i> Excel</button>
 
 		</form>
 
@@ -312,7 +312,6 @@
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-
 <script>
 
     function show_modal( thisVal ) {
@@ -366,7 +365,29 @@
     }
 
 </script>
+<script src="{{ URL::asset('export_excel/jquery.table2excel.js') }}"></script>
+<script>
+    $(function() {
+        $(".exportToExcel").click(function(e){
+            var table = $('.table2excel');
+            if(table && table.length){
+                var preserveColors = (table.hasClass('table2excel_with_colors') ? true : false);
+                $('.table2excel').table2excel({
+                    exclude: "",
+                    name: "Excel Document Name",
+                    filename: "asset_component" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                    fileext: ".xls",
+                    exclude_img: true,
+                    exclude_links: true,
+                    exclude_inputs: true,
+                    preserveColors: true,
+                });
+            }
+            $(".excel-heading").hide();
+        });
 
+    });
+</script>
 </body>
 
 </html>

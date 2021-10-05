@@ -95,7 +95,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::prefix('Reports')->group(function (){
         Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
         Route::post('general_ledger', 'GeneralLedgerController@general_ledger');
-        Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
+        Route::get('/trial-balance', 'TrialBalanceController@index');
         Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
         Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
         Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
