@@ -1240,50 +1240,7 @@
 
 	</div>
 </div>
-<!--===============================modal------------================--> 
-<!-- The Modal -->
-<div class="modal" id="myModal">
-  <div class="modal-dialog">
-    <div class="modal-content">
-    <form id="form">
-    	<input type="hidden" name="df" value="13-09-2021">
-		<input type="hidden" name="dt" value="16-09-2021">
-   		<input type="hidden" name="branch_id" value="0">
-    	<input type="hidden" name="type">
-      <!-- Modal Header -->
-      <div class="modal-header" style="padding:0px 0px 0px 10px;">
-        <h4 class="modal-title">Send Email</h4>
-        <button type="button" class="close" data-dismiss="modal" style="margin-top:-40px;">&times;</button>
-      </div>
-      <!-- Modal body -->
-      <div class="modal-body">
-      <div class="row">
-      	<div class="col-md-6">
-            <div class="form-group">
-                <input type="text" class="form-control" name="subject" placeholder="Subject">
-            </div>
-      	</div>
-      	<div class="col-md-6">
-            <div class="form-group">
-                <input type="text" class="form-control" name="sender_email" placeholder="Type Sender Email">
-            </div>
-      	</div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <input type="text" class="form-control" name="other_det" placeholder="Other Details...">
-            </div>
-      	</div>
-      </div>
-      </div>
-      <!-- Modal footer -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-success" onClick="send_email()">Send</button>
-        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-      </div>
-      </form>
-    </div>
-  </div>
-</div>
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 <script src="../../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
 <script>

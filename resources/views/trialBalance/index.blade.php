@@ -48,7 +48,8 @@
 		<div class="card">
 			<!--begin::Card header-->
 			<div class="border-0 pt-6">
-				<form>
+				<form id="form" action="{{ url('Reports/trial_balance') }}" method="post" target="_blank">
+					@CSRF
 					<div class="row px-2 mx-4 mb-8">
 
 						<div class="col-md-3 fv-row">
@@ -67,7 +68,7 @@
 							</select>
 						</div>
 						<div class="col-md-2 fv-row text-end">
-							<button type="submit" onclick="" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
+							<button type="submit" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
 						</div>
 						<!--end::Col-->
 					</div>
@@ -82,6 +83,18 @@
 <!--end::Post-->
 
 @include('projects.modal')
-
+<script type="text/javascript">
+	function get_data() {
+		$.ajax({
+			url:"{{ url('Reports/get_trial_balance') }}",
+			type:"POST",
+			data:$("#form").serialize(),
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+			success:function (data) {
+				
+            }
+		});
+    }
+</script>
 @endsection
 
