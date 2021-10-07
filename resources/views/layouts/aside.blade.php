@@ -161,7 +161,7 @@
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
-                                        <span class="menu-title">Payment Plan</span>
+                                        <span class="menu-title">Installment Plan</span>
                                     </a>
                                 </div>
                             </div>
