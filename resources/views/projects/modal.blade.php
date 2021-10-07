@@ -31,8 +31,8 @@
 								<h1 class="mb-3">Create New Project</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -45,7 +45,7 @@
 									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Specify a target name for future usage and reference" aria-label="Specify a target name for future usage and reference"></i>
 								</label>
 								<!--end::Label-->
-								<input type="text" class="form-control form-control-solid project_name" placeholder="Enter Project Name">
+								<input type="text" class="form-control form-control-sm form-control-solid project_name" placeholder="Enter Project Name">
 								<div class="fv-plugins-message-container invalid-feedback"></div>
 							</div>
 							<!--end::Input group-->
@@ -54,7 +54,7 @@
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Type</label>
-									<select class="form-select form-select-solid project_type" aria-label="Select example">
+									<select class="form-select form-select-sm form-select-solid project_type" aria-label="Select example">
 										<option>Select...</option>
 										{!! App\Models\ProjectType::dropdown() !!}
 									</select>
@@ -64,7 +64,7 @@
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Location</label>
 									<!--begin::Input-->
-									<input type="text" class="form-control form-control-solid project_location" placeholder="Enter Project Location">
+									<input type="text" class="form-control form-control-sm form-control-solid project_location" placeholder="Enter Project Location">
 									<div class="fv-plugins-message-container invalid-feedback"></div>
 									<!--end::Input-->
 								</div>
@@ -74,7 +74,7 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8">
 								<label class="fs-6 fw-bold mb-2">Project Details</label>
-								<textarea class="form-control form-control-solid project_desc" rows="3" placeholder="Type Project Details"></textarea>
+								<textarea class="form-control form-control-sm form-control-solid project_desc" rows="3" placeholder="Type Project Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
@@ -129,8 +129,8 @@
 								<h1 class="mb-3">Edit Project</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -143,7 +143,7 @@
 									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Specify a target name for future usage and reference" aria-label="Specify a target name for future usage and reference"></i>
 								</label>
 								<!--end::Label-->
-								<input type="text" class="form-control form-control-solid" id="project_name" placeholder="Enter Project Name">
+								<input type="text" class="form-control form-control-sm form-control-solid" id="project_name" placeholder="Enter Project Name">
 								<div class="fv-plugins-message-container invalid-feedback"></div>
 							</div>
 							<!--end::Input group-->
@@ -152,11 +152,9 @@
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Type</label>
-									<select class="form-select form-select-solid" id="project_type" aria-label="Select example">
+									<select class="form-select form-select-sm form-select-solid" id="project_type" aria-label="Select example">
 										<option>Select...</option>
-										<option value="1">One</option>
-										<option value="2">Two</option>
-										<option value="3">Three</option>
+                                        {!! App\Models\ProjectType::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
@@ -164,7 +162,7 @@
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Location</label>
 									<!--begin::Input-->
-									<input type="text" class="form-control form-control-solid" id="project_location" placeholder="Enter Project Location">
+									<input type="text" class="form-control form-control-sm form-control-solid" id="project_location" placeholder="Enter Project Location">
 									<div class="fv-plugins-message-container invalid-feedback"></div>
 									<!--end::Input-->
 								</div>
@@ -174,7 +172,7 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8">
 								<label class="fs-6 fw-bold mb-2">Project Details</label>
-								<textarea class="form-control form-control-solid" id="project_desc" rows="3" placeholder="Type Project Details"></textarea>
+								<textarea class="form-control form-control-sm form-control-solid" id="project_desc" rows="3" placeholder="Type Project Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->

@@ -1,12 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Project Types'))
+
 @section('content')
 
 <!--begin::Toolbar-->
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -33,7 +35,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -51,7 +53,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -128,7 +130,7 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
@@ -283,11 +285,6 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="w-10px pe-2">
-								<div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-									<input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_customers_table .form-check-input" value="1" />
-								</div>
-							</th>
 							<th class="min-w-125px">Project Types</th>
 							<th class="min-w-125px">Created Date</th>
 							<th class="text-end min-w-70px">Actions</th>
@@ -297,7 +294,7 @@
 					<!--end::Table head-->
 					<!--begin::Table body-->
 					<tbody class="fw-bold text-gray-600">
-						
+
 					</tbody>
 					<!--end::Table body-->
 				</table>
@@ -308,7 +305,7 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 
@@ -321,7 +318,7 @@
 
 <script>
     $(document).ready(function () {
-		
+
         fetchProjectType();
 
         function fetchProjectType(page) {
@@ -334,8 +331,7 @@
                     $('tbody').html("");
                     $.each(response.projectTypes.data, function (key, item) {
                         $('tbody').append('<tr>\
-							<td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="+item.id+" /></div></td>\
-                            <td>' + item.name + '</td>\
+							<td>' + item.name + '</td>\
                             <td>' + item.created_at + '</td>\
                             <td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
                         \</tr>');
@@ -387,7 +383,7 @@
             });
 
         });
-		
+
         $(document).on('click', '.editbtn', function (e) {
             e.preventDefault();
             var project_type_id = $(this).val();
@@ -458,7 +454,7 @@
 
         });
 
-		
+
         $(document).on('click', '.deletebtn', function () {
             var project_type_id = $(this).val();
             $('#DeleteModal').modal('show');

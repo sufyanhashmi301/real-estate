@@ -31,8 +31,8 @@
 								<h1 class="mb-3">Project Types</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -41,7 +41,7 @@
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Type</label>
-									<input type="text" class="form-control form-control-solid name" placeholder="Project Type">
+									<input type="text" class="form-control form-control-sm form-control-solid name" placeholder="Project Type">
 								</div>
 							</div>
 							<!--end::Input group-->
@@ -97,8 +97,8 @@
 								<h1 class="mb-3">Edit Project Type</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -107,7 +107,7 @@
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Project Type</label>
-									<input type="text" id="name" class="form-control form-control-solid" placeholder="Project Type">
+									<input type="text" id="name" class="form-control form-control-sm form-control-solid" placeholder="Project Type">
 								</div>
 							</div>
 							<!--end::Input group-->

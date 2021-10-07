@@ -1,5 +1,5 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="modal_property_type" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="new_property_type" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
@@ -24,16 +24,16 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="insertForm" class="form fv-plugins-bootstrap5 fv-plugins-framework" method="POST">
-							@csrf
+						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                            <input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
 								<h1 class="mb-3">Property Type</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -41,16 +41,16 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Property Type" name="name">
+									<label class="required fs-7 fw-bold mb-2">Property Type</label>
+									<input type="text" class="form-control form-control-sm form-control-solid" placeholder="Property Type" name="name">
 									<div id="error_msg" class="text-danger small mt-1"></div>
 								</div>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
 							<div class="text-center">
-								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" class="btn btn-primary add_property_type">Submit</button>
+								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-sm btn-light me-3" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-sm btn-primary" onclick="save_rec()">Submit</button>
 							</div>
 							<!--end::Actions-->
 							<div></div>

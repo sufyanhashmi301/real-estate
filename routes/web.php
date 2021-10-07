@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectTypeController;
-use App\Http\Controllers\PropertyTypeController;
 use App\Http\Controllers\RoleController;
 
 /*
@@ -48,12 +47,12 @@ Route::group(['middleware' => ['auth']], function() {
     Route::put('update-project-type/{id}', [ProjectTypeController::class, 'update']);
     Route::delete('delete-project-type/{id}', [ProjectTypeController::class, 'destroy']);
 
-    Route::get('property-types', [PropertyTypeController::class, 'index']);
-    Route::post('property-types', [PropertyTypeController::class, 'store']);
-    Route::get('fetch-property-types', [PropertyTypeController::class, 'fetchPropertyTypes']);
 
+    Route::resource('property-types', PropertyTypeController::class);
+    Route::post('get_property_types', [App\Http\Controllers\PropertyTypeController::class, 'get_data']);
 
-    Route::get('/properties', [App\Http\Controllers\PropertyController::class, 'index']);
+    Route::resource('properties', PropertyController::class);
+    Route::post('get_properties', [App\Http\Controllers\PropertyController::class, 'get_data']);
     Route::resource('blocks', BlockController::class);
     Route::post('get_block', [App\Http\Controllers\BlockController::class, 'get_data']);
     Route::resource('plot-no', PlotNumberController::class);
