@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\TransactionAccount;
 use App\Models\Transaction;
 use App\Helpers\Account;
-
+use App\Models\RootAccount;
+use App\Models\HeadAccount;
+use App\Models\SubHeadAccount;
 class TrialBalanceController extends Controller
 {
     /**
@@ -86,12 +88,10 @@ class TrialBalanceController extends Controller
     }
     //@get generl ledger any type of account
     public function trial_balance(Request $request){
-        if(!empty($request->df) && !empty($request->dt) && !empty($request->LID)){
-            $account=TransactionAccount::find($request->LID);
-            $account=$account->Trans_Acc_Name;
-            $result=Transaction::whereBetween('trans_date', [$request->df, $request->dt])->where('trans_acc_id', $request->LID)->get();
-            $ob=Account::ob($request->df, $request->LID);
-        }
-        return view('trialBalance.print_trial_balance');
+        $ra_result=RootAccount::all();
+        $h_res=HeadAccount::all();
+        $sh_res=SubHeadAccount::all();
+        $trans=TransactionAccount::all();
+        return view('trialBalance.print_trial_balance', compact(['ra_result', 'h_res', 'sh_res', 'trans']));
     }
 }
