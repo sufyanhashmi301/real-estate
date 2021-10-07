@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PropertyType;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -43,28 +44,30 @@ class PropertyTypeController extends Controller
      */
      public function store(Request $request)
      {
-         $validator = Validator::make($request->all(), [
-             'name'=> 'required|max:191',
-         ]);
+         $rules = [
+             'name' => 'required',
+         ];
+         $message=[
+             'name.required'=>'Property Type Required',
+         ];
+         $this->validate($request, $rules, $message);
+         $data=request()->except(['_token']);
+         $id=$request->id;
+         if($id=='' || $id==0){
+             $ret=PropertyType::create($data);
+         }else{
+             $ret=PropertyType::where('id', $id)->update($data);
+         }
+         if($ret){
+             return response()->json(['success'=>'Added new record Successfully.']);
+         }
 
-         if($validator->fails())
-         {
-             return response()->json([
-                 'status'=>400,
-                 'errors'=>$validator->messages()
-             ]);
-         }
-         else
-         {
-             $propertyType = new PropertyType;
-             $propertyType->name = $request->input('name');
-             $propertyType->save();
-             return response()->json([
-                 'status'=>200,
-                 'message'=>'Property Type Added Successfully.'
-             ]);
-         }
      }
+
+    public function get_data(){
+        return PropertyType::paginate(15);
+    }
+
 
     /**
      * Display the specified resource.
@@ -85,7 +88,7 @@ class PropertyTypeController extends Controller
      */
     public function edit($id)
     {
-        //
+        return PropertyType::find($id);
     }
 
     /**

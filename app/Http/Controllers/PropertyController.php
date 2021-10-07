@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Property;
 
 class PropertyController extends Controller
 {
@@ -34,7 +35,40 @@ class PropertyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rules = [
+            'project_id' => 'required',
+            'property_name' => 'required',
+            'property_type_id' => 'required',
+            'property_block_id' => 'required',
+            'plot_size_id' => 'required',
+            'qty' => 'required',
+            'property_price' => 'required',
+        ];
+        $message=[
+            'project_id.required'=>'Project Name Required',
+            'property_name.required'=>'Property Name Required',
+            'property_type_id.required'=>'Property Type Required',
+            'property_block_id.required'=>'Property Block Required',
+            'plot_size_id.required'=>'Property Size Required',
+            'qty.required'=>'Property Qty Required',
+            'property_price.required'=>'Property Price Required',
+        ];
+        $this->validate($request, $rules, $message);
+        $data=request()->except(['_token']);
+        $id=$request->id;
+        if($id=='' || $id==0){
+            $ret=Property::create($data);
+        }else{
+            $ret=Property::where('id', $id)->update($data);
+        }
+        if($ret){
+            return response()->json(['success'=>'Added new record Successfully.']);
+        }
+
+    }
+
+    public function get_data(){
+        return Property::paginate(15);
     }
 
     /**
@@ -56,7 +90,7 @@ class PropertyController extends Controller
      */
     public function edit($id)
     {
-        //
+        return Property::find($id);
     }
 
     /**

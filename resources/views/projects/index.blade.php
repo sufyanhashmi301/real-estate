@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', __('Projects'))
+
 @section('content')
 
 <!--begin::Toolbar-->
@@ -214,7 +216,8 @@
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
 							<th class="min-w-125px">Project Name</th>
 							<th class="min-w-125px">Project Type</th>
-							<th class="min-w-125px">Project Location</th>
+							<th class="min-w-125px">Location</th>
+                            <th class="min-w-125px">Project Description</th>
 							<th class="min-w-125px">Created Date</th>
 							<th class="text-end min-w-70px"></th>
 						</tr>
@@ -262,7 +265,8 @@
                             <td>' + item.project_type + '</td>\
                             <td>' + item.project_location + '</td>\
                             <td>' + item.project_desc + '</td>\
-                            <td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
+                            <td>' + item.created_at + '</td>\
+                            <td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
                         \</tr>');
                     });
                 }

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', __('Property Types'))
+
 @section('content')
 
 <!--begin::Toolbar-->
@@ -133,7 +135,7 @@
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal_property_type" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#new_property_type" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -212,17 +214,16 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
+                            <th>&num;</th>
 							<th class="min-w-125px">Property Types</th>
 							<th class="min-w-125px">Created Date</th>
-							<th class="text-end min-w-70px">Actions</th>
+							<th class="text-end min-w-70px"></th>
 						</tr>
 						<!--end::Table row-->
 					</thead>
 					<!--end::Table head-->
 					<!--begin::Table body-->
-					<tbody class="fw-bold text-gray-600">
-
-					</tbody>
+					<tbody class="fw-bold text-gray-600" id="get_data"></tbody>
 					<!--end::Table body-->
 				</table>
 				<!--end::Table-->
@@ -236,59 +237,71 @@
 <!--end::Post-->
 
 @include('propertyTypes.modal')
-@endsection
-@section('scripts')
-<script>
 
-$(document).ready(function () {
-	fetchPropertyTypes();
-	function fetchPropertyTypes() {
-			$.ajax({
-					type: "GET",
-					url: "{{ url('fetch-property-types') }}",
-					dataType: "json",
-					success: function (response) {
-							// console.log(response);
-							$('tbody').html("");
-							$.each(response.propertyTypes, function (key, item) {
-									$('tbody').append('<tr>\
-											<td>' + item.name + '</td>\
-											<td>' + item.created_at + '</td>\
-											<td class="text-end"><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row"><i class="bi bi-pencil-square"></i></button><button type="button" value="' + item.id + '" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button></td>\
-									\</tr>');
-							});
-					}
-			});
-	}
-	$(document).on('click', '.add_property_type', function (e) {
-				e.preventDefault();
-				$.ajaxSetup({
-						headers: {
-								'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-						}
-				});
-				$.ajax({
-						type: "POST",
-						url: "{{ url('property-types') }}",
-						data: $('#insertForm').serialize(),
-						dataType: "json",
-						success: function (response) {
-							// console.log();
-							if (response.status == 400) {
-								console.log(response.errors.name);
-								$('#error_msg').html("");
-								$.each(response.errors, function (key, err_value) {
-										$('#error_msg').append(err_value);
-								});
-							} else {
-								$('#modal_property_type').modal('hide');
-								// alert(response.message);
-								toastr.success(response.message);
-								fetchPropertyTypes();
-							}
-						}
-				});
-		});
-	});
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('property-types.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new_property_type").modal('hide');
+                get_data();
+            },error:function(ajaxcontent) {
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get_property_types') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].name+'</td>';
+                    htmlData+='<td>'+data.data[i].created_at+'</td>';
+                    htmlData+='<td class="text-end">';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#new_property_type"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" value="1" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $("#new_property_type").modal();
+        $.ajax({
+            url: "{{ url('property-types') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.id);
+                $("#form input[name~='name']").val(data.name);
+            }
+        })
+    }
 </script>
 @endsection
