@@ -1,5 +1,5 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="kt_modal_on_installment" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
@@ -28,21 +28,83 @@
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">On Installment</h1>
 								<!--end::Title-->
-								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
-								</div>
-								<!--end::Description-->
 							</div>
 							<!--end::Heading-->
 							<!--begin::Input group-->
-							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
-								<div class="col-md-12 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Property Type</label>
-									<input type="text" class="form-control form-control-solid" placeholder="Project Type" name="target_title">
+							<div class="row g-9 mb-8">
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select Customer</label>
+									<select class="form-select form-select-solid" aria-label="Select example">
+										<option>Select...</option>
+										<option>Adeel</option>
+										<option>Naeem</option>
+										<option>Azeem Bhai</option>
+										<option>Umar</option>
+									</select>
 								</div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select Property</label>
+									<select class="form-select form-select-solid" aria-label="Select example">
+										<option>Select...</option>
+										<option>Property 1</option>
+										<option>Property 2</option>
+										<option>Property 3</option>
+										<option>Property 4</option>
+									</select>
+								</div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select File No</label>
+									<select class="form-select form-select-solid" aria-label="Select example">
+										<option>Select...</option>
+										<option>File 1</option>
+										<option>File 2</option>
+										<option>File 3</option>
+										<option>File 4</option>
+									</select>
+								</div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select Plot No</label>
+									<select class="form-select form-select-solid" aria-label="Select example">
+										<option>Select...</option>
+										<option>Plot 1</option>
+										<option>Plot 2</option>
+										<option>Plot 3</option>
+										<option>Plot 4</option>
+									</select>
+								</div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="required fs-6 fw-bold mb-2">Select Installment Plan</label>
+									<select class="form-select form-select-solid" aria-label="Select example">
+										<option>Select...</option>
+										<option>Installment Plan 1</option>
+										<option>Installment Plan 2</option>
+										<option>Installment Plan 3</option>
+										<option>Installment Plan 4</option>
+									</select>
+								</div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-6 fv-row">
+									<label class="fs-6 fw-bold mb-2">Agents (Optional)</label>
+									<input type="text" class="form-control form-control-solid" placeholder="Agents (Optional)" name="agents">
+								</div>
+								<!--end::Col-->
+							</div>
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8">
+								<label class="fs-6 fw-bold mb-2">Details</label>
+								<textarea class="form-control form-control-solid" rows="3" name="target_details" placeholder="Type Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->

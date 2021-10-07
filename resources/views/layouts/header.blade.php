@@ -39,7 +39,7 @@
 												<!--begin::Heading-->
 												<div class="d-flex flex-column bgi-no-repeat rounded-top" style="background-image:url('assets/media/misc/pattern-1.jpg')">
 													<!--begin::Title-->
-													<h3 class="fw-bold px-9 mt-10 mb-6">Notifications
+													<h3 class="text-white fw-bold px-9 mt-10 mb-6">Notifications
 													<span class="fs-8 opacity-75 ps-3">24 reports</span></h3>
 												</div>
 												<!--end::Heading-->
