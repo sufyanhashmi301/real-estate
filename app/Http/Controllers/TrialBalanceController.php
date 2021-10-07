@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\TransactionAccount;
+use App\Models\Transaction;
+use App\Helpers\Account;
 
 class TrialBalanceController extends Controller
 {
@@ -80,5 +83,15 @@ class TrialBalanceController extends Controller
     public function destroy($id)
     {
         //
+    }
+    //@get generl ledger any type of account
+    public function trial_balance(Request $request){
+        if(!empty($request->df) && !empty($request->dt) && !empty($request->LID)){
+            $account=TransactionAccount::find($request->LID);
+            $account=$account->Trans_Acc_Name;
+            $result=Transaction::whereBetween('trans_date', [$request->df, $request->dt])->where('trans_acc_id', $request->LID)->get();
+            $ob=Account::ob($request->df, $request->LID);
+        }
+        return view('trialBalance.print_trial_balance');
     }
 }

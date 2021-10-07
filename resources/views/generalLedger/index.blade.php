@@ -67,7 +67,7 @@
 							</select>
 						</div>
 						<div class="col-md-2 fv-row text-end">
-							<button type="submit" onclick="get_data()" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
+							<button type="submit" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
 						</div>
 						<!--end::Col-->
 					</div>

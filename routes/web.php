@@ -94,11 +94,15 @@ Route::group(['middleware' => ['auth']], function() {
     Route::prefix('Reports')->group(function (){
         Route::get('/general-ledger', [App\Http\Controllers\GeneralLedgerController::class, 'index']);
         Route::post('general_ledger', 'GeneralLedgerController@general_ledger');
-        Route::get('/trial-balance', 'TrialBalanceController@index');
+        Route::get('/trial-balance', [App\Http\Controllers\TrialBalanceController::class, 'index']);
+        Route::post('trial_balance', 'TrialBalanceController@trial_balance');
         Route::get('/expense-summary', [App\Http\Controllers\ExpenseSummaryController::class, 'index']);
+        Route::post('expense_summary', 'ExpenseSummaryController@expense_summary');
         Route::get('/chart-of-account', [App\Http\Controllers\ChartOfAccountController::class, 'index']);
         Route::get('/profit-loss', [App\Http\Controllers\ProfitLossController::class, 'index']);
+        Route::post('profit_loss', 'ProfitLossController@profit_loss');
         Route::get('/balance-sheet', [App\Http\Controllers\BalanceSheetController::class, 'index']);
+        Route::post('balance_sheet', 'BalanceSheetController@balance_sheet');
     });
     Route::resource('/receipt-vouchers', ReceiptVouchersController::class);
     Route::post('/get_receipt_vouchers', [App\Http\Controllers\ReceiptVouchersController::class, 'get_data']);

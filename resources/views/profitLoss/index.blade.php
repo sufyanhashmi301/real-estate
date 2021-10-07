@@ -48,7 +48,8 @@
 		<div class="card">
 			<!--begin::Card header-->
 			<div class="border-0 pt-6">
-				<form>
+				<form id="form" action="{{ url('Reports/profit_loss') }}" method="post" target="_blank">
+					@CSRF
 					<div class="row px-2 mx-4 mb-8">
 
 						<div class="col-md-3 fv-row">
@@ -82,6 +83,18 @@
 <!--end::Post-->
 
 @include('projects.modal')
-
+<script type="text/javascript">
+	function get_data() {
+		$.ajax({
+			url:"{{ url('Reports/get_profit_loss') }}",
+			type:"POST",
+			data:$("#form").serialize(),
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+			success:function (data) {
+				
+            }
+		});
+    }
+</script>
 @endsection
 
