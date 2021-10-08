@@ -2,6 +2,7 @@
 namespace App\Helpers;
 use App\Models\Transaction;
 use App\Models\TransactionAccount;
+use DB;
 
 class Account{
     //voucher types
@@ -64,7 +65,7 @@ class Account{
             return number_format(abs($bal), 2)." Dr";
         }
         elseif($bal<0) {
-            return number_format(abs($bal), 2)." Cr";
+            return '('.number_format(abs($bal), 2).") Cr";
         }
         elseif($bal==0) {
             return "Nil";

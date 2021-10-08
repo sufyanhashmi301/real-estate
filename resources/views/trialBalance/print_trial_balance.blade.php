@@ -130,33 +130,7 @@
 			<th style="border: 1px solid #000; padding: 10px 5px;font-size:12px;">Amount</th>
 		</tr>
 		</thead>
-		@foreach($ra_result as $item)
-			<tr>
-				<th colspan="2" align="left" style="padding-left:10px; font-size:12px">0{{ $item->id }} {{ $item->name }}</th>
-			</tr>
-			@foreach($h_res as $h_re)
-				@if($item->id==$h_re->RID)
-				<tr style="border-bottom:1px solid; border-bottom-style: dotted;">
-					<th colspan="2" align="left" style="padding-left:20px; font-size:12px">00{{ $h_re->id }}. {{ $h_re->name }}</th>
-				</tr>
-					@foreach($sh_res as $sh_re)
-						@if($h_re->id==$sh_re->HID)
-							<tr style="border-bottom:1px solid; border-bottom-style: dotted;">
-								<th colspan="2" align="left" style="padding:10px; font-size:12px; color:#7d7fc4;">000{{ $sh_re->id }}. {{ $sh_re->name }}</th>
-							<tr style="border-bottom:1px solid; border-bottom-style: dotted;">
-						@foreach($trans as $tran)
-							@if($sh_re->id==$tran->PID)
-							<tr style="border-bottom:1px solid; border-bottom-style: dotted;">
-								<td style="font-size:12px;text-align:left;padding:5px 0px 5px 60px;">{{ $tran->Trans_Acc_Name }}</td>
-								<td style="font-size:12px;text-align:right;">2,421,932.00&nbsp; Dr</td>
-							</tr>
-								@endif
-							@endforeach
-						@endif
-					@endforeach
-				@endif
-			@endforeach
-		@endforeach
+			{!! $html !!}
 		 <tbody>
 		<tr style="border: 1px solid #000;">
 			<th style="border: 1px solid #000; padding: 5px;font-size: 12px; text-align:right;">Grand Total</th>

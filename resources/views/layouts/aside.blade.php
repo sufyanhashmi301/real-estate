@@ -2,7 +2,8 @@
     $projects=['projects', 'project-types'];
     $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plans'];
     $account=['root-account', 'head-account','sub-head-account','transaction-account'
-    ,'general-ledger'];
+    ,'general-ledger', 'trial-balance', 'expense-summary', 'chart-of-account', 'profit-loss',
+     'balance-sheet','receipt-vouchers', 'payment-vouchers', 'journal-vouchers'];
 @endphp
 <!--begin::Aside-->
 <div
@@ -285,8 +286,7 @@
                         <span class="menu-arrow"></span>
                     </span>
                     <div class="menu-sub menu-sub-accordion menu-active-bg " kt-hidden-height="350">
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif
-                        @if(in_array(Request::segment(2), $account)) hover show @endif">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif">
                             <span class="menu-link">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
@@ -347,7 +347,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('trial-balance')) ? 'active': '' }}" href="{{ url('Reports/trial-balance') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/trial-balance')) ? 'active': '' }}" href="{{ url('Reports/trial-balance') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -355,7 +355,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('expense-summary')) ? 'active': '' }}" href="{{ url('Reports/expense-summary') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/expense-summary')) ? 'active': '' }}" href="{{ url('Reports/expense-summary') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -363,7 +363,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('chart-of-account')) ? 'active': '' }}" href="{{ url('Reports/chart-of-account') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/chart-of-account')) ? 'active': '' }}" href="{{ url('Reports/chart-of-account') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -371,7 +371,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('profit-loss')) ? 'active': '' }}" href="{{ url('Reports/profit-loss') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/profit-loss')) ? 'active': '' }}" href="{{ url('Reports/profit-loss') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -379,7 +379,7 @@
                                     </a>
                                 </div>
                                 <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('balance-sheet')) ? 'active': '' }}" href="{{ url('Reports/balance-sheet') }}">
+                                    <a class="menu-link {{ (request()->is('Reports/balance-sheet')) ? 'active': '' }}" href="{{ url('Reports/balance-sheet') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -388,7 +388,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif">
                             <span class="menu-link">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>

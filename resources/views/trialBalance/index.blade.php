@@ -59,14 +59,6 @@
 						    <input class="form-control form-control-solid kt_daterangepicker_3" placeholder="Pick date rage">
 						</div>
 						<!--begin::Col-->
-						<div class="col-md-4 fv-row">
-							<select class="form-select form-select-solid" aria-label="Select example">
-								<option>Select...</option>
-								<option value="1">One</option>
-								<option value="2">Two</option>
-								<option value="3">Three</option>
-							</select>
-						</div>
 						<div class="col-md-2 fv-row text-end">
 							<button type="submit" class="btn btn-light-primary float-start me-4" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="bi bi-search fs-3"></i> Search</button>
 						</div>
