@@ -147,7 +147,7 @@
                             <!--end::Label-->
                             <!--begin::Col-->
                             <div class="col-lg-8">
-                                <span class="fw-bolder fs-6 text-gray-800">Max Smith</span>
+                                <span class="fw-bold fs-6 text-gray-800">Max Smith</span>
                             </div>
                             <!--end::Col-->
                         </div>
@@ -171,7 +171,7 @@
                             <!--end::Label-->
                             <!--begin::Col-->
                             <div class="col-lg-8 d-flex align-items-center">
-                                <span class="fw-bolder fs-6 text-gray-800 me-2">xxxxx-xxxxxxx-x</span>
+                                <span class="fw-bold fs-6 text-gray-800 me-2">xxxxx-xxxxxxx-x</span>
                             </div>
                             <!--end::Col-->
                         </div>
@@ -195,7 +195,7 @@
                             <!--end::Label-->
                             <!--begin::Col-->
                             <div class="col-lg-8">
-                                <span class="fw-bolder fs-6 text-gray-800">+1-202-555-0143</span>
+                                <span class="fw-bold fs-6 text-gray-800">+1-202-555-0143</span>
                             </div>
                             <!--end::Col-->
                         </div>
@@ -207,7 +207,7 @@
                             <!--end::Label-->
                             <!--begin::Col-->
                             <div class="col-lg-8">
-                                <span class="fw-bolder fs-6 text-gray-800">0300-1234567</span>
+                                <span class="fw-bold fs-6 text-gray-800">0300-1234567</span>
                             </div>
                             <!--end::Col-->
                         </div>
@@ -219,7 +219,7 @@
                             <!--end::Label-->
                             <!--begin::Col-->
                             <div class="col-lg-8">
-                                <span class="fw-bolder fs-6 text-gray-800">7 Selby St. Rocky Mount, NC 27804</span>
+                                <span class="fw-bold fs-6 text-gray-800">7 Selby St. Rocky Mount, NC 27804</span>
                             </div>
                             <!--end::Col-->
                         </div>
@@ -237,8 +237,92 @@
                         </div>
                         <!--end::Input group-->
                         <div class="separator d-flex flex-center my-15">
-                            <span class="text-uppercase bg-body fs-7 fw-bold text-muted px-3">Next of Kin</span>
+                            <span class="text-uppercase bg-body fs-5 fw-bold text-muted px-3">Next of Kin</span>
                         </div>
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Full Name</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8 fv-row">
+                                <span class="fw-bold text-gray-800 fs-6">John Smith</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Relation</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8 fv-row">
+                                <span class="fw-bold text-gray-800 fs-6">Son</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">NIC</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8 d-flex align-items-center">
+                                <span class="fw-bold fs-6 text-gray-800 me-2">xxxxx-xxxxxxx-x</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Home Phone</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8">
+                                <a href="#" class="fw-bold fs-6 text-gray-800 text-hover-primary">0300-1234567</a>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Office Phone</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8">
+                                <span class="fw-bold fs-6 text-gray-800">+1-202-555-0143</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row mb-7">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Cell No</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8">
+                                <span class="fw-bold fs-6 text-gray-800">0300-1234567</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="row">
+                            <!--begin::Label-->
+                            <label class="col-lg-4 fw-bold text-muted">Permanent Address</label>
+                            <!--end::Label-->
+                            <!--begin::Col-->
+                            <div class="col-lg-8">
+                                <span class="fw-bold fs-6 text-gray-800">7 Selby St. Rocky Mount, NC 27804</span>
+                            </div>
+                            <!--end::Col-->
+                        </div>
+                        <!--end::Input group-->
                     </div>
                     <!--end::Card body-->
                 </div>
@@ -257,7 +341,30 @@
                     <!--begin::Card header-->
                     <!--begin::Card body-->
                     <div class="card-body p-9">
-
+                        <div class="d-flex align-items-center mb-8">
+                            <!--begin::Bullet-->
+                            <span class="bullet bullet-vertical h-40px bg-primary me-5"></span>
+                            <!--end::Bullet-->
+                            <!--begin::Description-->
+                            <div class="flex-grow-1">
+                                <a href="#" class="text-gray-800 text-hover-primary fw-bolder fs-6">3 Marla</a>
+                                <span class="text-muted fw-bold d-block">Bahria Town</span>
+                            </div>
+                            <!--end::Description-->
+                            <span class="badge badge-light-primary fs-8 fw-bolder">Commercial</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-8">
+                            <!--begin::Bullet-->
+                            <span class="bullet bullet-vertical h-40px bg-success me-5"></span>
+                            <!--end::Bullet-->
+                            <!--begin::Description-->
+                            <div class="flex-grow-1">
+                                <a href="#" class="text-gray-800 text-hover-primary fw-bolder fs-6">20 Marla</a>
+                                <span class="text-muted fw-bold d-block">Gwadar form houses</span>
+                            </div>
+                            <!--end::Description-->
+                            <span class="badge badge-light-success fs-8 fw-bolder">Form House</span>
+                        </div>
                     </div>
                 </div>
             </div>

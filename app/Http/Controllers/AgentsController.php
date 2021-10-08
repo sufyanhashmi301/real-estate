@@ -98,7 +98,7 @@ class AgentsController extends Controller
      */
     public function show($id)
     {
-        //
+        return view('agents.show');
     }
 
     /**
