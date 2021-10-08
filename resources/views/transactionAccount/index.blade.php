@@ -362,7 +362,7 @@
                     htmlData+='<td>'+(data.data[i].created_at.split('T'))[0]+'</td>';
                     htmlData+='<td>';
                     htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
-                    htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/transaction-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
                     htmlData+='</td>';
                     htmlData+='</tr>';
                 }

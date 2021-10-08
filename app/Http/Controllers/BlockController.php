@@ -101,6 +101,6 @@ class BlockController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Block::destroy($id);
     }
 }

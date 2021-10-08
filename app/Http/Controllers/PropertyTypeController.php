@@ -111,6 +111,6 @@ class PropertyTypeController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return PropertyType::destroy($id);
     }
 }

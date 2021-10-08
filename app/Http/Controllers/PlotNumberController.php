@@ -99,8 +99,8 @@ class PlotNumberController extends Controller
      * @param  \App\Models\PlotNumber  $plotNumber
      * @return \Illuminate\Http\Response
      */
-    public function destroy(PlotNumber $plotNumber)
+    public function destroy($id)
     {
-        //
+         return PlotNumber::destroy($id);
     }
 }

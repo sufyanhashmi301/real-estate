@@ -99,8 +99,8 @@ class FileNumberController extends Controller
      * @param  \App\Models\FileNumber  $fileNumber
      * @return \Illuminate\Http\Response
      */
-    public function destroy(FileNumber $fileNumber)
+    public function destroy($id)
     {
-        //
+        return FileNumber::destroy($id);
     }
 }
