@@ -17,7 +17,6 @@
 									</g>
 								</svg>
 							</span>
-<<<<<<< HEAD
 					<!--end::Svg Icon-->
 				</div>
 				<!--end::Close-->
@@ -38,11 +37,11 @@
 					<!--begin::Input group-->
 					<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 						<div class="row g-9 mb-8">
-							<div class="col-md-4 fv-row">
+							<div class="col-md-3 fv-row">
 								<label class="required fs-6 fw-bold mb-2">Transaction Date</label>
 								<input class="form-control form-control-sm form-control-solid kt_daterangepicker_3" name="trans_date" placeholder="Pick date rage">
 							</div>
-							<div class="col-md-4 fv-row">
+							<div class="col-md-3 fv-row">
 								<label class="required fs-6 fw-bold mb-2">Posting Date</label>
 								<input class="form-control form-control-sm form-control-solid kt_daterangepicker_3" name="posting_date" placeholder="Pick date rage">
 							</div>
@@ -80,7 +79,6 @@
 							</div> </div>
                         <!--end::Input group-->
 
-<<<<<<< HEAD
 						<!--begin::Actions-->
 						<div class="text-center">
 							<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
