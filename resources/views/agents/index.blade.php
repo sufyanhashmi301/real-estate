@@ -353,7 +353,7 @@
                 for(i in data.data){
                     htmlData+='<tr id="'+data.data[i].id+'">';
                     htmlData+='<td>'+(Number(i)+1)+'</td>';
-                    htmlData+='<td><a href="view.html" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].full_name+'</a></td>';
+                    htmlData+='<td><a href="agents/'+data.data[i].id+'" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].full_name+'</a></td>';
                     htmlData+='<td>'+data.data[i].email+'</td>';
                     htmlData+='<td>'+data.data[i].phone_no+'</td>';
                     htmlData+='<td>'+data.data[i].address+'</td>';
