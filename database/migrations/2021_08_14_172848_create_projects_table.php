@@ -18,6 +18,8 @@ class CreateProjectsTable extends Migration
             $table->string('project_name');
             $table->string('project_type');
             $table->string('project_location');
+            $table->string('project_land');
+            $table->decimal('project_value', $precision = 30, $scale = 2);
             $table->string('project_desc');
             $table->timestamps();
         });

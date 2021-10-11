@@ -13,6 +13,8 @@ class Project extends Model
         'project_name',
         'project_type',
         'project_location',
+        'project_land',
+        'project_value',
         'project_desc',
     ];
 

@@ -136,7 +136,7 @@
                 <!--end::Wrapper-->
                 <!--begin::Button-->
                 @can('role-create')
-                    <a href="{{ route('roles.create') }}" class="btn btn-sm btn-primary">Create</a>
+                    <a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_role">Create</a>
                 @endcan
                 <!--end::Button-->
             </div>
@@ -225,4 +225,7 @@
 
     </div>
     <!--end::Post-->
+
+    @include('roles.modal')
+
 @endsection

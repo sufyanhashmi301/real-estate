@@ -20,7 +20,7 @@ class ProjectController extends Controller
 		// return view('projects.index',compact('data'))
 		// ->with('i', ($request->input('page', 1) - 1) * 5);
     }
-    
+
     public function fetchproject()
     {
         $projects = Project::all();
@@ -52,6 +52,8 @@ class ProjectController extends Controller
             'project_name'=> 'required|max:191',
             'project_type'=>'required|max:191',
             'project_location'=>'required|max:191',
+            'project_land'=>'required',
+            'project_value'=>'required',
             'project_desc'=>'required|max:250',
         ]);
 
@@ -68,6 +70,8 @@ class ProjectController extends Controller
             $project->project_name = $request->input('project_name');
             $project->project_type = $request->input('project_type');
             $project->project_location = $request->input('project_location');
+            $project->project_land = $request->input('project_land');
+            $project->project_value = $request->input('project_value');
             $project->project_desc = $request->input('project_desc');
             $project->save();
             return response()->json([
@@ -126,6 +130,8 @@ class ProjectController extends Controller
             'project_name'=> 'required|max:191',
             'project_type'=>'required|max:191',
             'project_location'=>'required|max:191',
+            'project_land'=>'required',
+            'project_value'=>'required',
             'project_desc'=>'required|max:250',
         ]);
 
@@ -144,6 +150,8 @@ class ProjectController extends Controller
                 $project->project_name = $request->input('project_name');
                 $project->project_type = $request->input('project_type');
                 $project->project_location = $request->input('project_location');
+                $project->project_land = $request->input('project_land');
+                $project->project_value = $request->input('project_value');
                 $project->project_desc = $request->input('project_desc');
                 $project->update();
                 return response()->json([
