@@ -24,18 +24,14 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="registerForm" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
+						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework">
 							@csrf
+								<input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
 								<h1 class="mb-3">Create New User</h1>
 								<!--end::Title-->
-								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check
-									<a href="#" class="fw-bolder link-primary">User Guidelines</a>.
-								</div>
-								<!--end::Description-->
 							</div>
 							<!--end::Heading-->
 							<!--begin::Input group-->
@@ -53,11 +49,8 @@
 								<label class="required fs-6 fw-bold mb-2">{{ __('Roles') }}</label>
 								<!--end::Label-->
 								<!--begin::Input-->
-								<select class="form-select form-select-solid" name="roles[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-									<option></option>
-									<option value="1">Option 1</option>
-									<option value="2">Option 2</option>
-								</select>
+								{!! Form::select('roles[]', $roles,[], array('class' => 'form-select form-select-solid',
+								'data-placeholder'=>'Select an option', "data-allow-clear"=>"true", 'name'=>"roles")) !!}
 							</div>
 							<div class="fv-row mb-7 fv-plugins-icon-container">
 								<!--begin::Label-->
@@ -85,14 +78,14 @@
 								<label class="required fs-6 fw-bold mb-2">{{ __('Confirm Password') }}</label>
 								<!--end::Label-->
 								<!--begin::Input-->
-								<input type="password" class="form-control form-control-solid" name="password_confirmation" required autocomplete="new-password">
+								<input type="password" class="form-control form-control-solid" name="confirm-password" required autocomplete="new-password">
 								<!--end::Input-->
 								<div class="fv-plugins-message-container invalid-feedback"></div>
 							</div>
 							<!--begin::Actions-->
 							<div class="text-center">
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary add_project">{{ __('Register') }}
+								<button type="button" onclick="save_rec()" id="kt_modal_new_target_submit" class="btn btn-primary add_project">{{ __('Register') }}
 								</button>
 							</div>
 							<!--end::Actions-->

@@ -43,7 +43,7 @@
 </head>
 
 <body>
-<div class="pcontainer col-sm-12" style="width: 95%;margin: auto;">
+<div class="pcontainer col-sm-12 table2excel" style="width: 95%;margin: auto;">
 
 	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
 
@@ -58,10 +58,6 @@
 				<h4 style="margin-bottom: 10px;margin-top: 5px;font-size: 14px;">Real Estate<span style="font-size:12px"></span></h4>
 
 				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;"> Phone: 4298765432</p>
-
-				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Email:azeem@realestate.com</p>
-
-				<p style="margin-bottom: 2px;font-size: 12px;margin-top: 2px;">Govt. Lic No:321, IATA No:133, NTN: 85212</p>
 
 			</td>
 
@@ -85,20 +81,10 @@
 
 				<div class="headerDiv" style="text-align: left;">
 					<div id="btns" style="margin-bottom: 10px;">
-
 						<form method="post">
-
 							<input type="hidden" name="df" value="20-09-2019">
-
-							<input type="hidden" name="dt" value="15-09-2021">
-
-							<input type="hidden" name="acc_id" value="56">
-
-							<input type="hidden" name="cur_type" value="">
-
 							<button class="btn btn-sm btn-outline-danger" type="button" onClick="window.print()"><i class="fa fa-print"></i> Print</button>
-
-							<button class="btn btn-sm btn-info" formaction="excel/ex_ledger" type="submit"><i class="fa fa-file-excel-o"></i> Excel</button>
+							<button class="btn btn-sm btn-info exportToExcel"  type="button"><i class="fa fa-file-excel-o"></i> Excel</button>
 
 						</form>
 
@@ -127,15 +113,12 @@
 		</tr>
 		<tr style="border: 1px solid #000;">
 			<th style="border: 1px solid #000; padding: 10px 5px;font-size:12px;">Account Name</th>
-			<th style="border: 1px solid #000; padding: 10px 5px;font-size:12px;">Amount</th>
+			<th style="border: 1px solid #000; padding: 10px 5px;font-size:12px;">Debit</th>
+			<th style="border: 1px solid #000; padding: 10px 5px;font-size:12px;">Credit</th>
 		</tr>
 		</thead>
-			{!! $html !!}
 		 <tbody>
-		<tr style="border: 1px solid #000;">
-			<th style="border: 1px solid #000; padding: 5px;font-size: 12px; text-align:right;">Grand Total</th>
-			<th style="border: 1px solid #000; padding: 5px;font-size: 12px;text-align: right;padding-right: 15px;">2,060,459.48&nbsp; Dr</th>
-		</tr>
+		 {!! $html !!}
 		</tbody>
 		<tfoot style="border: 0px;">
 		<tr>
@@ -188,6 +171,29 @@
             }
         });
     }
+</script>
+<script src="{{ URL::asset('export_excel/jquery.table2excel.js') }}"></script>
+<script>
+    $(function() {
+        $(".exportToExcel").click(function(e){
+            var table = $('.table2excel');
+            if(table && table.length){
+                var preserveColors = (table.hasClass('table2excel_with_colors') ? true : false);
+                $('.table2excel').table2excel({
+                    exclude: "",
+                    name: "Excel Document Name",
+                    filename: "trial_balance" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                    fileext: ".xls",
+                    exclude_img: true,
+                    exclude_links: true,
+                    exclude_inputs: true,
+                    preserveColors: true,
+                });
+            }
+            $(".excel-heading").hide();
+        });
+
+    });
 </script>
 </body>
 </html>

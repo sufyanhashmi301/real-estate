@@ -71,4 +71,9 @@ class Account{
             return "Nil";
         }
     }
+    //@show balance
+    public static function abs_bal($bal)
+    {
+            return  number_format(abs($bal), 2);
+    }
 }

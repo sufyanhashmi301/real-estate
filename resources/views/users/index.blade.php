@@ -255,10 +255,10 @@
 							</td>
 							<td>0301 4389508</td>
 							<td>
-								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">
-									<i class="bi bi-eye"></i>
-								</button>
-								<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row">
+								{{--<button type="button" value="{{ $user->id }}" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row">--}}
+									{{--<i class="bi bi-eye"></i>--}}
+								{{--</button>--}}
+								<button type="button" class="btn btn-icon btn-active-light-primary w-30px h-30px editbtn" data-kt-permissions-table-filter="edit_row" onclick="edit({{ $user->id }})" data-bs-toggle="modal" data-bs-target="#kt_modal_user">
 									<i class="bi bi-pencil-square"></i>
 								</button>
 								<button type="button" onclick="del_rec('{{ $user->id }}', '{{ url('/users/') }}/{{ $user->id }}')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row">
@@ -283,5 +283,82 @@
 {!! $data->render() !!}
 
 @include('users.modal')
-
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    function add_new() {
+        $("#form input[name~='id']").val(0);
+        document.getElementById("form").reset();
+    }
+    function save_rec() {
+        $.ajax({
+            url:"{{ route('users.store') }}",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            data:$("#form").serialize(),
+            success:function (data) {
+                $("#form input[name~='id']").val(0);
+                toastr.success('Operation Successfully..');
+                document.getElementById("form").reset();
+                $("#new").modal('hide');
+                get_data();
+                setTimeout(function () {
+                    location.reload();
+                },1000);
+            },error:function(ajaxcontent) {
+                var er=ajaxcontent.responseJSON.success;
+                if(er=="false"){
+                    toastr.error('Something Wrong With your Query..');
+                }
+                vali=ajaxcontent.responseJSON.errors;
+                var errors='';
+                $.each(vali, function( index, value ) {
+                    $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                    $("#form select[name~='" + index + "']").css('border', '1px solid red');
+                    toastr.error(value);
+                });
+            }
+        })
+    }
+    get_data();
+    function get_data(page){
+        $.ajax({
+            url:"{{ url('get_sub_head_account') }}?page="+page,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            type:"POST",
+            dataType:"JSON",
+            success:function (data) {
+                htmlData='';
+                for(i in data.data){
+                    htmlData+='<tr id="'+data.data[i].id+'">';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td>'+data.data[i].name+'</td>';
+                    htmlData+='<td>'+data.data[i].headName+'</td>';
+                    htmlData+='<td>'+data.data[i].rootName+'</td>';
+                    htmlData+='<td>'+(data.data[i].created_at.split(' '))[0]+'</td>';
+                    htmlData+='<td>';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types"><i class="fa fa-edit"></i></a>';
+                    htmlData+=' <button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/head-account/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
+                    htmlData+='</td>';
+                    htmlData+='</tr>';
+                }
+                $("#get_data").html(htmlData);
+                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+            }
+        })
+    }
+    function edit(id) {
+        $("#new").modal();
+        $.ajax({
+            url: "{{ url('users') }}/" + id + "/edit",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function (data) {
+                $("#form input[name~='id']").val(data.user.id);
+                $("#form input[name~='name']").val(data.user.name);
+                $("#form input[name~='email']").val(data.user.email);
+                $("#form select[name~='roles']").val(data.user.roles[0].name);
+            }
+        })
+    }
+</script>
 @endsection

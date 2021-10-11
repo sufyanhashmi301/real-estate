@@ -1,9 +1,12 @@
 @php
     $projects=['projects', 'project-types'];
-    $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plans'];
+    $property=['properties', 'property-types', 'blocks', 'plot-sizes', 'plot-no' ,'file-no', 'payment-plans',
+     'on-cash', 'on-installment', 'merge', 'transfer'];
     $account=['root-account', 'head-account','sub-head-account','transaction-account'
     ,'general-ledger', 'trial-balance', 'expense-summary', 'chart-of-account', 'profit-loss',
      'balance-sheet','receipt-vouchers', 'payment-vouchers', 'journal-vouchers'];
+    $users=['users', 'roles', 'agents'];
+    $customer=['customers'];
 @endphp
 <!--begin::Aside-->
 <div
@@ -202,7 +205,7 @@
                     </div>
                 </div>
 
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $customer)) show hover @endif">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="bi bi-clipboard-check fs-3"></i>
@@ -221,7 +224,7 @@
                         </div>
                     </div>
                 </div>
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) hover show @endif">
                     <a class="menu-link" href="">
                         <span class="menu-icon">
                             <i class="bi bi-person-square fs-3"></i>
@@ -230,7 +233,7 @@
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) hover show @endif">
                             <a class="menu-link" href="">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
@@ -255,14 +258,14 @@
                                         <span class="menu-title">Roles</span>
                                     </a>
                                 </div>
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Permissions</span>
-                                    </a>
-                                </div>
+                                {{--<div class="menu-item">--}}
+                                    {{--<a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">--}}
+                                        {{--<span class="menu-bullet">--}}
+                                            {{--<span class="bullet bullet-dot"></span>--}}
+                                        {{--</span>--}}
+                                        {{--<span class="menu-title">Permissions</span>--}}
+                                    {{--</a>--}}
+                                {{--</div>--}}
                             </div>
                         </div>
                         <div class="menu-item">
@@ -329,6 +332,41 @@
                                 </div>
                             </div>
                         </div>
+                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif">
+                            <span class="menu-link">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Vouchers</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                            <div class="menu-sub menu-sub-accordion menu-active-bg">
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                        <span class="menu-title">Receipt Vouchers</span>
+                                    </a>
+                                </div>
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                        <span class="menu-title">Payment Vouchers</span>
+                                    </a>
+                                </div>
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                        <span class="menu-title">Journal Vouchers</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                         <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(2), $account)) hover show @endif">
                             <span class="menu-link">
                                 <span class="menu-bullet">
@@ -384,41 +422,6 @@
                                             <span class="bullet bullet-dot"></span>
                                         </span>
                                         <span class="menu-title">Balance Sheet</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif">
-                            <span class="menu-link">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Vouchers</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion menu-active-bg">
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('receipt-vouchers')) ? 'active': '' }}" href="{{ url('receipt-vouchers') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                        <span class="menu-title">Receipt Vouchers</span>
-                                    </a>
-                                </div>
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('payment-vouchers')) ? 'active': '' }}" href="{{ url('payment-vouchers') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                        <span class="menu-title">Payment Vouchers</span>
-                                    </a>
-                                </div>
-                                <div class="menu-item">
-                                    <a class="menu-link {{ (request()->is('journal-vouchers')) ? 'active': '' }}" href="{{ url('journal-vouchers') }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                        <span class="menu-title">Journal Vouchers</span>
                                     </a>
                                 </div>
                             </div>

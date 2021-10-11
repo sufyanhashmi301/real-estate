@@ -39,19 +39,34 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
-            'name' => 'required', 
-            'email' => 'required|email|unique:users,email', 
-            'password' => 'required|same:confirm-password', 
-            'roles' => 'required'
-        ]);
         $input = $request->all();
-        $input['password'] = Hash::make($input['password']);
-        $user = User::create($input);
-        $user->assignRole($request->input('roles'));
-        return redirect()
-            ->route('users.index')
-            ->with('success', 'User created successfully');
+        $id=$request->id;
+        if($id==0 || $id=='') {
+            $this->validate($request, [
+                'name' => 'required',
+                'email' => 'required|email|unique:users,email',
+                'password' => 'required|same:confirm-password',
+                'roles' => 'required'
+            ]);
+            $input['password'] = Hash::make($input['password']);
+            $user = User::create($input);
+            $user->assignRole($request->input('roles'));
+        }else{
+            $this->validate($request, ['name' => 'required', 'email' => 'required|email|unique:users,email,' . $id, 'password' => 'same:confirm-password', 'roles' => 'required']);
+            if (!empty($input['password'])) {
+                $input['password'] = Hash::make($input['password']);
+            }
+            else {
+                $input = Arr::except($input, array(
+                    'password'
+                ));
+            }
+            $user = User::find($id);
+            $user->update($input);
+            DB::table('model_has_roles')->where('model_id', $id)->delete();
+            $user->assignRole($request->input('roles'));
+        }
+        return response()->json(['success'=>'Added new record Successfully.']);
     }
     /**
      * Display the specified resource.
@@ -78,7 +93,8 @@ class UserController extends Controller
             ->roles
             ->pluck('name', 'name')
             ->all();
-        return view('users.edit', compact('user', 'roles', 'userRole'));
+
+        return compact('user', 'roles', 'userRole');
     }
     /**
      * Update the specified resource in storage.

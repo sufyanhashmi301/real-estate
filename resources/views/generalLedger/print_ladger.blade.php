@@ -135,7 +135,7 @@
 
 <body>
 
-<div class="pcontainer col-sm-12" style="width: 95%;margin: auto;">
+<div class="pcontainer col-sm-12 table2excel" style="width: 95%;margin: auto;">
 
 	<table width="100%" style="font-family: sans-serif; line-height: 1.2">
 
@@ -375,7 +375,7 @@
                 $('.table2excel').table2excel({
                     exclude: "",
                     name: "Excel Document Name",
-                    filename: "asset_component" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                    filename: "gl" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
                     fileext: ".xls",
                     exclude_img: true,
                     exclude_links: true,
