@@ -53,6 +53,7 @@ class CustomerController extends Controller
             'nextOfKin_office_phone_no' => 'required',
             'nextOfKin_cell_no' => 'required',
             'nextOfKin_permanent_address' => 'required',
+            'PID' => 'required',
         ];
         $message=[
             'customer_name.required'=>'Customer Name Required',
@@ -70,12 +71,13 @@ class CustomerController extends Controller
             'nextOfKin_office_phone_no.required'=>'Next Of Kin Office Phone No Required',
             'nextOfKin_cell_no.required'=>'Next Of Kin Cell No Required',
             'nextOfKin_permanent_address.required'=>'Next Of Kin Permanent Address Required',
+            'PID.required' => 'Account Type Required',
         ];
         $this->validate($request, $rules, $message);
         $data=request()->except(['_token']);
         $id=$request->id;
         $tData['Trans_Acc_Name']=$request->customer_name;
-        $tData['PID']=21;
+        $tData['PID']=$request->PID;
         DB::beginTransaction();
         try {
             if ($id == '' || $id == 0) {

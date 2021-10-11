@@ -46,7 +46,7 @@
                                     </div>
                                     <div class="col-md-4 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">NIC#</label>
-                                        <input type="text"class="form-control form-control-sm form-control-solid" name="customer_nic" placeholder="NIC#">
+                                        <input type="text"class="form-control form-control-sm form-control-solid" name="customer_nic" maxlength="13" placeholder="NIC#">
                                     </div>
                                     <div class="col-md-4 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Home Phone</label>
@@ -59,6 +59,13 @@
                                     <div class="col-md-4 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Cell No</label>
                                         <input type="text"class="form-control form-control-sm form-control-solid" name="cell_no" placeholder="Cell No">
+                                    </div>
+                                    <div class="col-md-4 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Account Type</label>
+                                        <select class="form-select form-select-solid" name="PID" aria-label="Select example">
+										<option>Select...</option>
+										{!! App\Models\SubHeadAccount::dropdown() !!}
+									</select>
                                     </div>
                                     <div class="col-md-6 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Residential Address</label>

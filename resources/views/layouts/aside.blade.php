@@ -231,7 +231,7 @@
                         </span>
                         <span class="menu-title">Administrator</span>
                         <span class="menu-arrow"></span>
-                    </a>
+                    </span>
                     <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
                         <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) hover show @endif">
                             <a class="menu-link" href="">
@@ -240,7 +240,7 @@
                                 </span>
                                 <span class="menu-title">User Management</span>
                                 <span class="menu-arrow"></span>
-                            </a>
+                            </span>
                             <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
                                 <div class="menu-item">
                                     <a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ route('users.index') }}">
