@@ -24,7 +24,8 @@
 					<!--begin::Modal body-->
 					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
 						<!--begin:Form-->
-						<form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" action="#">
+						<form id="form" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                            <input type="hidden" name="id" value="0">
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
@@ -37,48 +38,36 @@
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Select Customer</label>
-									<select class="form-select form-select-solid" aria-label="Select example">
+									<select class="form-select form-select-solid" name="select_customer_id" aria-label="Select example">
 										<option>Select...</option>
-										<option>Adeel</option>
-										<option>Naeem</option>
-										<option>Azeem Bhai</option>
-										<option>Umar</option>
+										{!! App\Models\Customer::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Select Property</label>
-									<select class="form-select form-select-solid" aria-label="Select example">
+									<select class="form-select form-select-solid" name="select_property_id" aria-label="Select example">
 										<option>Select...</option>
-										<option>Property 1</option>
-										<option>Property 2</option>
-										<option>Property 3</option>
-										<option>Property 4</option>
+										{!! App\Models\Property::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Select File No</label>
-									<select class="form-select form-select-solid" aria-label="Select example">
+									<select class="form-select form-select-solid" name="select_fileno_id" aria-label="Select example">
 										<option>Select...</option>
-										<option>File 1</option>
-										<option>File 2</option>
-										<option>File 3</option>
-										<option>File 4</option>
+										{!! App\Models\FileNumber::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
 									<label class="required fs-6 fw-bold mb-2">Select Plot No</label>
-									<select class="form-select form-select-solid" aria-label="Select example">
+									<select class="form-select form-select-solid" name="select_plotno_id" aria-label="Select example">
 										<option>Select...</option>
-										<option>Plot 1</option>
-										<option>Plot 2</option>
-										<option>Plot 3</option>
-										<option>Plot 4</option>
+										{!! App\Models\PlotNumber::dropdown() !!}
 									</select>
 								</div>
 								<!--end::Col-->
@@ -104,11 +93,7 @@
 							<!--begin::Actions-->
 							<div class="text-center">
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
-								<span class="indicator-label">Submit</span>
-								<span class="indicator-progress">Please wait... 
-								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-								</button>
+								<button type="button" class="btn btn-primary" onclick="save_rec()">Submit</button>
 							</div>
 							<!--end::Actions-->
 							<div></div>

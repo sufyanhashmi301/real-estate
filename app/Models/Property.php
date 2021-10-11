@@ -19,4 +19,13 @@ class Property extends Model
         'property_price',
         'property_desc',
     ];
+
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re) {
+            $list.='<option value="'.$re->id.'">'.$re->property_name.'</option>';
+        }
+        return $list;
+    }
 }

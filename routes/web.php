@@ -70,7 +70,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('/payment-plans', PaymentPlanController::class);
 
-    Route::get('/on-cash', [App\Http\Controllers\OnCashController::class, 'index']);
+    Route::resource('/on-cash', OnCashController::class);
+    Route::post('/get-on-cash', [App\Http\Controllers\OnCashController::class, 'get_data']);
     Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
     Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
     Route::get('/transfer', [App\Http\Controllers\TransferController::class, 'index']);

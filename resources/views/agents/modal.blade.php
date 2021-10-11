@@ -51,7 +51,7 @@
                                     </div>
                                     <div class="col-md-6 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">NIC#</label>
-                                        <input type="text" class="form-control form-control-sm form-control-solid" name="nic" placeholder="NIC#">
+                                        <input type="text" class="form-control form-control-sm form-control-solid" name="nic" maxlength="13" placeholder="NIC#">
                                     </div>
                                     <div class="col-md-6 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Phone No.</label>
