@@ -40,10 +40,7 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<!--begin::Label-->
-								<label class="d-flex align-items-center fs-6 fw-bold mb-2">
-									<span class="required">Project Name</span>
-									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Specify a target name for future usage and reference" aria-label="Specify a target name for future usage and reference"></i>
-								</label>
+                                <label class="required fs-7 fw-bold mb-2">Project Name</label>
 								<!--end::Label-->
 								<input type="text" class="form-control form-control-sm form-control-solid project_name" placeholder="Enter Project Name">
 								<div class="fv-plugins-message-container invalid-feedback"></div>
@@ -53,7 +50,7 @@
 							<div class="row g-9 mb-8">
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Project Type</label>
+									<label class="required fs-7 fw-bold mb-2">Project Type</label>
 									<select class="form-select form-select-sm form-select-solid project_type" aria-label="Select example">
 										<option>Select...</option>
 										{!! App\Models\ProjectType::dropdown() !!}
@@ -62,25 +59,42 @@
 								<!--end::Col-->
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Project Location</label>
+									<label class="required fs-7 fw-bold mb-2">Project Location</label>
 									<!--begin::Input-->
 									<input type="text" class="form-control form-control-sm form-control-solid project_location" placeholder="Enter Project Location">
 									<div class="fv-plugins-message-container invalid-feedback"></div>
 									<!--end::Input-->
 								</div>
-								<!--end::Col-->
+								<!--end::Col--><!--begin::Col-->
+                                <div class="col-md-6 fv-row">
+                                    <label class="required fs-7 fw-bold mb-2">Total Land</label>
+                                    <!--begin::Input-->
+                                    <input type="text" class="form-control form-control-sm form-control-solid project_land" id="project_land" placeholder="Enter Project Land">
+                                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Col-->
+                                <!--begin::Col-->
+                                <div class="col-md-6 fv-row">
+                                    <label class="required fs-7 fw-bold mb-2">Total Value</label>
+                                    <!--begin::Input-->
+                                    <input type="text" class="form-control form-control-sm form-control-solid project_value" id="project_value" placeholder="Enter Project Value">
+                                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Col-->
 							</div>
 							<!--end::Input group-->
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8">
-								<label class="fs-6 fw-bold mb-2">Project Details</label>
+								<label class="fs-7 fw-bold mb-2">Project Details</label>
 								<textarea class="form-control form-control-sm form-control-solid project_desc" rows="3" placeholder="Type Project Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
 							<div class="text-center">
-								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary add_project">Submit
+								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-sm btn-light me-3" data-bs-dismiss="modal">Cancel</button>
+								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-sm btn-primary add_project">Submit
 								</button>
 							</div>
 							<!--end::Actions-->
@@ -138,10 +152,7 @@
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8 fv-row fv-plugins-icon-container">
 								<!--begin::Label-->
-								<label class="d-flex align-items-center fs-6 fw-bold mb-2">
-									<span class="required">Project Name</span>
-									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Specify a target name for future usage and reference" aria-label="Specify a target name for future usage and reference"></i>
-								</label>
+                                <label class="required fs-7 fw-bold mb-2">Project Name</label>
 								<!--end::Label-->
 								<input type="text" class="form-control form-control-sm form-control-solid" id="project_name" placeholder="Enter Project Name">
 								<div class="fv-plugins-message-container invalid-feedback"></div>
@@ -151,7 +162,7 @@
 							<div class="row g-9 mb-8">
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Project Type</label>
+									<label class="required fs-7 fw-bold mb-2">Project Type</label>
 									<select class="form-select form-select-sm form-select-solid" id="project_type" aria-label="Select example">
 										<option>Select...</option>
                                         {!! App\Models\ProjectType::dropdown() !!}
@@ -160,25 +171,43 @@
 								<!--end::Col-->
 								<!--begin::Col-->
 								<div class="col-md-6 fv-row">
-									<label class="required fs-6 fw-bold mb-2">Project Location</label>
+									<label class="required fs-7 fw-bold mb-2">Project Location</label>
 									<!--begin::Input-->
 									<input type="text" class="form-control form-control-sm form-control-solid" id="project_location" placeholder="Enter Project Location">
 									<div class="fv-plugins-message-container invalid-feedback"></div>
 									<!--end::Input-->
 								</div>
 								<!--end::Col-->
+                                <!--begin::Col-->
+                                <div class="col-md-6 fv-row">
+                                    <label class="required fs-7 fw-bold mb-2">Total Land</label>
+                                    <!--begin::Input-->
+                                    <input type="text" class="form-control form-control-sm form-control-solid" id="project_land" placeholder="Enter Project Land">
+                                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Col-->
+                                <!--begin::Col-->
+                                <div class="col-md-6 fv-row">
+                                    <label class="required fs-7 fw-bold mb-2">Total Value</label>
+                                    <!--begin::Input-->
+                                    <input type="text" class="form-control form-control-sm form-control-solid" id="project_value" placeholder="Enter Project Value">
+                                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Col-->
 							</div>
 							<!--end::Input group-->
 							<!--begin::Input group-->
 							<div class="d-flex flex-column mb-8">
-								<label class="fs-6 fw-bold mb-2">Project Details</label>
+								<label class="fs-7 fw-bold mb-2">Project Details</label>
 								<textarea class="form-control form-control-sm form-control-solid" id="project_desc" rows="3" placeholder="Type Project Details"></textarea>
 							</div>
 							<!--end::Input group-->
 							<!--begin::Actions-->
 							<div class="text-center">
-								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
-								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary update_project">Update
+								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-sm btn-light me-3" data-bs-dismiss="modal">Cancel</button>
+								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-sm btn-primary update_project">Update
 								</button>
 							</div>
 							<!--end::Actions-->
@@ -205,8 +234,8 @@
 						<input type="hidden" id="deleteing_id">
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-						<button type="button" class="btn btn-primary delete_project">Yes Delete</button>
+						<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-sm btn-primary delete_project">Yes Delete</button>
 					</div>
 				</div>
 			</div>
