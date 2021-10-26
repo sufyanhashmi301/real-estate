@@ -1,0 +1,189 @@
+@extends('layouts.app')
+
+@section('title', __('Invoice'))
+
+@section('content')
+
+<!--begin::Toolbar-->
+<div class="toolbar" id="kt_toolbar">
+	<!--begin::Container-->
+	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
+
+		<!--begin::Page title-->
+		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
+			<!--begin::Title-->
+			<h1 class="d-flex align-items-center text-dark fw-bolder my-1 fs-3">Invoice</h1>
+			<!--end::Title-->
+			<!--begin::Separator-->
+			<span class="h-20px border-gray-200 border-start mx-4"></span>
+			<!--end::Separator-->
+			<!--begin::Breadcrumb-->
+			<ul class="breadcrumb breadcrumb-separatorless fw-bold fs-7 my-1">
+				<!--begin::Item-->
+				<li class="breadcrumb-item text-muted">
+					<a href="{{ url('home') }}" class="text-muted text-hover-primary">Home</a>
+				</li>
+				<!--end::Item-->
+				<!--begin::Item-->
+				<li class="breadcrumb-item">
+					<span class="bullet bg-gray-200 w-5px h-2px"></span>
+				</li>
+				<!--end::Item-->
+				<!--begin::Item-->
+				<li class="breadcrumb-item text-dark">Invoice</li>
+				<!--end::Item-->
+			</ul>
+			<!--end::Title-->
+		</div>
+		<!--end::Page title-->
+	</div>
+	<!--end::Container-->
+</div>
+<!--end::Toolbar-->
+
+
+<!--begin::Post-->
+<div class="post d-flex flex-column-fluid" id="kt_post">
+	<!--begin::Container-->
+	<div id="kt_content_container" class="container">
+		<!--begin::Card-->
+		<div class="card">
+			<!--begin::Card body-->
+            <div class="card-body p-lg-20">
+                <!--begin::Layout-->
+                <div class="d-flex flex-column flex-xl-row">
+                    <!--begin::Content-->
+                    <div class="flex-lg-row-fluid mb-10 mb-xl-0">
+                        <!--begin::Invoice 2 content-->
+                        <div class="mt-n1">
+                            <!--begin::Top-->
+                            <div class="d-flex flex-stack pb-20 border-bottom">
+                                <!--begin::Logo-->
+                                <h1>INVOICE</h1>
+                                <!--end::Logo-->
+                                <div class="m-invoice_desc text-end">
+                                    <a href="#">
+                                        <img src="{{ asset('assets/images/') }}">
+                                    </a>
+                                    <p>
+                                        Cecilia Chapman, 711-2880 Nulla St, Mankato <br>Mississippi 96522
+                                    </p>
+                                </div>
+                            </div>
+                            <!--end::Top-->
+                            <!--begin::Wrapper-->
+                            <div class="m-0 pt-20">
+                                <!--begin::Row-->
+                                <div class="row g-5 mb-15">
+                                    <!--end::Col-->
+                                    <div class="col-sm-6">
+                                        <!--end::Label-->
+                                        <div class="fw-bold fs-7 text-gray-600 mb-1">Issue For:</div>
+                                        <!--end::Label-->
+                                        <!--end::Text-->
+                                        <div class="fw-bolder fs-6 text-gray-800">KeenThemes Inc.</div>
+                                        <!--end::Text-->
+                                        <!--end::Description-->
+                                        <div class="fw-bold fs-7 text-gray-600">8692 Wild Rose Drive
+                                            <br>Livonia, MI 48150
+                                        </div>
+                                        <!--end::Description-->
+                                    </div>
+                                    <!--end::Col-->
+                                    <!--end::Col-->
+                                    <div class="col-sm-6">
+                                        <!--end::Label-->
+                                        <div class="fw-bold fs-7 text-gray-600 mb-1">Issued By:</div>
+                                        <!--end::Label-->
+                                        <!--end::Text-->
+                                        <div class="fw-bolder fs-6 text-gray-800">CodeLab Inc.</div>
+                                        <!--end::Text-->
+                                        <!--end::Description-->
+                                        <div class="fw-bold fs-7 text-gray-600">9858 South 53rd Ave.
+                                            <br>Matthews, NC 28104
+                                        </div>
+                                        <!--end::Description-->
+                                    </div>
+                                    <!--end::Col-->
+                                </div>
+                                <!--end::Row-->
+                                <!--begin::Content-->
+                                <div class="flex-grow-1">
+                                    <!--begin::Table-->
+                                    <div class="table-responsive border-bottom mb-9">
+                                        <table class="table mb-3">
+                                            <thead>
+                                            <tr class="border-bottom fs-6 fw-bolder text-muted">
+                                                <th class="min-w-175px pb-2">Description</th>
+                                                <th class="min-w-70px text-end pb-2">Hours</th>
+                                                <th class="min-w-80px text-end pb-2">Rate</th>
+                                                <th class="min-w-100px text-end pb-2">Amount</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                                <td class="d-flex align-items-center pt-6">
+                                                    <i class="fa fa-genderless text-danger fs-2 me-2"></i>Creative Design
+                                                </td>
+                                                <td class="pt-6">80</td>
+                                                <td class="pt-6">$40.00</td>
+                                                <td class="pt-6 text-dark fw-boldest">$3200.00</td>
+                                            </tr>
+                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                                <td class="d-flex align-items-center">
+                                                    <i class="fa fa-genderless text-success fs-2 me-2"></i>Logo Design
+                                                </td>
+                                                <td>120</td>
+                                                <td>$40.00</td>
+                                                <td class="fs-5 text-dark fw-boldest">$4800.00</td>
+                                            </tr>
+                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                                <td class="d-flex align-items-center">
+                                                    <i class="fa fa-genderless text-primary fs-2 me-2"></i>Web Development
+                                                </td>
+                                                <td>210</td>
+                                                <td>$60.00</td>
+                                                <td class="fs-5 text-dark fw-boldest">$12600.00</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!--end::Table-->
+                                    <!--begin::Container-->
+                                    <div class="d-flex justify-content-end">
+                                        <!--begin::Section-->
+                                        <div class="mw-300px">
+                                            <!--begin::Item-->
+                                            <div class="d-flex flex-stack">
+                                                <!--begin::Code-->
+                                                <div class="fw-bold pe-10 text-gray-600 fs-7">Total</div>
+                                                <!--end::Code-->
+                                                <!--begin::Label-->
+                                                <div class="text-end fw-bolder fs-6 text-gray-800">$ 20,600.00</div>
+                                                <!--end::Label-->
+                                            </div>
+                                            <!--end::Item-->
+                                        </div>
+                                        <!--end::Section-->
+                                    </div>
+                                    <!--end::Container-->
+                                </div>
+                                <!--end::Content-->
+                            </div>
+                            <!--end::Wrapper-->
+                        </div>
+                        <!--end::Invoice 2 content-->
+                    </div>
+                    <!--end::Content-->
+                </div>
+                <!--end::Layout-->
+            </div>
+            <!--end::Card body-->
+		</div>
+		<!--end::Card-->
+	</div>
+
+</div>
+<!--end::Post-->
+
+@endsection

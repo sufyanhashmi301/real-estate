@@ -1,5 +1,5 @@
 		<!--begin::Modal - Invite Friends-->
-		<div class="modal fade" id="kt_modal_property_types" tabindex="-1" aria-hidden="true">
+		<div class="modal fade" id="modal_transfer" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
 			<div class="modal-dialog mw-650px">
 				<div class="modal-content rounded">
@@ -28,11 +28,11 @@
 							<!--begin::Heading-->
 							<div class="mb-13 text-center">
 								<!--begin::Title-->
-								<h1 class="mb-3">Property Types</h1>
+								<h1 class="mb-3">Transfer Letter</h1>
 								<!--end::Title-->
 								<!--begin::Description-->
-								<div class="text-muted fw-bold fs-5">If you need more info, please check 
-									<a href="#" class="fw-bolder link-primary">Project Guidelines</a>.
+								<div class="text-muted fw-bold fs-5">
+                                    Please fill in all the required fields.
 								</div>
 								<!--end::Description-->
 							</div>
@@ -50,7 +50,7 @@
 								<button type="reset" id="kt_modal_new_target_cancel" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
 								<button type="submit" id="kt_modal_new_target_submit" class="btn btn-primary">
 								<span class="indicator-label">Submit</span>
-								<span class="indicator-progress">Please wait... 
+								<span class="indicator-progress">Please wait...
 								<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
 								</button>
 							</div>

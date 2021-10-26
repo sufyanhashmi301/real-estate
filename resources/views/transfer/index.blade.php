@@ -1,12 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Transfer'))
+
 @section('content')
 
 <!--begin::Toolbar-->
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -33,7 +35,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -51,7 +53,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -128,12 +130,12 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_property_types" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal_transfer" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -330,7 +332,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -388,7 +390,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -446,7 +448,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -504,7 +506,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -562,7 +564,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -620,7 +622,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -678,7 +680,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -736,7 +738,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -794,7 +796,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -852,7 +854,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -910,7 +912,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -968,7 +970,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1026,7 +1028,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1084,7 +1086,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1142,7 +1144,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1200,7 +1202,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1258,7 +1260,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1316,7 +1318,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1374,7 +1376,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1432,7 +1434,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1490,7 +1492,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1548,7 +1550,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1606,7 +1608,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1664,7 +1666,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1722,7 +1724,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1780,7 +1782,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1838,7 +1840,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1896,7 +1898,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1954,7 +1956,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2012,7 +2014,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2070,7 +2072,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2128,7 +2130,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2186,7 +2188,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2244,7 +2246,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2302,7 +2304,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2360,7 +2362,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2418,7 +2420,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2476,7 +2478,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2534,7 +2536,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2592,7 +2594,7 @@
 							<!--end::Date=-->
 							<!--begin::Action=-->
 							<td class="text-end">
-								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions 
+								<a href="#" class="btn btn-sm btn-light btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end">Actions
 								<!--begin::Svg Icon | path: icons/duotone/Navigation/Angle-down.svg-->
 								<span class="svg-icon svg-icon-5 m-0">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -2629,11 +2631,11 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 
-@include('propertyTypes.modal')
+@include('transfer.modal')
 
 @endsection
 

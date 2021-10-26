@@ -69,9 +69,16 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('/payment-plans', PaymentPlanController::class);
 
+    Route::resource('/on-installment', OnInstallmentController::class);
+    Route::post('get-on-installment', 'OnInstallmentController@get_data');
+
+    Route::post('getCustomer/{id}', [App\Http\Controllers\OnInstallmentController::class, 'getCustomer']);
+    Route::post('getProperty/{id}', [App\Http\Controllers\OnInstallmentController::class, 'getProperty']);
+    Route::post('getInstallmentPlan/{id}', [App\Http\Controllers\OnInstallmentController::class, 'getInstallmentPlan']);
+
+
     Route::resource('/on-cash', OnCashController::class);
     Route::post('/get-on-cash', [App\Http\Controllers\OnCashController::class, 'get_data']);
-    Route::get('/on-installment', [App\Http\Controllers\OnInstallmentController::class, 'index']);
     Route::get('/merge', [App\Http\Controllers\MergeController::class, 'index']);
     Route::get('/transfer', [App\Http\Controllers\TransferController::class, 'index']);
 
