@@ -62,16 +62,16 @@
                                     </div>
                                     <div class="col-md-4 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Account Type</label>
-                                        <select class="form-select form-select-solid" name="PID" aria-label="Select example">
+                                        <select class="form-select form-select-sm form-select-solid" name="PID" aria-label="Select example">
 										<option>Select...</option>
 										{!! App\Models\SubHeadAccount::dropdown() !!}
 									</select>
                                     </div>
-                                    <div class="col-md-6 fv-row">
+                                    <div class="col-md-4 fv-row">
                                         <label class="required fs-7 fw-bold mb-2">Residential Address</label>
                                         <input type="text" class="form-control form-control-sm form-control-solid" name="residential_address" placeholder="Residential Address">
                                     </div>
-                                    <div class="col-md-6 fv-row mb-8">
+                                    <div class="col-md-4 fv-row mb-8">
                                         <label class="required fs-7 fw-bold mb-2">Postal Address</label>
                                         <input type="text" class="form-control form-control-sm form-control-solid" name="postal_address" placeholder="Postal Address">
                                     </div>

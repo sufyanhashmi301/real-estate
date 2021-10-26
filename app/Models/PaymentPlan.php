@@ -20,4 +20,12 @@ class PaymentPlan extends Model
         'total_months',
         'plan_details',
     ];
+    public static function dropdown(){
+        $list='';
+        $res=self::all();
+        foreach ($res as $re){
+            $list.='<option value="'.$re->id.'">'.$re->plan_title.'</option>';
+        }
+        return $list;
+    }
 }
