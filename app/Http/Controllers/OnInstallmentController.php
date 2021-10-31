@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Property;
 use App\Models\PaymentPlan;
 use App\Models\OnInstallment;
+use App\Models\CustomerInstallment;
 
 class OnInstallmentController extends Controller
 {
@@ -56,6 +57,7 @@ class OnInstallmentController extends Controller
      */
     public function store(Request $request)
     {
+
         $rules = [
             'customer_id' => 'required',
             'property_id' => 'required',
@@ -90,8 +92,26 @@ class OnInstallmentController extends Controller
         $this->validate($request, $rules, $message);
         $data=request()->except(['_token']);
         $id=$request->id;
+        $customer_id = $request->customer_id;
+        $property_id = $request->property_id;
+        $monthly_installment = $request->monthly_installment;
+        $total_installments = $request->total_installments;
+        $next_month = strtotime("+1 month");
+        $due_date = date('Y-m-d', $next_month);
+        // dd($due_date);
+
         if($id=='' || $id==0){
             $ret=OnInstallment::create($data);
+            for ($i=0; $i < $total_installments ; $i++) {
+              // dd('azeem');
+              $installment = CustomerInstallment::create([
+                'customer_id'=> $customer_id,
+                'property_id'=> $property_id,
+                'monthly_installment'=> $monthly_installment,
+                'due_date'=> $due_date,
+                'status'=> 0,
+              ]);
+            }
         }else{
             $ret=OnInstallment::where('id', $id)->update($data);
         }

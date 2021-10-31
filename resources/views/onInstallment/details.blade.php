@@ -57,19 +57,23 @@
                         <!--begin::Invoice 2 content-->
                         <div class="mt-n1">
                             <!--begin::Top-->
-                            <div class="d-flex flex-stack pb-20 border-bottom">
-                                <!--begin::Logo-->
-                                <h1>INVOICE</h1>
-                                <!--end::Logo-->
-                                <div class="m-invoice_desc text-end">
-                                    <a href="#">
-                                        <img src="{{ asset('assets/images/') }}">
-                                    </a>
-                                    <p>
-                                        Cecilia Chapman, 711-2880 Nulla St, Mankato <br>Mississippi 96522
-                                    </p>
-                                </div>
-                            </div>
+														<div class="d-flex justify-content-between flex-column flex-sm-row pb-19 border-bottom">
+															<h4 class="fw-boldest text-gray-800 fs-2qx pe-5 pb-7">INVOICE</h4>
+															<!--end::Logo-->
+															<div class="text-sm-end">
+																<!--begin::Logo-->
+																<a href="#">
+																<img alt="Logo" src="/metronic8/demo1/assets/media/svg/brand-logos/duolingo.svg">
+																</a>
+																<!--end::Logo-->
+																<!--begin::Text-->
+																<div class="text-sm-end fw-bold fs-4 text-muted mt-7">
+																	<div>Cecilia Chapman, 711-2880 Nulla St, Mankato</div>
+																	<div>Mississippi 96522</div>
+																</div>
+																<!--end::Text-->
+															</div>
+														</div>
                             <!--end::Top-->
                             <!--begin::Wrapper-->
                             <div class="m-0 pt-20">
