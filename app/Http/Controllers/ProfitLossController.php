@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\TransactionAccount;
 use App\Models\Transaction;
 use App\Helpers\Account;
+use App\Models\SubHeadAccount;
 
 class ProfitLossController extends Controller
 {
@@ -84,14 +85,62 @@ class ProfitLossController extends Controller
     {
         //
     }
-    //@get generl ledger any type of account
+    //@get profit & loss of account
     public function profit_loss(Request $request){
-        if(!empty($request->df) && !empty($request->dt) && !empty($request->LID)){
-            $account=TransactionAccount::find($request->LID);
-            $account=$account->Trans_Acc_Name;
-            $result=Transaction::whereBetween('trans_date', [$request->df, $request->dt])->where('trans_acc_id', $request->LID)->get();
-            $ob=Account::ob($request->df, $request->LID);
-        }
-        return view('profitLoss.print_profit_loss');
+        $result=SubHeadAccount::whereIn('HID', [9,10,11])->get();
+        $html='';
+        $st=0;
+        foreach ($result as $item){
+            $html.='
+            <tr style="border-bottom:1px solid; border-bottom-style: dotted;">
+			<th colspan="2" align="left" style="padding:10px; font-size:12px;">'.$item->name.' </th>
+		</tr>';
+            $trans=TransactionAccount::where('PID', $item->id)->get();
+            foreach ($trans as $tran){
+                $st+=Account::ob(date('2021-10-13'), $tran->id);
+                $html.='
+                            <tr style="border-bottom:1px solid; border-bottom-style: dotted;">
+								<td style="font-size:12px;text-align:left;padding:5px 0px 5px 60px;">'.$tran->Trans_Acc_Name.'</td>			
+								<td style="font-size:12px;text-align:center;"> '.Account::show_bal(Account::ob(date('2021-10-13'), $tran->id)).'</td>		
+							</tr>';
+            }//trans
+            $html.='
+                <tr>
+                <td align="right" style="padding-left:100px; font-size:12px;">Total '.$item->name.'</td>
+                <td style="font-size:12px;">'.Account::show_bal($st).'</td>
+            </tr>';
+
+        }//subhead;
+        //income site
+        $Inresult=SubHeadAccount::whereIn('HID', [7])->get();
+        $st=0;
+        foreach ($Inresult as $Inres){
+            $html.='
+            <tr style="border-bottom:1px solid; border-bottom-style: dotted;">
+			<th colspan="2" align="left" style="padding:10px; font-size:12px;">'.$Inres->name.' </th>
+		</tr>';
+            $trans=TransactionAccount::where('PID', $Inres->id)->get();
+            foreach ($trans as $tran){
+                $st+=Account::ob(date('2021-10-13'), $tran->id);
+                $html.='
+                            <tr style="border-bottom:1px solid; border-bottom-style: dotted;">
+								<td style="font-size:12px;text-align:left;padding:5px 0px 5px 60px;">'.$tran->Trans_Acc_Name.'</td>			
+								<td style="font-size:12px;text-align:center;"> '.Account::show_bal(Account::ob(date('2021-10-13'), $tran->id)).'</td>		
+							</tr>';
+            }//trans
+            $html.='
+                <tr>
+                <td align="right" style="padding-left:100px; font-size:12px;">Total '.$Inres->name.'</td>
+                <td style="font-size:12px;">'.Account::show_bal($st).'</td>
+            </tr>';
+
+        }//subhead;
+        $html.='
+            <tr>
+			<td style="font-size: 14px; text-align:right;"></td>
+			<td style="border-top: double;border-bottom: double; padding: 5px;font-size: 12px;text-align: center;"><strong>'.Account::show_bal($st).'</strong></td>
+		</tr>
+        ';
+        return view('profitLoss.print_profit_loss', ['html'=>$html]);
     }
 }

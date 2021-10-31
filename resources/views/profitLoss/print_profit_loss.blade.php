@@ -111,7 +111,7 @@
 
 				<div class="headerDiv">
 
-					<h4 style="margin-bottom: 0px;margin-top: 5px;font-size: 14px;">Expenses Summary</h4>
+					<h4 style="margin-bottom: 0px;margin-top: 5px;font-size: 14px;">Profit & Loss Statement</h4>
 
 					<h5 style="margin-bottom: 10px; margin-top: 2px; font-size: 12px;">From: 20-09-2019 | To: 15-09-2021</h5>
 
@@ -133,138 +133,9 @@
         <th style="border: 1px solid #000; padding: 3px;text-align:center">Amount</th>
       </tr>
     </thead>
-    <tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding:3px;">Cost Of Revenue</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">HEAD OFFICE</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TICKET COMMISSION PAID</td>
-						<td style="text-align:right;">600.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">HOTEL COMMISSION PAID</td>
-						<td style="text-align:right;">1,110.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">DISCOUNT ALLOWED </td>
-						<td style="text-align:right;">116,588.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">AGENT COMMISSION EXPENSE</td>
-						<td style="text-align:right;">52,231.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">170,529.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">ISLAMABAD BRANCH</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px;">Total Cost Of Revenue</th>
-			<th style="padding-left:100px;text-align:right;">170,529.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding:3px;">Incomes</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">HEAD OFFICE</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">HOTEL INCOME</td>
-						<td style="text-align:right;">(418,481.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">VISA INCOME</td>
-						<td style="text-align:right;">(767,560.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">HOTEL COMMISSION REVENUE</td>
-						<td style="text-align:right;">(228,857.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">OTHER INCOME</td>
-						<td style="text-align:right;">(773,225.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TICKET REFUND SERVICES CHARGES</td>
-						<td style="text-align:right;">(57,001.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TRANSFER INCOME</td>
-						<td style="text-align:right;">(170,820.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">PSF</td>
-						<td style="text-align:right;">(817,917.31)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TICKET FARE INCREASE INC</td>
-						<td style="text-align:right;">(14,300.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TICKET TAXES INCREASE INC</td>
-						<td style="text-align:right;">(8,300.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TICKET COMMISSION REVENUE</td>
-						<td style="text-align:right;">(432,538.66)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">INCENTIVE</td>
-						<td style="text-align:right;">(200.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">VOID INCOME</td>
-						<td style="text-align:right;">(1,500.00)</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">(3,690,699.97) </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">ISLAMABAD BRANCH</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px;">Total Incomes</th>
-			<th style="padding-left:100px;text-align:right;">(3,690,699.97) </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding:3px;">Financial Expenses </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">HEAD OFFICE</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">ISLAMABAD BRANCH</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px;">Total Financial Expenses </th>
-			<th style="padding-left:100px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding:3px;">Operating Expenses</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">HEAD OFFICE</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">ENTERTAINMENT</td>
-						<td style="text-align:right;">900.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">WATER BILL</td>
-						<td style="text-align:right;">1,100.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">SALARIES </td>
-						<td style="text-align:right;">19,200.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">TELEPHONE & INTERNET BILLS</td>
-						<td style="text-align:right;">115.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">RENT</td>
-						<td style="text-align:right;">1,000.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-						<td  align="left" style="padding-left:100px;">ELECTRICITY BILLS</td>
-						<td style="text-align:right;">2,000.00</td>
-					</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">24,315.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th colspan="2" align="left" style="padding-left:40px;">ISLAMABAD BRANCH</th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px; font-size:12px;">Total Branch</th>
-			<th style="padding-left:100px; font-size:12px;text-align:right;">0.00 </th>
-		</tr><tr style="border-bottom:1px solid #000;">
-			<th  align="right" style="padding-left:100px;">Total Operating Expenses</th>
-			<th style="padding-left:100px;text-align:right;">24,315.00 </th>
-		</tr>    <tbody>
-      <tr style="border: 1px solid #000;">
-        <th style="border: 1px solid #000; padding: 5px;font-size: 12px; text-align:right;">Net (Profit)/Loss:</th>
-        <th style="border: 1px solid #000; padding: 5px;font-size: 12px;text-align:right;padding-right:10px;">-3,495,855.97</th>
-      </tr>
-    </tbody>
+		<tbody>
+		{!! $html !!}
+		</tbody>
     <tfoot style="border: 0px;">
     	<tr>
     		<td colspan="12"><div class="page-footer-space"></div></td>
