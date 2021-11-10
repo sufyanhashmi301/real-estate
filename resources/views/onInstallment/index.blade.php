@@ -315,6 +315,7 @@
 
 @section('scripts')
 
+<script src="{{asset('js/installment-step-form.js')}}"></script>
 <script>
     $(document).ready(function () {
 
@@ -487,5 +488,3 @@
 </script>
 
 @endsection
-
-

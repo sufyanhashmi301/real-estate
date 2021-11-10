@@ -463,7 +463,6 @@
 		<script src="{{ URL::asset('assets/js/custom/documentation/general/toastr.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/widgets.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/apps/chat/chat.js') }}"></script>
-		<script src="{{ URL::asset('assets/js/custom/modals/create-app.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/modals/upgrade-plan.js') }}"></script>
 		<script src="{{ URL::asset('assets/js/custom/intro.js') }}"></script>
 		<script src="{{ URL::asset('js/inc.func.js') }}"></script>
