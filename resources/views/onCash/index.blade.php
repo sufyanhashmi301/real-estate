@@ -1,11 +1,14 @@
 @extends('layouts.app')
+
+@section('title', __('On Cash'))
+
 @section('content')
 
 <!--begin::Toolbar-->
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
 	<div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-		
+
 		<!--begin::Page title-->
 		<div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0">
 			<!--begin::Title-->
@@ -32,7 +35,7 @@
 			</ul>
 			<!--end::Title-->
 		</div>
-		<!--end::Page title-->								
+		<!--end::Page title-->
 
 		<!--begin::Actions-->
 		<div class="d-flex align-items-center py-1">
@@ -50,7 +53,7 @@
 					</svg>
 				</span>
 				<!--end::Svg Icon-->Filter</a>
-				
+
 				<!--begin::Menu 1-->
 				<div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true">
 					<!--begin::Header-->
@@ -127,12 +130,12 @@
 					<!--end::Form-->
 				</div>
 				<!--end::Menu 1-->
-				
+
 				<!--end::Menu-->
 			</div>
 			<!--end::Wrapper-->
 			<!--begin::Button-->
-			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_on_cash" id="kt_toolbar_primary_button">Create</a>
+			<a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modal_on_cash" id="kt_toolbar_primary_button">Create</a>
 			<!--end::Button-->
 		</div>
 		<!--end::Actions-->
@@ -300,20 +303,121 @@
 		</div>
 		<!--end::Card-->
 	</div>
-	
+
 </div>
 <!--end::Post-->
 
 @include('onCash.modal')
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+@endsection
+
+@section('scripts')
+
+<script src="{{asset('js/cash-step-form.js')}}"></script>
 <script>
+    $(document).ready(function () {
+
+        // Customer select
+        $('#sel_customer').change(function(){
+
+            // Customer Id
+            var id = $(this).val();
+
+            // AJAX request
+            $.ajax({
+                url: 'getCustomer/' + id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'POST',
+                dataType: 'json',
+                success: function(customer){
+                    $("#form input[name~='customer_cnic']").val(customer.customer_nic);
+                    $("#form input[name~='customer_address']").val(customer.residential_address);
+                }
+            });
+        });
+
+        // Property select
+        $('#sel_property').change(function(){
+
+            // Property Id
+            var id = $(this).val();
+
+            var property_price ;
+
+            // AJAX request
+            $.ajax({
+                url: 'getProperty/' + id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'POST',
+                dataType: 'json',
+                success: function(property){
+                    $("#form input[name~='property_size']").val(property.plot_size_id);
+                    $("#form input[name~='property_price']").val(property.property_price);
+                }
+            });
+        });
+
+        // Installment plan select
+        $('#sel_plan').change(function(){
+
+            // Plan Id
+            var id = $(this).val();
+
+            // AJAX request
+            $.ajax({
+                url: 'getInstallmentPlan/' + id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'POST',
+                dataType: 'json',
+                success: function(plan){
+                    $("#form input[name~='booking_fee']").val(plan.booking_fee);
+                    $("#form input[name~='member_fee']").val(plan.member_fee);
+                    $("#form input[name~='down_payment']").val(plan.down_payment);
+                    $("#form input[name~='allotment_fee']").val(plan.allotment_fee);
+                    $("#form input[name~='registry_fee']").val(plan.registry_fee);
+                    $("#form input[name~='annual_charges']").val(plan.annual_charges);
+                    $("#form input[name~='total_installments']").val(plan.total_months);
+
+                    //installment calculation
+                    var pp=$("#pp").val();
+                    $("#booking_fee").val(Number(plan.booking_fee)*Number(pp)/100);
+                    $("#member_fee").val(Number(plan.member_fee)*Number(pp)/100);
+                    $("#down_payment").val(Number(plan.down_payment)*Number(pp)/100);
+                    $("#allotment_fee").val(Number(plan.allotment_fee)*Number(pp)/100);
+                    $("#registry_fee").val(Number(plan.registry_fee)*Number(pp)/100);
+                    $("#annual_charges").val(Number(plan.annual_charges)*Number(pp)/100);
+
+
+                    var annual = $("#annual_charges").val();
+                    var total_years = Number(plan.total_months)/12;
+                    var total_annual = annual*total_years;
+
+                    var booking_fee = $("#booking_fee").val();
+                    var member_fee = $("#member_fee").val();
+                    var down_payment = $("#down_payment").val();
+                    var allotment_fee = $("#allotment_fee").val();
+                    var registry_fee = $("#registry_fee").val();
+                    var total_months = $("#total_months").val();
+
+                    var total_charges = Number(total_annual)+Number(booking_fee)+Number(member_fee)+Number(down_payment)+Number(allotment_fee)+Number(registry_fee);
+                    var remaing_ammount = Number(pp)-Number(total_charges);
+                    var monthly_installment = remaing_ammount/total_months;
+                    $("#monthly_installment").val(monthly_installment);
+
+
+                }
+            });
+        });
+
+    });
+
     function add_new() {
         $("#form input[name~='id']").val(0);
         document.getElementById("form").reset();
     }
     function save_rec() {
         $.ajax({
-            url:"{{ route('on-cash.store') }}",
+            url:"{{ route('on-installment.store') }}",
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             type:"POST",
             dataType:"JSON",
@@ -322,7 +426,7 @@
                 $("#form input[name~='id']").val(0);
                 toastr.success('Operation Successfully..');
                 document.getElementById("form").reset();
-                $("#kt_modal_on_cash").modal('hide');
+                $("#modal_on_installment").modal('hide');
                 get_data();
             },error:function(ajaxcontent) {
                 vali=ajaxcontent.responseJSON.errors;
@@ -334,10 +438,10 @@
             }
         })
     }
-    get_data();
+    get_data(1);
     function get_data(page){
         $.ajax({
-            url:"{{ url('get-on-cash') }}?page="+page,
+            url:"{{ url('get-on-installment') }}?page="+page,
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             type:"POST",
             dataType:"JSON",
@@ -345,8 +449,10 @@
                 htmlData='';
                 for(i in data.data){
                     htmlData+='<tr id="'+data.data[i].id+'">';
-                    htmlData+='<td><a href="view.html" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].registry_fee+'</a></td>';
-                    htmlData+='<td>'+data.data[i].agents+'</td>';
+                    htmlData+='<td>'+(Number(i)+1)+'</td>';
+                    htmlData+='<td><a href="view.html" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].customer.customer_name+'</a></td>';
+                    htmlData+='<td>'+data.data[i].property.property_name+'</td>';
+                    htmlData+='<td>'+data.data[i].plan.plan_title+'</td>';
                     htmlData+='<td>'+data.data[i].created_at+'</td>';
                     htmlData+='<td class="text-end">';
                     htmlData+='<button type="button" value="'+data.data[i].id+'" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button>';
@@ -356,14 +462,14 @@
                     htmlData+='</tr>';
                 }
                 $("#get_data").html(htmlData);
-                pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
+                //pagination(data.total, data.per_page, data.current_page, data.to ,get_data);
             }
         })
     }
     function edit(id) {
-        $("#kt_modal_on_cash").modal();
+        $("#modal_on_installment").modal();
         $.ajax({
-            url: "{{ url('on-cash') }}/" + id + "/edit",
+            url: "{{ url('on-installment') }}/" + id + "/edit",
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             success: function (data) {
                 $("#form input[name~='id']").val(data.id);
@@ -378,5 +484,5 @@
         })
     }
 </script>
-@endsection
 
+@endsection
