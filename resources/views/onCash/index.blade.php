@@ -357,58 +357,6 @@
             });
         });
 
-        // Installment plan select
-        $('#sel_plan').change(function(){
-
-            // Plan Id
-            var id = $(this).val();
-
-            // AJAX request
-            $.ajax({
-                url: 'getInstallmentPlan/' + id,
-                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
-                type: 'POST',
-                dataType: 'json',
-                success: function(plan){
-                    $("#form input[name~='booking_fee']").val(plan.booking_fee);
-                    $("#form input[name~='member_fee']").val(plan.member_fee);
-                    $("#form input[name~='down_payment']").val(plan.down_payment);
-                    $("#form input[name~='allotment_fee']").val(plan.allotment_fee);
-                    $("#form input[name~='registry_fee']").val(plan.registry_fee);
-                    $("#form input[name~='annual_charges']").val(plan.annual_charges);
-                    $("#form input[name~='total_installments']").val(plan.total_months);
-
-                    //installment calculation
-                    var pp=$("#pp").val();
-                    $("#booking_fee").val(Number(plan.booking_fee)*Number(pp)/100);
-                    $("#member_fee").val(Number(plan.member_fee)*Number(pp)/100);
-                    $("#down_payment").val(Number(plan.down_payment)*Number(pp)/100);
-                    $("#allotment_fee").val(Number(plan.allotment_fee)*Number(pp)/100);
-                    $("#registry_fee").val(Number(plan.registry_fee)*Number(pp)/100);
-                    $("#annual_charges").val(Number(plan.annual_charges)*Number(pp)/100);
-
-
-                    var annual = $("#annual_charges").val();
-                    var total_years = Number(plan.total_months)/12;
-                    var total_annual = annual*total_years;
-
-                    var booking_fee = $("#booking_fee").val();
-                    var member_fee = $("#member_fee").val();
-                    var down_payment = $("#down_payment").val();
-                    var allotment_fee = $("#allotment_fee").val();
-                    var registry_fee = $("#registry_fee").val();
-                    var total_months = $("#total_months").val();
-
-                    var total_charges = Number(total_annual)+Number(booking_fee)+Number(member_fee)+Number(down_payment)+Number(allotment_fee)+Number(registry_fee);
-                    var remaing_ammount = Number(pp)-Number(total_charges);
-                    var monthly_installment = remaing_ammount/total_months;
-                    $("#monthly_installment").val(monthly_installment);
-
-
-                }
-            });
-        });
-
     });
 
     function add_new() {
@@ -417,7 +365,7 @@
     }
     function save_rec() {
         $.ajax({
-            url:"{{ route('on-installment.store') }}",
+            url:"{{ route('on-cash.store') }}",
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             type:"POST",
             dataType:"JSON",
@@ -426,7 +374,7 @@
                 $("#form input[name~='id']").val(0);
                 toastr.success('Operation Successfully..');
                 document.getElementById("form").reset();
-                $("#modal_on_installment").modal('hide');
+                $("#modal_on_cash").modal('hide');
                 get_data();
             },error:function(ajaxcontent) {
                 vali=ajaxcontent.responseJSON.errors;
@@ -441,7 +389,7 @@
     get_data(1);
     function get_data(page){
         $.ajax({
-            url:"{{ url('get-on-installment') }}?page="+page,
+            url:"{{ url('get-on-cash') }}?page="+page,
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             type:"POST",
             dataType:"JSON",
@@ -452,7 +400,6 @@
                     htmlData+='<td>'+(Number(i)+1)+'</td>';
                     htmlData+='<td><a href="view.html" class="text-gray-800 text-hover-primary mb-1">'+data.data[i].customer.customer_name+'</a></td>';
                     htmlData+='<td>'+data.data[i].property.property_name+'</td>';
-                    htmlData+='<td>'+data.data[i].plan.plan_title+'</td>';
                     htmlData+='<td>'+data.data[i].created_at+'</td>';
                     htmlData+='<td class="text-end">';
                     htmlData+='<button type="button" value="'+data.data[i].id+'" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button>';
@@ -467,9 +414,9 @@
         })
     }
     function edit(id) {
-        $("#modal_on_installment").modal();
+        $("#modal_on_cash").modal();
         $.ajax({
-            url: "{{ url('on-installment') }}/" + id + "/edit",
+            url: "{{ url('on-cash') }}/" + id + "/edit",
             headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
             success: function (data) {
                 $("#form input[name~='id']").val(data.id);
@@ -477,9 +424,9 @@
                 $("#form input[name~='select_property_id']").val(data.select_property_id);
                 $("#form input[name~='select_fileno_id']").val(data.select_fileno_id);
                 $("#form input[name~='select_plotno_id']").val(data.select_plotno_id);
-                $("#form input[name~='registry_fee']").val(data.registry_fee);
-                $("#form input[name~='agents']").val(data.agents);
-                $("#form input[name~='target_details']").val(data.target_details);
+                $("#form input[name~='agent_id']").val(data.agent_id);
+                $("#form input[name~='agent_commission']").val(data.agent_commission);
+                $("#form input[name~='commission_schedule']").val(data.commission_schedule);
             }
         })
     }

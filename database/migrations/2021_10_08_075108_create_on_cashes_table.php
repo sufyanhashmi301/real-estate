@@ -14,15 +14,15 @@ class CreateOnCashesTable extends Migration
     public function up()
     {
         Schema::create('on_cashes', function (Blueprint $table) {
-            $table->id();
-            $table->integer('select_customer_id');
-            $table->string('select_property_id');
-            $table->integer('select_fileno_id');
-            $table->integer('select_plotno_id');
-            $table->integer('registry_fee');
-            $table->string('agents');
-            $table->string('target_details');
-            $table->timestamps();
+          $table->id();
+          $table->integer('customer_id');
+          $table->integer('property_id');
+          $table->integer('fileno_id');
+          $table->integer('plotno_id');
+          $table->integer('agent_id')->nullable();
+          $table->string('agent_commission')->nullable();
+          $table->string('commission_schedule')->nullable();
+          $table->timestamps();
         });
     }
 

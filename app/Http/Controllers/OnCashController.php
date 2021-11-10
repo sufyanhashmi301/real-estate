@@ -36,23 +36,19 @@ class OnCashController extends Controller
     public function store(Request $request)
     {
         $rules = [
-            'select_customer_id' => 'required',
-            'select_property_id' => 'required',
-            'select_fileno_id' => 'required',
-            'select_plotno_id' => 'required',
-            'registry_fee' => 'required',
-            'agents' => 'required',
-            'target_details' => 'required',
+            'customer_id' => 'required',
+            'property_id' => 'required',
+            'fileno_id' => 'required',
+            'plotno_id' => 'required',
         ];
         $message=[
-            'select_customer_id.required'=>'Select Customer Required',
-            'select_property_id.required'=>'Select Property Required',
-            'select_fileno_id.required'=>'Select File No Required',
-            'select_plotno_id.required'=>'Select Plot No Required',
-            'registry_fee.required'=>'Registry Fee Required',
-            'agents.required'=>'Agents Required',
-            'target_details.required'=>'Details Required',
+            'customer_id.required' => 'Select Customer Required',
+            'property_id.required' => 'Select Property Required',
+            'fileno_id.required' => 'Select File No Required',
+            'plotno_id.required' => 'Select Plot No Required',
+
         ];
+
         $this->validate($request, $rules, $message);
         $data=request()->except(['_token']);
         $id=$request->id;
@@ -66,9 +62,9 @@ class OnCashController extends Controller
         }
 
     }
-    
+
     public function get_data(){
-        return OnCash::paginate(15);
+        return OnCash::with(['customer', 'property', 'fileNumber', 'plotNumber', 'agent'])->paginate(15);
     }
 
     /**

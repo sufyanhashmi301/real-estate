@@ -159,7 +159,7 @@
 																				</div>
 																				<div class="col-md-6 fv-row">
 																						<label class="fs-6 fw-bold mb-2">Property Price</label>
-																						<input type="text" class="form-control form-control-sm form-control-solid" id="pp" placeholder="Property Price" name="property_price" readonly>
+																						<input type="text" class="form-control form-control-sm form-control-solid" placeholder="Property Price" name="property_price" readonly>
 																				</div>
 																		</div>
 																		<div class="row g-9 mb-8">

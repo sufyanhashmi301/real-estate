@@ -2639,3 +2639,54 @@
 
 @endsection
 
+@section('scripts')
+
+<script>
+    $(document).ready(function () {
+
+        // Customer select
+        $('#sel_customer').change(function(){
+
+            // Customer Id
+            var id = $(this).val();
+
+            // AJAX request
+            $.ajax({
+                url: 'getCustomer/' + id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'POST',
+                dataType: 'json',
+                success: function(customer){
+                    $("#form input[name~='customer_cnic']").val(customer.customer_nic);
+                    $("#form input[name~='customer_address']").val(customer.residential_address);
+                    $("#form input[name~='father_name']").val(customer.father_name);
+                    $("#form input[name~='cell_no']").val(customer.cell_no);
+                }
+            });
+        });
+
+				// Customer select transfer to
+        $('#sel_customer_to').change(function(){
+
+            // Customer Id
+            var id = $(this).val();
+
+            // AJAX request
+            $.ajax({
+                url: 'getCustomer/' + id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'POST',
+                dataType: 'json',
+                success: function(customer){
+									$("#form input[name~='customer_cnic_to']").val(customer.customer_nic);
+									$("#form input[name~='customer_address_to']").val(customer.residential_address);
+									$("#form input[name~='father_name_to']").val(customer.father_name);
+									$("#form input[name~='cell_no_to']").val(customer.cell_no);
+                }
+            });
+        });
+
+			});
+</script>
+
+@endsection

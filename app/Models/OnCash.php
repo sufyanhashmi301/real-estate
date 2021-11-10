@@ -18,4 +18,24 @@ class OnCash extends Model
         'agents',
         'target_details',
     ];
+
+    public function customer(){
+        return $this->belongsTo(Customer::class, 'customer_id', 'id');
+    }
+
+    public function property(){
+        return $this->belongsTo(Property::class, 'property_id', 'id');
+    }
+
+    public function fileNumber(){
+        return $this->belongsTo(FileNumber::class, 'fileno_id', 'id');
+    }
+
+    public function plotNumber(){
+        return $this->belongsTo(PlotNumber::class, 'plotno_id', 'id');
+    }
+
+    public function agent(){
+        return $this->belongsTo(Agent::class, 'agent_id', 'id');
+    }
 }
