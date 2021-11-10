@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\OnCash;
+use App\Models\Customer;
+use App\Models\Property;
 
 class OnCashController extends Controller
 {

@@ -10,13 +10,13 @@ class OnCash extends Model
     use HasFactory;
     protected $table = 'on_cashes';
     protected $fillable = [
-        'select_customer_id',
-        'select_property_id',
-        'select_fileno_id',
-        'select_plotno_id',
-        'registry_fee',
-        'agents',
-        'target_details',
+      'customer_id',
+      'property_id',
+      'fileno_id',
+      'plotno_id',
+      'agent_id',
+      'agent_commission',
+      'commission_schedule',
     ];
 
     public function customer(){

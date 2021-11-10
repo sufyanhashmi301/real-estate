@@ -3,7 +3,7 @@ var KTCreateApp = function() {
     var e, t, o, r, i, a, n = [];
     return {
         init: function() {
-            (t = document.querySelector("#modal_on_installment")) && (e = new bootstrap.Modal(t), o = document.querySelector("#modal_on_installment_stepper"), r = document.querySelector("#modal_on_installment_form"), i = document.querySelector('[data-kt-stepper-action="submit"]'), (a = new KTStepper(o)).on("kt.stepper.next", (function(e) {
+            (t = document.querySelector("#modal_on_installment")) && (e = new bootstrap.Modal(t), o = document.querySelector("#modal_on_installment_stepper"), r = document.querySelector("#form"), i = document.querySelector('[data-kt-stepper-action="submit"]'), (a = new KTStepper(o)).on("kt.stepper.next", (function(e) {
                 console.log("stepper.next");
                 var t = n[e.getCurrentStepIndex() - 1];
                 t ? t.validate().then((function(t) {
@@ -37,17 +37,10 @@ var KTCreateApp = function() {
                 }), 2e3)
             })), n.push(FormValidation.formValidation(r, {
                 fields: {
-                    name: {
+                    customer_id: {
                         validators: {
                             notEmpty: {
-                                message: "App name is required"
-                            }
-                        }
-                    },
-                    category: {
-                        validators: {
-                            notEmpty: {
-                                message: "Category is required"
+                                message: "Customer name is required"
                             }
                         }
                     }
@@ -62,10 +55,24 @@ var KTCreateApp = function() {
                 }
             })), n.push(FormValidation.formValidation(r, {
                 fields: {
-                    framework: {
+                    property_id: {
                         validators: {
                             notEmpty: {
-                                message: "Framework is required"
+                                message: "Property is required"
+                            }
+                        }
+                    },
+                    fileno_id: {
+                        validators: {
+                            notEmpty: {
+                                message: "File No is required"
+                            }
+                        }
+                    },
+                    plotno_id: {
+                        validators: {
+                            notEmpty: {
+                                message: "Plot No is required"
                             }
                         }
                     }
