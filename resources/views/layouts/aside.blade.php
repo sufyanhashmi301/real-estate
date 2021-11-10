@@ -224,14 +224,14 @@
                         </div>
                     </div>
                 </div>
-                <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) hover show @endif">
+                <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) show hover @endif">
                     <a class="menu-link" href="">
                         <span class="menu-icon">
                             <i class="bi bi-person-square fs-3"></i>
                         </span>
                         <span class="menu-title">Administrator</span>
                         <span class="menu-arrow"></span>
-                    </span>
+                    </a>
                     <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="350">
                         <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1),$users)) hover show @endif">
                             <a class="menu-link" href="">
@@ -240,7 +240,7 @@
                                 </span>
                                 <span class="menu-title">User Management</span>
                                 <span class="menu-arrow"></span>
-                            </span>
+                            </a>
                             <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="262">
                                 <div class="menu-item">
                                     <a class="menu-link {{ (request()->is('users')) ? 'active': '' }}" href="{{ route('users.index') }}">
@@ -258,14 +258,14 @@
                                         <span class="menu-title">Roles</span>
                                     </a>
                                 </div>
-                                {{--<div class="menu-item">--}}
-                                    {{--<a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">--}}
-                                        {{--<span class="menu-bullet">--}}
-                                            {{--<span class="bullet bullet-dot"></span>--}}
-                                        {{--</span>--}}
-                                        {{--<span class="menu-title">Permissions</span>--}}
-                                    {{--</a>--}}
-                                {{--</div>--}}
+                                <div class="menu-item">
+                                    <a class="menu-link {{ (request()->is('permissions')) ? 'active': '' }}" href="{{ url('permissions') }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Permissions</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <div class="menu-item">
@@ -280,7 +280,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click" class="menu-item menu-accordion @if(in_array(Request::segment(1), $account)) hover show @endif
-                @if(in_array(Request::segment(2), $account)) hover show @endif">
+                @if(in_array(Request::segment(2), $account)) show hover @endif">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="bi bi-archive fs-3"></i>
