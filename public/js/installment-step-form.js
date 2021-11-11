@@ -87,74 +87,10 @@ var KTCreateApp = function() {
                 }
             })), n.push(FormValidation.formValidation(r, {
                 fields: {
-                    dbname: {
+                    installment_plan_id: {
                         validators: {
                             notEmpty: {
-                                message: "Database name is required"
-                            }
-                        }
-                    },
-                    dbengine: {
-                        validators: {
-                            notEmpty: {
-                                message: "Database engine is required"
-                            }
-                        }
-                    }
-                },
-                plugins: {
-                    trigger: new FormValidation.plugins.Trigger,
-                    bootstrap: new FormValidation.plugins.Bootstrap5({
-                        rowSelector: ".fv-row",
-                        eleInvalidClass: "",
-                        eleValidClass: ""
-                    })
-                }
-            })), n.push(FormValidation.formValidation(r, {
-                fields: {
-                    card_name: {
-                        validators: {
-                            notEmpty: {
-                                message: "Name on card is required"
-                            }
-                        }
-                    },
-                    card_number: {
-                        validators: {
-                            notEmpty: {
-                                message: "Card member is required"
-                            },
-                            creditCard: {
-                                message: "Card number is not valid"
-                            }
-                        }
-                    },
-                    card_expiry_month: {
-                        validators: {
-                            notEmpty: {
-                                message: "Month is required"
-                            }
-                        }
-                    },
-                    card_expiry_year: {
-                        validators: {
-                            notEmpty: {
-                                message: "Year is required"
-                            }
-                        }
-                    },
-                    card_cvv: {
-                        validators: {
-                            notEmpty: {
-                                message: "CVV is required"
-                            },
-                            digits: {
-                                message: "CVV must contain only digits"
-                            },
-                            stringLength: {
-                                min: 3,
-                                max: 4,
-                                message: "CVV must contain 3 to 4 digits only"
+                                message: "Installment plan is required"
                             }
                         }
                     }

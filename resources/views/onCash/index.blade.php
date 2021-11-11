@@ -285,8 +285,9 @@
 					<thead>
 						<!--begin::Table row-->
 						<tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-							<th class="min-w-125px">Registry Fee</th>
-							<th class="min-w-125px">Agents</th>
+							<th class="min-w-125px">&num;</th>
+							<th class="min-w-125px">Customer</th>
+							<th class="min-w-125px">Property</th>
 							<th class="min-w-125px">Created Date</th>
 							<th class="text-end min-w-70px">Actions</th>
 						</tr>
@@ -403,7 +404,7 @@
                     htmlData+='<td>'+data.data[i].created_at+'</td>';
                     htmlData+='<td class="text-end">';
                     htmlData+='<button type="button" value="'+data.data[i].id+'" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"><i class="bi bi-eye"></i></button>';
-                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#kt_modal_on_cash"><i class="fa fa-edit"></i></a>';
+                    htmlData+='<a class="btn btn-icon btn-active-light-primary w-30px h-30px" href="javascript:void(0)" onclick="edit('+data.data[i].id+')" data-bs-toggle="modal" data-bs-target="#modal_on_cash"><i class="fa fa-edit"></i></a>';
                     htmlData+='<button type="button" onclick="del_rec(\''+data.data[i].id+'\', \'{{ url('/on-cash/') }}/'+data.data[i].id+'\')" class="btn btn-icon btn-active-light-primary w-30px h-30px deletebtn" data-kt-permissions-table-filter="delete_row"><i class="bi bi-trash"></i></button>';
                     htmlData+='</td>';
                     htmlData+='</tr>';
