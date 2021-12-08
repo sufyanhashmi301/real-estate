@@ -57,23 +57,23 @@
                         <!--begin::Invoice 2 content-->
                         <div class="mt-n1">
                             <!--begin::Top-->
-														<div class="d-flex justify-content-between flex-column flex-sm-row pb-19 border-bottom">
-															<h4 class="fw-boldest text-gray-800 fs-2qx pe-5 pb-7">INVOICE</h4>
-															<!--end::Logo-->
-															<div class="text-sm-end">
-																<!--begin::Logo-->
-																<a href="#">
-																<img alt="Logo" src="/metronic8/demo1/assets/media/svg/brand-logos/duolingo.svg">
-																</a>
-																<!--end::Logo-->
-																<!--begin::Text-->
-																<div class="text-sm-end fw-bold fs-4 text-muted mt-7">
-																	<div>Cecilia Chapman, 711-2880 Nulla St, Mankato</div>
-																	<div>Mississippi 96522</div>
-																</div>
-																<!--end::Text-->
-															</div>
-														</div>
+                            <div class="d-flex justify-content-between flex-column flex-sm-row pb-19 border-bottom">
+                                <h4 class="fw-boldest text-gray-800 fs-2qx pe-5 pb-7">INVOICE</h4>
+                                <!--end::Logo-->
+                                <div class="text-sm-end">
+                                    <!--begin::Logo-->
+                                    <a href="#">
+                                    <img alt="Logo" src="/metronic8/demo1/assets/media/svg/brand-logos/duolingo.svg">
+                                    </a>
+                                    <!--end::Logo-->
+                                    <!--begin::Text-->
+                                    <div class="text-sm-end fw-bold fs-5 text-muted mt-7">
+                                        <div>Test project DHA Lahore</div>
+                                        <div>0300-1234567</div>
+                                    </div>
+                                    <!--end::Text-->
+                                </div>
+                            </div>
                             <!--end::Top-->
                             <!--begin::Wrapper-->
                             <div class="m-0 pt-20">
@@ -82,14 +82,19 @@
                                     <!--end::Col-->
                                     <div class="col-sm-6">
                                         <!--end::Label-->
-                                        <div class="fw-bold fs-7 text-gray-600 mb-1">Issue For:</div>
+                                        <div class="fw-bold fs-6 text-gray-600 mb-1">Customer Details:</div>
                                         <!--end::Label-->
                                         <!--end::Text-->
-                                        <div class="fw-bolder fs-6 text-gray-800">KeenThemes Inc.</div>
+                                        <div class="fw-bolder fs-5 text-gray-800">Naeem Ali.</div>
                                         <!--end::Text-->
                                         <!--end::Description-->
-                                        <div class="fw-bold fs-7 text-gray-600">8692 Wild Rose Drive
-                                            <br>Livonia, MI 48150
+                                        <div class="fw-bold fs-6 text-gray-600">
+                                            <i class="fas fa-phone me-1 my-1"></i>
+                                            03014389508
+                                        </div>
+                                        <div class="fw-bold fs-6 text-gray-600">
+                                            <i class="fas fa-map-marker-alt me-1"></i>
+                                            Rana Town Narowal
                                         </div>
                                         <!--end::Description-->
                                     </div>
@@ -97,14 +102,17 @@
                                     <!--end::Col-->
                                     <div class="col-sm-6">
                                         <!--end::Label-->
-                                        <div class="fw-bold fs-7 text-gray-600 mb-1">Issued By:</div>
+                                        <div class="fw-bold fs-6 text-gray-600 mb-1">Property Details:</div>
                                         <!--end::Label-->
                                         <!--end::Text-->
-                                        <div class="fw-bolder fs-6 text-gray-800">CodeLab Inc.</div>
+                                        <div class="fw-bolder fs-5 text-gray-800">5 Marla.</div>
                                         <!--end::Text-->
                                         <!--end::Description-->
-                                        <div class="fw-bold fs-7 text-gray-600">9858 South 53rd Ave.
-                                            <br>Matthews, NC 28104
+                                        <div class="fw-bold fs-6 text-gray-600">
+                                            Total Amount: <span class="text-dark fw-bolder">Rs. 1550000</span>
+                                        </div>
+                                        <div class="fw-bold fs-6 text-gray-600">
+                                            Remaining Amount: <span class="text-dark fw-bolder">Rs. 1450000</span>
                                         </div>
                                         <!--end::Description-->
                                     </div>
@@ -118,36 +126,32 @@
                                         <table class="table mb-3">
                                             <thead>
                                             <tr class="border-bottom fs-6 fw-bolder text-muted">
-                                                <th class="min-w-175px pb-2">Description</th>
-                                                <th class="min-w-70px text-end pb-2">Hours</th>
-                                                <th class="min-w-80px text-end pb-2">Rate</th>
+                                                <th class="min-w-175px pb-2">#</th>
+                                                <th class="min-w-70px text-end pb-2">Date</th>
                                                 <th class="min-w-100px text-end pb-2">Amount</th>
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                            <tr class="fw-bolder text-gray-700 fs-6 text-end">
                                                 <td class="d-flex align-items-center pt-6">
-                                                    <i class="fa fa-genderless text-danger fs-2 me-2"></i>Creative Design
+                                                    1. Installment
                                                 </td>
-                                                <td class="pt-6">80</td>
-                                                <td class="pt-6">$40.00</td>
-                                                <td class="pt-6 text-dark fw-boldest">$3200.00</td>
+                                                <td class="pt-5">10-Jan-2021</td>
+                                                <td class="pt-5">Rs. 12600.00</td>
                                             </tr>
-                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                            <tr class="fw-bolder text-gray-700 fs-6 text-end">
                                                 <td class="d-flex align-items-center">
-                                                    <i class="fa fa-genderless text-success fs-2 me-2"></i>Logo Design
+                                                    2. Installment
                                                 </td>
-                                                <td>120</td>
-                                                <td>$40.00</td>
-                                                <td class="fs-5 text-dark fw-boldest">$4800.00</td>
+                                                <td class="pt-5">10-Feb-2021</td>
+                                                <td class="pt-5">Rs. 12600.00</td>
                                             </tr>
-                                            <tr class="fw-bolder text-gray-700 fs-5 text-end">
+                                            <tr class="fw-bolder text-gray-700 fs-6 text-end">
                                                 <td class="d-flex align-items-center">
-                                                    <i class="fa fa-genderless text-primary fs-2 me-2"></i>Web Development
+                                                    3. Installment
                                                 </td>
-                                                <td>210</td>
-                                                <td>$60.00</td>
-                                                <td class="fs-5 text-dark fw-boldest">$12600.00</td>
+                                                <td class="pt-5">10-Mar-2021</td>
+                                                <td class="pt-5">Rs. 12600.00</td>
                                             </tr>
                                             </tbody>
                                         </table>
@@ -160,10 +164,10 @@
                                             <!--begin::Item-->
                                             <div class="d-flex flex-stack">
                                                 <!--begin::Code-->
-                                                <div class="fw-bold pe-10 text-gray-600 fs-7">Total</div>
+                                                <div class="fw-bolder pe-10 text-gray-600 fs-7">Total</div>
                                                 <!--end::Code-->
                                                 <!--begin::Label-->
-                                                <div class="text-end fw-bolder fs-6 text-gray-800">$ 20,600.00</div>
+                                                <div class="text-end fw-boldest fs-6 text-gray-800">Rs. 20,600.00</div>
                                                 <!--end::Label-->
                                             </div>
                                             <!--end::Item-->

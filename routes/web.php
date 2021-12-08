@@ -118,3 +118,5 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('/journal-vouchers', JournalVouchersController::class);
     Route::post('get_journal_vouchers', [App\Http\Controllers\JournalVouchersController::class, 'get_data']);
 });
+
+Route::view('property-details', 'customer.property-details')->name('property-details');

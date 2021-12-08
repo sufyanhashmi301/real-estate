@@ -347,7 +347,7 @@
                             <!--end::Bullet-->
                             <!--begin::Description-->
                             <div class="flex-grow-1">
-                                <a href="#" class="text-gray-800 text-hover-primary fw-bolder fs-6">3 Marla</a>
+                                <a href="{{url('property-details')}}" class="text-gray-800 text-hover-primary fw-bolder fs-6">3 Marla</a>
                                 <span class="text-muted fw-bold d-block">Bahria Town</span>
                             </div>
                             <!--end::Description-->
