@@ -82,6 +82,7 @@ class PaymentVouchersController extends Controller
                 'success' => 'false',
                 'errors'  => $e->getMessage(),
             ], 400);
+            DB::rollback();
         }
     }
 

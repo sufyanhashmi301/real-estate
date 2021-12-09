@@ -320,10 +320,8 @@
 
         // Customer select
         $('#sel_customer').change(function(){
-
             // Customer Id
             var id = $(this).val();
-
             // AJAX request
             $.ajax({
                 url: 'getCustomer/' + id,
@@ -339,12 +337,9 @@
 
         // Property select
         $('#sel_property').change(function(){
-
             // Property Id
             var id = $(this).val();
-
             var property_price ;
-
             // AJAX request
             $.ajax({
                 url: 'getProperty/' + id,
@@ -357,7 +352,6 @@
                 }
             });
         });
-
     });
 
     function add_new() {

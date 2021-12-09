@@ -8,6 +8,11 @@ use App\Models\Property;
 use App\Models\PaymentPlan;
 use App\Models\OnInstallment;
 use App\Models\CustomerInstallment;
+use App\Models\TransactionAccount;
+use DB;
+use Auth;
+use App\Helpers\Account;
+use App\Models\Transaction;
 
 class OnInstallmentController extends Controller
 {
@@ -98,25 +103,52 @@ class OnInstallmentController extends Controller
         $total_installments = $request->total_installments;
         $next_month = strtotime("+1 month");
         $due_date = date('Y-m-d', $next_month);
-        // dd($due_date);
-
-        if($id=='' || $id==0){
-            $ret=OnInstallment::create($data);
-            for ($i=0; $i < $total_installments ; $i++) {
-              // dd('azeem');
-              $installment = CustomerInstallment::create([
-                'customer_id'=> $customer_id,
-                'property_id'=> $property_id,
-                'monthly_installment'=> $monthly_installment,
-                'due_date'=> $due_date,
-                'status'=> 0,
-              ]);
+        $tdata['trans_date']=date('Y-m-d');
+        $tdata['amount']=$request->property_price;
+        $tdata['vt']=1;
+        $tdata['narration']='Property Purchased on Installment';
+        $tdata['status']=1;
+        DB::beginTransaction();
+        try {
+            if ($id == '' || $id == 0) {
+                $ret = OnInstallment::create($data);
+                for ($i = 0; $i < $total_installments; $i++) {
+                    $installment = CustomerInstallment::create([
+                        'customer_id' => $customer_id,
+                        'property_id' => $property_id,
+                        'monthly_installment' => $monthly_installment,
+                        'due_date' => $due_date,
+                        'status' => 0,
+                    ]);
+                }
+                //accounts entry
+                $custID=TransactionAccount::where(['Parent_Type'=>$request->customer_id, 'PID'=>2])->value('id');
+                $agentID=TransactionAccount::where(['Parent_Type'=>$request->agent_id, 'PID'=>12])->value('id');
+                $tdata['Created_By']=Auth::user()->id;
+                $tdata['trans_code']=Account::trans_code();
+                $tdata['dr_cr']=1;
+                $tdata['trans_acc_id']=$custID;
+                Transaction::create($tdata);
+                //commission
+                $tdata['dr_cr']=2;
+                $tdata['amount']=($request->property_price)/($request->agent_commission)*100;
+                $tdata['trans_acc_id']=$agentID;
+                Transaction::create($tdata);
+            } else {
+                dd('azeem');
+                $ret = OnInstallment::where('id', $id)->update($data);
             }
-        }else{
-            $ret=OnInstallment::where('id', $id)->update($data);
-        }
-        if($ret){
-            return response()->json(['success'=>'Added new record Successfully.']);
+            DB::commit();
+            if ($ret) {
+                return response()->json(['success' => 'Added new record Successfully.']);
+            }
+        }catch (\Illuminate\Database\QueryException $e){
+            $code = $e->errorInfo[1];
+            return response()->json([
+                'success' => 'false',
+                'code'  => $e->errorInfo,
+            ], 400);
+            DB::rollback();
         }
 
     }
