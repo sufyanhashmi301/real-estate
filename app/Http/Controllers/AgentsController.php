@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TransactionAccount;
 use Illuminate\Http\Request;
 use App\Models\Agent;
 use App\Models\User;
@@ -64,6 +65,9 @@ class AgentsController extends Controller
         $input['name'] = $request->full_name;
         $input['email'] = $request->email;
         $id=$request->id;
+        //create transaction account
+        $tdata['Trans_Acc_Name']=$request->full_name;
+        $tData['PID']=$request->PID;
         DB::beginTransaction();
         try {
             if ($id == '' || $id == 0) {
@@ -71,7 +75,9 @@ class AgentsController extends Controller
                 $user = User::create($input);
                 $data['UID'] = $user->id;
                 $ret = Agent::create($data);
-                $user->assignRole('Admin');
+                $tData['Parent_Type']=$ret->id;
+                TransactionAccount::create($tData);
+                $user->assignRole('Agent');
             } else {
                 $ret = Agent::where('id', $id)->update($data);
             }
@@ -83,6 +89,7 @@ class AgentsController extends Controller
                 'success' => 'false',
                 'errors'  => $e->getMessage(),
             ], 400);
+            DB::rollBack();
         }
     }
 

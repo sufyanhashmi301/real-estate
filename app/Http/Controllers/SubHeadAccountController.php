@@ -74,7 +74,7 @@ class SubHeadAccountController extends Controller
             ->select('head_accounts.name AS headName', 'sub_head_accounts.*',
                 'root_accounts.name AS rootName')
             ->orderBy('sub_head_accounts.id', 'DESC')
-            ->paginate(15);
+            ->paginate(1000);
         return $result;
     }
     /**

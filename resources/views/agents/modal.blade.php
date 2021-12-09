@@ -65,6 +65,13 @@
                                         <label class="required fs-7 fw-bold mb-2">Password</label>
                                         <input type="password" class="form-control form-control-sm form-control-solid" name="password" placeholder="Password">
                                     </div>
+                                    <div class="col-md-6 fv-row">
+                                        <label class="required fs-7 fw-bold mb-2">Account Type</label>
+										<select class="form-select form-select-sm form-select-solid" name="PID" aria-label="Select example">
+											<option>Select...</option>
+											{!! App\Models\SubHeadAccount::dropdown() !!}
+										</select>
+                                    </div>
                                     <div class="col-md-12 fv-row mb-8">
                                         <label class="required fs-7 fw-bold mb-2">Address</label>
                                         <input type="text" class="form-control form-control-sm form-control-solid" name="address" placeholder="Address">

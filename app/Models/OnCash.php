@@ -17,6 +17,7 @@ class OnCash extends Model
       'agent_id',
       'agent_commission',
       'commission_schedule',
+      'trans_code',
     ];
 
     public function customer(){

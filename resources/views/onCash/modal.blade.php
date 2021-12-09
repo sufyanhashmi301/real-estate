@@ -117,6 +117,7 @@
 										<div class="flex-row-fluid py-lg-5 px-lg-15">
 												<!--begin::Form-->
 												<form class="form" novalidate="novalidate" id="form">
+
 														<!--begin::Step 1-->
 														<div class="current" data-kt-stepper-element="content">
 																<input type="hidden" name="id" value="0">
