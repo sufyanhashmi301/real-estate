@@ -18,8 +18,10 @@ class CreateCustomerInstallmentsTable extends Migration
             $table->integer('customer_id');
             $table->integer('property_id');
             $table->string('monthly_installment');
+            $table->unsignedBigInteger('OI_ID');//on installment id
             $table->date('due_date');
             $table->boolean('status');
+            $table->foreign('OI_ID')->references('id')->on('on_installments')->onDelete('restrict');
             $table->timestamps();
         });
     }

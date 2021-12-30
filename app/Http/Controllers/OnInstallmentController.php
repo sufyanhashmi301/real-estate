@@ -101,8 +101,6 @@ class OnInstallmentController extends Controller
         $property_id = $request->property_id;
         $monthly_installment = $request->monthly_installment;
         $total_installments = $request->total_installments;
-        $next_month = strtotime("+1 month");
-        $due_date = date('Y-m-d', $next_month);
         $tdata['trans_date']=date('Y-m-d');
         $tdata['amount']=$request->property_price;
         $tdata['vt']=1;
@@ -113,12 +111,15 @@ class OnInstallmentController extends Controller
             if ($id == '' || $id == 0) {
                 $ret = OnInstallment::create($data);
                 for ($i = 0; $i < $total_installments; $i++) {
+                    $next_month = strtotime("+".$i." month");
+                    $due_date = date('Y-m-d', $next_month);
                     $installment = CustomerInstallment::create([
                         'customer_id' => $customer_id,
                         'property_id' => $property_id,
                         'monthly_installment' => $monthly_installment,
                         'due_date' => $due_date,
                         'status' => 0,
+                        'OI_ID'=>$ret->id,
                     ]);
                 }
                 //accounts entry
@@ -135,7 +136,6 @@ class OnInstallmentController extends Controller
                 $tdata['trans_acc_id']=$agentID;
                 Transaction::create($tdata);
             } else {
-                dd('azeem');
                 $ret = OnInstallment::where('id', $id)->update($data);
             }
             DB::commit();
@@ -166,7 +166,9 @@ class OnInstallmentController extends Controller
      */
     public function show($id)
     {
-        return view('onInstallment.details');
+        $result=OnInstallment::with(['property','customer'])->find($id);
+        $installment=CustomerInstallment::where('OI_ID', $id)->get();
+        return view('onInstallment.details', compact('result','installment'));
     }
 
     /**

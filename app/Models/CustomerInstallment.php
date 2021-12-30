@@ -15,5 +15,6 @@ class CustomerInstallment extends Model
         'monthly_installment',
         'due_date',
         'status',
+        'OI_ID'
     ];
 }

@@ -3,7 +3,6 @@
 @section('title', __('Invoice'))
 
 @section('content')
-
 <!--begin::Toolbar-->
 <div class="toolbar" id="kt_toolbar">
 	<!--begin::Container-->
@@ -57,26 +56,26 @@
                         <!--begin::Invoice 2 content-->
                         <div class="mt-n1">
                             <!--begin::Top-->
-                            <div class="d-flex justify-content-between flex-column flex-sm-row pb-19 border-bottom">
-                                <h4 class="fw-boldest text-gray-800 fs-2qx pe-5 pb-7">INVOICE</h4>
-                                <!--end::Logo-->
-                                <div class="text-sm-end">
-                                    <!--begin::Logo-->
-                                    <a href="#">
-                                    <img alt="Logo" src="/metronic8/demo1/assets/media/svg/brand-logos/duolingo.svg">
-                                    </a>
-                                    <!--end::Logo-->
-                                    <!--begin::Text-->
-                                    <div class="text-sm-end fw-bold fs-5 text-muted mt-7">
-                                        <div>Test project DHA Lahore</div>
-                                        <div>0300-1234567</div>
-                                    </div>
-                                    <!--end::Text-->
-                                </div>
-                            </div>
+                            {{--<div class="d-flex justify-content-between flex-column flex-sm-row pb-19 border-bottom">--}}
+                                {{--<h4 class="fw-boldest text-gray-800 fs-2qx pe-5 pb-7">INVOICE</h4>--}}
+                                {{--<!--end::Logo-->--}}
+                                {{--<div class="text-sm-end">--}}
+                                    {{--<!--begin::Logo-->--}}
+                                    {{--<a href="#">--}}
+                                    {{--<img alt="Logo" src="/metronic8/demo1/assets/media/svg/brand-logos/duolingo.svg">--}}
+                                    {{--</a>--}}
+                                    {{--<!--end::Logo-->--}}
+                                    {{--<!--begin::Text-->--}}
+                                    {{--<div class="text-sm-end fw-bold fs-5 text-muted mt-7">--}}
+                                        {{--<div>Test project DHA Lahore</div>--}}
+                                        {{--<div>0300-1234567</div>--}}
+                                    {{--</div>--}}
+                                    {{--<!--end::Text-->--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
                             <!--end::Top-->
                             <!--begin::Wrapper-->
-                            <div class="m-0 pt-20">
+                            <div class="m-0">
                                 <!--begin::Row-->
                                 <div class="row g-5 mb-15">
                                     <!--end::Col-->
@@ -85,16 +84,16 @@
                                         <div class="fw-bold fs-6 text-gray-600 mb-1">Customer Details:</div>
                                         <!--end::Label-->
                                         <!--end::Text-->
-                                        <div class="fw-bolder fs-5 text-gray-800">Naeem Ali.</div>
+                                        <div class="fw-bolder fs-5 text-gray-800">{{ ucfirst($result->customer->customer_name) }}</div>
                                         <!--end::Text-->
                                         <!--end::Description-->
                                         <div class="fw-bold fs-6 text-gray-600">
                                             <i class="fas fa-phone me-1 my-1"></i>
-                                            03014389508
+                                            {{ $result->customer->cell_no }}
                                         </div>
                                         <div class="fw-bold fs-6 text-gray-600">
                                             <i class="fas fa-map-marker-alt me-1"></i>
-                                            Rana Town Narowal
+                                            {{ $result->customer->residential_address }}
                                         </div>
                                         <!--end::Description-->
                                     </div>
@@ -105,11 +104,11 @@
                                         <div class="fw-bold fs-6 text-gray-600 mb-1">Property Details:</div>
                                         <!--end::Label-->
                                         <!--end::Text-->
-                                        <div class="fw-bolder fs-5 text-gray-800">5 Marla.</div>
+                                        <div class="fw-bolder fs-5 text-gray-800">{{ $result->property->property_name }}</div>
                                         <!--end::Text-->
                                         <!--end::Description-->
                                         <div class="fw-bold fs-6 text-gray-600">
-                                            Total Amount: <span class="text-dark fw-bolder">Rs. 1550000</span>
+                                            Total Amount: <span class="text-dark fw-bolder">Rs. {{ number_format(($result->monthly_installment)*($result->total_installments),2) }}</span>
                                         </div>
                                         <div class="fw-bold fs-6 text-gray-600">
                                             Remaining Amount: <span class="text-dark fw-bolder">Rs. 1450000</span>
@@ -127,32 +126,27 @@
                                             <thead>
                                             <tr class="border-bottom fs-6 fw-bolder text-muted">
                                                 <th class="min-w-175px pb-2">#</th>
+                                                <th class="min-w-70px text-end pb-2">Status</th>
                                                 <th class="min-w-70px text-end pb-2">Date</th>
                                                 <th class="min-w-100px text-end pb-2">Amount</th>
+                                                <th class="min-w-100px text-end pb-2">Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
+                                            @foreach($installment as $item)
                                             <tr class="fw-bolder text-gray-700 fs-6 text-end">
                                                 <td class="d-flex align-items-center pt-6">
                                                     1. Installment
                                                 </td>
-                                                <td class="pt-5">10-Jan-2021</td>
-                                                <td class="pt-5">Rs. 12600.00</td>
-                                            </tr>
-                                            <tr class="fw-bolder text-gray-700 fs-6 text-end">
-                                                <td class="d-flex align-items-center">
-                                                    2. Installment
+                                                <td class="pt-5">{{ $item->status==1?'Paid':'Pending' }}</td>
+                                                <td class="pt-5">{{ $item->due_date }}</td>
+                                                <td class="pt-5">{{ number_format($item->monthly_installment,2) }}</td>
+                                                <td class="text-end">
+                                                    <a href="on-installment/14" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"
+                                                       data-bs-toggle="modal" data-bs-target="#payment-modal" id="kt_toolbar_primary_button"><i class="bi bi-eye"></i></a>
                                                 </td>
-                                                <td class="pt-5">10-Feb-2021</td>
-                                                <td class="pt-5">Rs. 12600.00</td>
                                             </tr>
-                                            <tr class="fw-bolder text-gray-700 fs-6 text-end">
-                                                <td class="d-flex align-items-center">
-                                                    3. Installment
-                                                </td>
-                                                <td class="pt-5">10-Mar-2021</td>
-                                                <td class="pt-5">Rs. 12600.00</td>
-                                            </tr>
+                                            @endforeach
                                             </tbody>
                                         </table>
                                     </div>
@@ -164,7 +158,7 @@
                                             <!--begin::Item-->
                                             <div class="d-flex flex-stack">
                                                 <!--begin::Code-->
-                                                <div class="fw-bolder pe-10 text-gray-600 fs-7">Total</div>
+                                                <div class="fw-bolder pe-0 text-gray-600 fs-7">Total</div>
                                                 <!--end::Code-->
                                                 <!--begin::Label-->
                                                 <div class="text-end fw-boldest fs-6 text-gray-800">Rs. 20,600.00</div>
@@ -193,5 +187,5 @@
 
 </div>
 <!--end::Post-->
-
+@include('onInstallment.payment-modal')
 @endsection
