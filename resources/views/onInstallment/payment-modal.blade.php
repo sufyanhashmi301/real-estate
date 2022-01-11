@@ -24,21 +24,27 @@
                         <!--begin::Form-->
                         <form class="form" novalidate="novalidate" id="form">
                             <!--begin::Step 1-->
-                            <div class="current" data-kt-stepper-element="content">
+
+                            <div style="display: inherit;" class="current" data-kt-stepper-element="content">
                                 <input type="hidden" name="id" value="0">
-                                <div class="w-100">
+                                
                                     <!--begin::Input group-->
+                                    <div class="row">
                                     <div class="col-md-4 fv-row mb-8">
                                         <label class="required fs-6 fw-bold mb-2">Due Date</label>
-                                        <input type="text" class="form-control form-control-sm form-control-solid date" placeholder="Due Date" name="customer_cnic">
+                                        <input type="text" class="form-control form-control-sm form-control-solid date" placeholder="Due Date" name="due_date">
                                     </div>
-                                    <div class="fv-row mb-8">
-                                        <label class="fs-6 fw-bold mb-2">Customer CNIC</label>
-                                        <input type="text" class="form-control form-control-sm form-control-solid" placeholder="Customer CNIC" name="customer_cnic" readonly>
+                                    <div class="col-md-4 fv-row mb-8">
+                                        <label class="required fs-6 fw-bold mb-2">Due Payment</label>
+                                        <input type="text" class="form-control form-control-sm form-control-solid" placeholder="Due Payment" name="due_payment">
                                     </div>
-                                    <div class="fv-row mb-8">
-                                        <label class="fs-6 fw-bold mb-2">Customer Address</label>
-                                        <input type="text" class="form-control form-control-sm form-control-solid" placeholder="Customer Address" name="customer_address" readonly>
+                                    <div class="col-md-4 fv-row mb-8">
+                                        <label class="required fs-6 fw-bold mb-2">Status</label>
+                                        <select class="form-control form-control-sm form-control-solid" name="status">
+                                            <option>Choose...</option>
+                                            <option value="1">Paid</option>
+                                            <option value="2">Unpaid</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
