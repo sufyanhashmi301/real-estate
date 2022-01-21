@@ -124,10 +124,8 @@
 
         // Customer select
         $('#sel_customer').change(function(){
-
             // Customer Id
             var id = $(this).val();
-
             // AJAX request
             $.ajax({
                 url: 'getCustomer/' + id,

@@ -71,6 +71,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('/on-installment', OnInstallmentController::class);
     Route::post('get-on-installment', 'OnInstallmentController@get_data');
+    Route::get('installment_view/{id}','OnInstallmentController@installment_view');
+    Route::post('installment_paid','OnInstallmentController@installment_paid');
 
     Route::post('getCustomer/{id}', [App\Http\Controllers\OnInstallmentController::class, 'getCustomer']);
     Route::post('getProperty/{id}', [App\Http\Controllers\OnInstallmentController::class, 'getProperty']);

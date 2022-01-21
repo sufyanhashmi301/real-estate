@@ -204,4 +204,52 @@ class OnInstallmentController extends Controller
     {
         //
     }
+    public function installment_view($id){
+        return CustomerInstallment::find($id);
+    }
+    public function installment_paid(Request $request){
+        $rules = [
+            'due_date' => 'required',
+            'due_payment' => 'required',
+        ];
+        $message=[
+            'due_date.required' => 'Due Date Required',
+            'due_payment.required' => 'Due Payment Required',
+
+        ];
+        $this->validate($request, $rules, $message);
+        $id=$request->id;
+        $tdata['trans_date']=date('Y-m-d');
+        $tdata['amount']=$request->due_payment;
+        $tdata['vt']=1;
+        $tdata['narration']='Paid Installment for the month of '.$request->due_date.'';
+        $tdata['status']=1;
+        DB::beginTransaction();
+        try {
+            if ($id != '' || $id != 0) {
+                $ret = CustomerInstallment::where('id', $id)->update(['status'=>1]);
+                //accounts entry
+                $custID=TransactionAccount::where(['Parent_Type'=>$request->customer_id, 'PID'=>2])->value('id');
+                $tdata['Created_By']=Auth::user()->id;
+                $tdata['trans_code']=Account::trans_code();
+                $tdata['dr_cr']=2;
+                $tdata['trans_acc_id']=$custID;
+                Transaction::create($tdata);
+                //commission
+                $tdata['dr_cr']=1;
+                $tdata['amount']=$request->due_payment;
+                $tdata['trans_acc_id']=1;
+                Transaction::create($tdata);
+            }
+            DB::commit();
+            return response()->json(['success' => 'Added new record Successfully.']);
+        }catch (\Illuminate\Database\QueryException $e){
+            $code = $e->errorInfo[1];
+            return response()->json([
+                'success' => 'false',
+                'code'  => $e->errorInfo,
+            ], 400);
+            DB::rollback();
+        }
+    }
 }

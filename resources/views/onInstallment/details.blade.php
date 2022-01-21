@@ -142,7 +142,7 @@
                                                 <td class="pt-5">{{ $item->due_date }}</td>
                                                 <td class="pt-5">{{ number_format($item->monthly_installment,2) }}</td>
                                                 <td class="text-end">
-                                                    <a href="on-installment/14" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"
+                                                    <a href="javascript:void(0)" onclick="installment_view({{ $item->id }})" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-permissions-table-filter="view_row"
                                                        data-bs-toggle="modal" data-bs-target="#payment-modal" id="kt_toolbar_primary_button"><i class="bi bi-eye"></i></a>
                                                 </td>
                                             </tr>
@@ -188,4 +188,42 @@
 </div>
 <!--end::Post-->
 @include('onInstallment.payment-modal')
+    <script>
+        function installment_view(id) {
+            $.ajax({
+                url: "{{ url('installment_view') }}/"+id,
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: 'GET',
+                dataType: 'json',
+                success: function(data){
+                    $("#form input[name~='id']").val(data.id);
+                    $("#form input[name~='due_date']").val(data.due_date);
+                    $("#form input[name~='due_payment']").val(data.monthly_installment);
+                    $("#form input[name~='customer_id']").val(data.customer_id);
+                }
+            });
+        }
+        function installment_paid() {
+            $.ajax({
+                url: "{{ url('installment_paid') }}",
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type:"POST",
+                dataType:"JSON",
+                data:$("#form").serialize(),
+                success:function (data) {
+                    $("#form input[name~='id']").val(0);
+                    toastr.success('Operation Successfully..');
+                    document.getElementById("form").reset();
+                    get_data();
+                },error:function(ajaxcontent) {
+                    vali=ajaxcontent.responseJSON.errors;
+                    var errors='';
+                    $.each(vali, function( index, value ) {
+                        $("#form input[name~='" + index + "']").css('border', '1px solid red');
+                        toastr.error(value);
+                    });
+                }
+            })
+        }
+    </script>
 @endsection
